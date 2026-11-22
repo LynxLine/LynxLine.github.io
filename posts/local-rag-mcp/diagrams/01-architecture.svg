@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520"><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 z" fill="#44515E"/></marker><marker id="arrow-start" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M8,0 L0,3 L8,6 z" fill="#44515E"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><rect x="20" y="20" width="1080" height="150" rx="12" fill="#FAFBFC" stroke="#9AA5B1" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="34" y="38" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#6B7785" dominant-baseline="middle">OFFLINE - when the docs change</text>
+<rect x="40.0" y="70.0" width="160" height="60" rx="8" fill="#F5F5F5" stroke="#9AA5B1" stroke-width="1.6"/>
+<text x="120" y="91.5" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2A37" text-anchor="middle" dominant-baseline="middle">Markdown docs</text>
+<text x="120" y="108.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#44515E" text-anchor="middle" dominant-baseline="middle">~2,100 pages</text>
+<rect x="240.0" y="65.0" width="210" height="70" rx="8" fill="#D5E8D4" stroke="#82B366" stroke-width="1.6"/>
+<text x="345" y="83.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2A37" text-anchor="middle" dominant-baseline="middle">snapshot</text>
+<text x="345" y="100.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#44515E" text-anchor="middle" dominant-baseline="middle">chunk by heading, embed</text>
+<text x="345" y="117.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#44515E" text-anchor="middle" dominant-baseline="middle">bge-small, CPU</text>
+<path d="M495.0,71.0 L495.0,129.0 A85.0,7 0 0 0 665.0,129.0 L665.0,71.0" fill="#FFE6CC" stroke="#D79B00" stroke-width="1.6"/>
+<ellipse cx="580" cy="71.0" rx="85.0" ry="7" fill="#FFE6CC" stroke="#D79B00" stroke-width="1.6"/>
+<text x="580" y="96.5" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1F2A37" text-anchor="middle" dominant-baseline="middle">parquet + f16 vectors</text>
+<text x="580" y="111.5" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1F2A37" text-anchor="middle" dominant-baseline="middle">12 MB, in git</text>
+<rect x="710.0" y="65.0" width="200" height="70" rx="8" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.6"/>
+<text x="810" y="83.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2A37" text-anchor="middle" dominant-baseline="middle">docker build</text>
+<text x="810" y="100.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#44515E" text-anchor="middle" dominant-baseline="middle">Lance tables + BM25 index</text>
+<text x="810" y="117.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#44515E" text-anchor="middle" dominant-baseline="middle">3 s</text>
+<polyline points="200,100 240,100" fill="none" stroke="#44515E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="450,100 495,100" fill="none" stroke="#44515E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="665,100 710,100" fill="none" stroke="#44515E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="910,100 1000,100 1000,230" fill="none" stroke="#44515E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="35.0" y="300.0" width="150" height="60" rx="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.6"/>
+<text x="110" y="330.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2A37" text-anchor="middle" dominant-baseline="middle">Agent</text>
+<rect x="225.0" y="295.0" width="170" height="70" rx="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.6"/>
+<text x="310" y="321.5" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2A37" text-anchor="middle" dominant-baseline="middle">MCP tool</text>
+<text x="310" y="338.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#44515E" text-anchor="middle" dominant-baseline="middle">search_documentation</text>
+<polyline points="185,330 225,330" fill="none" stroke="#44515E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="420" y="200" width="680" height="300" rx="12" fill="#FAFBFC" stroke="#9AA5B1" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="434" y="218" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#6B7785" dominant-baseline="middle">SEARCH CONTAINER - offline, starts in 1-2 s, ~200 MB idle</text>
+<rect x="445.0" y="300.0" width="130" height="60" rx="8" fill="#D5E8D4" stroke="#82B366" stroke-width="1.6"/>
+<text x="510" y="321.5" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2A37" text-anchor="middle" dominant-baseline="middle">embed query</text>
+<text x="510" y="338.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#44515E" text-anchor="middle" dominant-baseline="middle">13 ms</text>
+<rect x="620.0" y="253.0" width="160" height="54" rx="8" fill="#FFE6CC" stroke="#D79B00" stroke-width="1.6"/>
+<text x="700" y="271.5" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2A37" text-anchor="middle" dominant-baseline="middle">BM25 (Lance FTS)</text>
+<text x="700" y="288.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#44515E" text-anchor="middle" dominant-baseline="middle">field boosts</text>
+<rect x="620.0" y="353.0" width="160" height="54" rx="8" fill="#FFE6CC" stroke="#D79B00" stroke-width="1.6"/>
+<text x="700" y="371.5" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2A37" text-anchor="middle" dominant-baseline="middle">vector (cosine)</text>
+<text x="700" y="388.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#44515E" text-anchor="middle" dominant-baseline="middle">top 100</text>
+<rect x="815.0" y="295.0" width="170" height="70" rx="8" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.6"/>
+<text x="900" y="313.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2A37" text-anchor="middle" dominant-baseline="middle">RRF fusion</text>
+<text x="900" y="330.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#44515E" text-anchor="middle" dominant-baseline="middle">+ domain rules</text>
+<text x="900" y="347.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#44515E" text-anchor="middle" dominant-baseline="middle">30-40 ms total</text>
+<rect x="815.0" y="423.0" width="170" height="54" rx="8" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="900" y="441.5" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2A37" text-anchor="middle" dominant-baseline="middle">cross-encoder rerank</text>
+<text x="900" y="458.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#44515E" text-anchor="middle" dominant-baseline="middle">optional, ~0.5-1 s</text>
+<polyline points="395,330 445,330" fill="none" stroke="#44515E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="575,320 620,280" fill="none" stroke="#44515E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="575,340 620,380" fill="none" stroke="#44515E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="780,280 815,320" fill="none" stroke="#44515E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="780,380 815,340" fill="none" stroke="#44515E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="900,365 900,423" fill="none" stroke="#44515E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="815,450 310,450 310,365" fill="none" stroke="#44515E" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="860.8" y="137.0" width="144.2" height="16" rx="2" fill="#FFFFFF" opacity="0.95"/>
+<text x="1000" y="145.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#44515E" text-anchor="end" dominant-baseline="middle">image: tables + models</text>
+<rect x="466.55" y="442.0" width="186.89999999999998" height="16" rx="2" fill="#FFFFFF" opacity="0.95"/>
+<text x="560" y="450.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#44515E" text-anchor="middle" dominant-baseline="middle">passages: path, heading, text</text></svg>

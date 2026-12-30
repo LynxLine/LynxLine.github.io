@@ -1,47 +1,638 @@
-<!doctype html><html lang=ru><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon type=image/x-icon href=/favicon.ico><link rel=icon type=image/png sizes=32x32 href=/favicon-32x32.png><link rel=icon type=image/png sizes=16x16 href=/favicon-16x16.png><link rel=apple-touch-icon sizes=180x180 href=/apple-touch-icon.png><style>:root{--accent-color:#FF4D4D}</style><title>План Б для RAG: замена облачного поискового индекса локальным за один день</title><meta name=description content><meta name=keywords content='AI,MCP,Python,RAG'><meta property="og:url" content="https://lynxline.com/ru/posts/local-rag-mcp/"><meta property="og:type" content="website"><meta property="og:title" content="План Б для RAG: замена облачного поискового индекса локальным за один день"><meta property="og:description" content><meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png"><meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="План Б для RAG: замена облачного поискового индекса локальным за один день"><meta name=twitter:description content><meta property="twitter:domain" content="https://lynxline.com/ru/posts/local-rag-mcp/"><meta property="twitter:url" content="https://lynxline.com/ru/posts/local-rag-mcp/"><meta name=twitter:image content="https://lynxline.com/images/lynxline-logo.png"><link rel=canonical href=https://lynxline.com/ru/posts/local-rag-mcp/><link rel=alternate hreflang=ru href=https://lynxline.com/ru/posts/local-rag-mcp/><link rel=alternate hreflang=en href=https://lynxline.com/posts/local-rag-mcp/><link rel=alternate hreflang=ja href=https://lynxline.com/ja/posts/local-rag-mcp/><link rel=alternate hreflang=ko href=https://lynxline.com/ko/posts/local-rag-mcp/><link rel=alternate hreflang=x-default href=https://lynxline.com/posts/local-rag-mcp/><link rel=stylesheet type=text/css href=/css/normalize.min.css media=print><link rel=stylesheet type=text/css href=/css/site.min.css><link id=dark-theme rel=stylesheet href=/css/site-dark.min.css><script src=/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb+LXPLTIHAVCXeRsI="></script></head><body><script type=text/javascript>setThemeByUserPref()</script><header class=header><nav class=header-nav><div class=avatar><a href=https://lynxline.com/><img src=/images/lynxline-logo.png alt="LynxLine — lynx with neural-network ears and circuit traces"></a></div><div class=nav-title><a class=nav-brand href=https://lynxline.com/>LynxLine</a></div><div class=nav-links><div class=nav-link><a href=https://lynxline.com/services/><span data-feather=zap></span> Услуги</a></div><div class=nav-link><a href=https://lynxline.com/ru/posts/><span data-feather=layers></span> Записи</a></div><div class=nav-link><a href=https://lynxline.com/ru/tags/><span data-feather=tag></span> Теги</a></div><div class=nav-link><a href=https://lynxline.com/contact/><span data-feather=mail></span> Контакты</a></div><div class=nav-link><a href=https://github.com><span data-feather=github></span></a></div><span class=nav-icons-divider></span><div class="nav-link dark-theme-toggle"><span id=dark-theme-toggle-screen-reader-target class=sr-only></span>
-<a><span id=theme-toggle-icon data-feather=moon></span></a></div><div class=nav-link id=hamburger-menu-toggle><span id=hamburger-menu-toggle-screen-reader-target class=sr-only>menu</span>
-<a><span data-feather=menu></span></a></div><ul class="nav-hamburger-list visibility-hidden"><li class=nav-item><a href=https://lynxline.com/services/><span data-feather=zap></span> Услуги</a></li><li class=nav-item><a href=https://lynxline.com/ru/posts/><span data-feather=layers></span> Записи</a></li><li class=nav-item><a href=https://lynxline.com/ru/tags/><span data-feather=tag></span> Теги</a></li><li class=nav-item><a href=https://lynxline.com/contact/><span data-feather=mail></span> Контакты</a></li><li class=nav-item><a href=https://github.com><span data-feather=github></span></a></li><li class="nav-item dark-theme-toggle"><span id=dark-theme-toggle-screen-reader-target class=sr-only>theme</span>
-<a><span id=theme-toggle-icon data-feather=moon></span></a></li></ul></div></nav></header><main id=content><div class="post container"><div class=post-header-section><h1>План Б для RAG: замена облачного поискового индекса локальным за один день</h1><small role=doc-subtitle></small><p class=post-date>22.11.2026</p><ul class=post-tags><li class=post-tag><a href=https://lynxline.com/ru/tags/ai>AI</a></li><li class=post-tag><a href=https://lynxline.com/ru/tags/mcp>MCP</a></li><li class=post-tag><a href=https://lynxline.com/ru/tags/python>Python</a></li><li class=post-tag><a href=https://lynxline.com/ru/tags/rag>RAG</a></li></ul><p class=post-translations>Читать на другом языке:
-<a href=/posts/local-rag-mcp/ hreflang=en onclick='try{localStorage.setItem("lang-choice","en")}catch{}'>English</a>
-<a href=/ja/posts/local-rag-mcp/ hreflang=ja onclick='try{localStorage.setItem("lang-choice","ja")}catch{}'>日本語</a>
-<a href=/ko/posts/local-rag-mcp/ hreflang=ko onclick='try{localStorage.setItem("lang-choice","ko")}catch{}'>한국어</a></p></div><div class=post-content><p><p>Однажды в понедельник наш облачный поисковый сервис отключили, без даты возврата. На нём держались два инструмента нашего агента: один находит нужную таблицу базы данных по вопросу, другой ищет по документации продукта. Без них агент всё равно отвечал, но отвечал по памяти — а именно это инструмент документации должен предотвращать.</p><p>У нас было два варианта: подождать или построить локальную замену. Мы построили её за один день. Она работает как маленький контейнер рядом с сервером инструментов агента, не требует облачного аккаунта и запускается примерно за секунду. Через день облачный индекс вернулся, и мы наконец смогли сделать то, что откладывали: прогнать оба на одних и тех же вопросах и посмотреть, насколько они расходятся.</p><p>Эта статья продолжает нашу серию об инструментах для агентов через MCP. <a href=https://lynxline.com/ru/posts/sandboxed-python-mcp/>Первая</a> дала агенту песочницу для Python, <a href=https://lynxline.com/ru/posts/agent-data-artifacts-mcp/>вторая</a> передавала данные по ссылке, <a href=https://lynxline.com/ru/posts/laya-decision-model/>третья</a> опробовала маленькую модель принятия решений для поиска таблиц, а <a href=https://lynxline.com/ru/posts/agent-recall-mcp/>четвёртая</a> дала агенту возможность искать по прошлым чатам. Та статья использовала funes, который хранит свой индекс в формате <a href=https://lancedb.github.io/lancedb/>Lance</a>. Здесь Lance возвращается.</p><h2 id=что-должен-заменить-локальный-rag>Что должен заменить «локальный RAG»</h2><p>Управляемый поисковый сервис делает за вас четыре вещи:</p><ol><li><strong>Поиск по ключевым словам</strong> (BM25) со стеммингом и весами полей.</li><li><strong>Векторный поиск</strong> с моделью эмбеддингов, которую сервис вызывает за вас при индексации и при запросе.</li><li><strong>Слияние</strong> двух списков (гибридный поиск) и, опционально, <strong>реранкер</strong> сверху.</li><li><strong>Эксплуатация</strong>: хранение, масштабирование, API, ключи.</li></ol><p>Первые три укладываются в один Python-процесс. Четвёртая по большей части не нужна, когда корпус — это несколько тысяч документов, которые меняются с каждым релизом, а не каждую минуту. Наша документация — это около 2100 страниц в Markdown (справка по экранам, технические заметки, инструкции, заметки о релизах), что превращается в 9000 фрагментов. Это немного. С этим справляется CPU ноутбука.</p><h2 id=стек>Стек</h2><table><thead><tr><th>Задача</th><th>Выбор</th><th>Почему</th></tr></thead><tbody><tr><td>Хранение, BM25, векторный поиск</td><td><a href=https://lancedb.github.io/lancedb/>LanceDB</a> 0.41</td><td>одна встроенная библиотека делает оба вида поиска, файлы на диске, без сервера</td></tr><tr><td>Эмбеддинги</td><td><code>BAAI/bge-small-en-v1.5</code> через <a href=https://github.com/qdrant/fastembed>fastembed</a></td><td>384 измерения, ONNX на CPU, 33 млн параметров</td></tr><tr><td>Реранкер (опционально)</td><td><code>jinaai/jina-reranker-v1-turbo-en</code> через fastembed</td><td>маленький кросс-энкодер, тоже на CPU</td></tr><tr><td>Интерфейс для агента</td><td>инструмент MCP (<a href=https://gofastmcp.com>FastMCP</a>) или простой HTTP-маршрут</td><td>что угодно, что ваш агент уже умеет вызывать</td></tr></tbody></table><p>Никакого GPU, никакого API моделей, никакого сервера векторной базы данных. Модели скачиваются один раз при сборке образа, и контейнер работает офлайн.</p><p><img src=/posts/local-rag-mcp/diagrams/01-architecture.svg alt="Архитектура: офлайн-снапшот и сборка, гибридный поиск во время работы — всё в одном контейнере"></p><h2 id=шаг-1-нарезка-на-чанки-и-индексация>Шаг 1: нарезка на чанки и индексация</h2><p>Разрезайте каждую страницу по заголовкам <code>##</code>/<code>###</code> и храните путь заголовков вместе с фрагментом. Чанки, выровненные по заголовкам, лучше чанков фиксированного размера, потому что разделы страницы справки обычно отвечают на один вопрос каждый, а заголовок — лучшее резюме, которое дал автор.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>chunks</span>(root, max_chars<span style=color:#f92672>=</span><span style=color:#ae81ff>1600</span>):
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>for</span> path <span style=color:#f92672>in</span> sorted(Path(root)<span style=color:#f92672>.</span>rglob(<span style=color:#e6db74>&#34;*.md&#34;</span>)):
-</span></span><span style=display:flex><span>        text <span style=color:#f92672>=</span> path<span style=color:#f92672>.</span>read_text(errors<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;ignore&#34;</span>)
-</span></span><span style=display:flex><span>        title <span style=color:#f92672>=</span> next(iter(re<span style=color:#f92672>.</span>findall(<span style=color:#e6db74>r</span><span style=color:#e6db74>&#34;^# (.+)$&#34;</span>, text, re<span style=color:#f92672>.</span>M)), path<span style=color:#f92672>.</span>stem)
-</span></span><span style=display:flex><span>        <span style=color:#66d9ef>for</span> section <span style=color:#f92672>in</span> re<span style=color:#f92672>.</span>split(<span style=color:#e6db74>r</span><span style=color:#e6db74>&#34;\n(?=#{2,3} )&#34;</span>, text):
-</span></span><span style=display:flex><span>            heading <span style=color:#f92672>=</span> section<span style=color:#f92672>.</span>splitlines()[<span style=color:#ae81ff>0</span>]<span style=color:#f92672>.</span>lstrip(<span style=color:#e6db74>&#34;# &#34;</span>)<span style=color:#f92672>.</span>strip() <span style=color:#66d9ef>if</span> section<span style=color:#f92672>.</span>startswith(<span style=color:#e6db74>&#34;#&#34;</span>) <span style=color:#66d9ef>else</span> <span style=color:#e6db74>&#34;&#34;</span>
-</span></span><span style=display:flex><span>            <span style=color:#66d9ef>for</span> i <span style=color:#f92672>in</span> range(<span style=color:#ae81ff>0</span>, len(section), max_chars):
-</span></span><span style=display:flex><span>                <span style=color:#66d9ef>yield</span> {<span style=color:#e6db74>&#34;path&#34;</span>: str(path<span style=color:#f92672>.</span>relative_to(root)), <span style=color:#e6db74>&#34;title&#34;</span>: title, <span style=color:#e6db74>&#34;heading&#34;</span>: heading, <span style=color:#e6db74>&#34;text&#34;</span>: section[i:i <span style=color:#f92672>+</span> max_chars]}
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>build</span>(root, data_dir):
-</span></span><span style=display:flex><span>    rows <span style=color:#f92672>=</span> list(chunks(root))
-</span></span><span style=display:flex><span>    embedder <span style=color:#f92672>=</span> TextEmbedding(<span style=color:#e6db74>&#34;BAAI/bge-small-en-v1.5&#34;</span>)
-</span></span><span style=display:flex><span>    vectors <span style=color:#f92672>=</span> embedder<span style=color:#f92672>.</span>embed([<span style=color:#e6db74>f</span><span style=color:#e6db74>&#34;</span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;title&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#e6db74> &gt; </span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;heading&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#ae81ff>\n</span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;text&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#e6db74>&#34;</span> <span style=color:#66d9ef>for</span> r <span style=color:#f92672>in</span> rows], batch_size<span style=color:#f92672>=</span><span style=color:#ae81ff>64</span>)
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>for</span> r, v <span style=color:#f92672>in</span> zip(rows, vectors):
-</span></span><span style=display:flex><span>        r[<span style=color:#e6db74>&#34;vector&#34;</span>] <span style=color:#f92672>=</span> v<span style=color:#f92672>.</span>tolist()
-</span></span><span style=display:flex><span>    table <span style=color:#f92672>=</span> lancedb<span style=color:#f92672>.</span>connect(data_dir)<span style=color:#f92672>.</span>create_table(<span style=color:#e6db74>&#34;docs&#34;</span>, data<span style=color:#f92672>=</span>rows, mode<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;overwrite&#34;</span>)
-</span></span><span style=display:flex><span>    table<span style=color:#f92672>.</span>create_fts_index(<span style=color:#e6db74>&#34;text&#34;</span>, use_tantivy<span style=color:#f92672>=</span><span style=color:#66d9ef>False</span>, language<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;English&#34;</span>, stem<span style=color:#f92672>=</span><span style=color:#66d9ef>True</span>, remove_stop_words<span style=color:#f92672>=</span><span style=color:#66d9ef>True</span>)
-</span></span></code></pre></div><p>Эмбеддите заголовок страницы и заголовок раздела вместе с текстом. Фрагмент «Нажмите Insert, чтобы добавить запись» ничего не значит без «Простои оборудования > Ввод событий» над ним.</p><h2 id=шаг-2-гибридный-поиск-с-reciprocal-rank-fusion>Шаг 2: гибридный поиск с reciprocal rank fusion</h2><p>Запустите оба поиска, затем объедините их по <strong>рангу</strong>, а не по оценке. Оценки BM25 и косинусные расстояния живут в разных масштабах, и reciprocal rank fusion (RRF) позволяет не калибровать их: каждый список даёт документу <code>1 / (60 + rank)</code>, а решают суммы.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>search</span>(self, query, k<span style=color:#f92672>=</span><span style=color:#ae81ff>5</span>):
-</span></span><span style=display:flex><span>    vec <span style=color:#f92672>=</span> next(iter(self<span style=color:#f92672>.</span>embedder<span style=color:#f92672>.</span>embed([QUERY_PREFIX <span style=color:#f92672>+</span> query])))
-</span></span><span style=display:flex><span>    keyword <span style=color:#f92672>=</span> self<span style=color:#f92672>.</span>table<span style=color:#f92672>.</span>search(query, query_type<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;fts&#34;</span>)<span style=color:#f92672>.</span>with_row_id(<span style=color:#66d9ef>True</span>)<span style=color:#f92672>.</span>limit(<span style=color:#ae81ff>50</span>)<span style=color:#f92672>.</span>to_list()
-</span></span><span style=display:flex><span>    semantic <span style=color:#f92672>=</span> self<span style=color:#f92672>.</span>table<span style=color:#f92672>.</span>search(vec)<span style=color:#f92672>.</span>distance_type(<span style=color:#e6db74>&#34;cosine&#34;</span>)<span style=color:#f92672>.</span>with_row_id(<span style=color:#66d9ef>True</span>)<span style=color:#f92672>.</span>limit(<span style=color:#ae81ff>50</span>)<span style=color:#f92672>.</span>to_list()
-</span></span><span style=display:flex><span>    scores, rows <span style=color:#f92672>=</span> {}, {}
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>for</span> hits <span style=color:#f92672>in</span> (keyword, semantic):
-</span></span><span style=display:flex><span>        <span style=color:#66d9ef>for</span> rank, r <span style=color:#f92672>in</span> enumerate(hits):
-</span></span><span style=display:flex><span>            scores[r[<span style=color:#e6db74>&#34;_rowid&#34;</span>]] <span style=color:#f92672>=</span> scores<span style=color:#f92672>.</span>get(r[<span style=color:#e6db74>&#34;_rowid&#34;</span>], <span style=color:#ae81ff>0</span>) <span style=color:#f92672>+</span> <span style=color:#ae81ff>1</span> <span style=color:#f92672>/</span> (<span style=color:#ae81ff>60</span> <span style=color:#f92672>+</span> rank <span style=color:#f92672>+</span> <span style=color:#ae81ff>1</span>)
-</span></span><span style=display:flex><span>            rows[r[<span style=color:#e6db74>&#34;_rowid&#34;</span>]] <span style=color:#f92672>=</span> r
-</span></span><span style=display:flex><span>    top <span style=color:#f92672>=</span> [rows[i] <span style=color:#66d9ef>for</span> i <span style=color:#f92672>in</span> sorted(scores, key<span style=color:#f92672>=</span>scores<span style=color:#f92672>.</span>get, reverse<span style=color:#f92672>=</span><span style=color:#66d9ef>True</span>)[:max(k, <span style=color:#ae81ff>10</span>)]]
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>if</span> self<span style=color:#f92672>.</span>reranker:
-</span></span><span style=display:flex><span>        ce <span style=color:#f92672>=</span> list(self<span style=color:#f92672>.</span>reranker<span style=color:#f92672>.</span>rerank(query, [<span style=color:#e6db74>f</span><span style=color:#e6db74>&#34;</span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;title&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#e6db74> &gt; </span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;heading&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#ae81ff>\n</span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;text&#39;</span>][:<span style=color:#ae81ff>1000</span>]<span style=color:#e6db74>}</span><span style=color:#e6db74>&#34;</span> <span style=color:#66d9ef>for</span> r <span style=color:#f92672>in</span> top]))
-</span></span><span style=display:flex><span>        top <span style=color:#f92672>=</span> [r <span style=color:#66d9ef>for</span> _, r <span style=color:#f92672>in</span> sorted(zip(ce, top), key<span style=color:#f92672>=</span><span style=color:#66d9ef>lambda</span> p: <span style=color:#f92672>-</span>p[<span style=color:#ae81ff>0</span>])]
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> top[:k]
-</span></span></code></pre></div><p><code>QUERY_PREFIX</code> — это инструкция, с которой модели bge были обучены на стороне запроса («Represent this sentence for searching relevant passages: »). Фрагменты эмбеддятся без неё.</p><h2 id=шаг-3-предоставить-это-как-инструмент>Шаг 3: предоставить это как инструмент</h2><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span>mcp <span style=color:#f92672>=</span> FastMCP(<span style=color:#e6db74>&#34;local-docs&#34;</span>)
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#a6e22e>@mcp.tool</span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>search_documentation</span>(query: str, k: int <span style=color:#f92672>=</span> <span style=color:#ae81ff>5</span>) <span style=color:#f92672>-&gt;</span> list[dict]:
-</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;&#34;&#34;Search the product documentation. Returns passages with file path and heading; cite the path.&#34;&#34;&#34;</span>
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> search(query, min(k, <span style=color:#ae81ff>10</span>))
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>mcp<span style=color:#f92672>.</span>run(transport<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http&#34;</span>, host<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;0.0.0.0&#34;</span>, port<span style=color:#f92672>=</span><span style=color:#ae81ff>8080</span>)
-</span></span></code></pre></div><p>Это вся обобщённая версия: около 90 строк, протестированная на выборке из 300 страниц (686 фрагментов проиндексированы за 70 с на ноутбуке, 0,5–0,7 с на вызов инструмента при включённом реранкере).</p><h2 id=шаг-4-часть-специфичная-именно-для-вас>Шаг 4: часть, специфичная именно для вас</h2><p>Обобщённый конвейер проводит вас большую часть пути. Остальное взялось не из библиотеки, а из набора для оценки. В нашей продакшен-версии числа изменили следующие вещи:</p><ul><li><strong>У структурированных полей свои собственные веса.</strong> BM25 работает по нескольким полям: <code>title</code> ×3, имя и код страницы ×3, <code>headings</code> ×2, <code>text</code> ×1.</li><li><strong>Коды в запросе — точные сигналы.</strong> Когда вопрос называет код страницы (<code>MT.0020</code>), собственная страница справки этого кода закрепляется на первом месте. Эмбеддинги смазывают коды; фильтр — нет.</li><li><strong>Руководства побеждают заметки о релизах,</strong> если вопрос не спрашивает о версии или релизе. Заметки о релизах упоминают всё и не объясняют ничего.</li><li><strong>Не больше двух фрагментов на страницу,</strong> чтобы одна длинная страница не заполнила весь список результатов.</li><li><strong>Популярность как априорная вероятность</strong> (для инструмента поиска таблиц): таблица, которую упоминают многие другие описания таблиц, вероятнее окажется ответом, чем малоизвестное представление с похожим именем. Именно эта единственная априорная вероятность дала там наш самый большой выигрыш.</li></ul><p>Каждое из этих правил — строка или две кода подсчёта оценки, настроенная по фиксированному набору вопросов (<code>hit@k</code>, <code>MRR</code>) и перезапускаемая после каждого изменения. Без этого набора мы настраивали бы всё на глазок.</p><h2 id=шаг-5-сделать-запуск-скучным>Шаг 5: сделать запуск скучным</h2><p>Эмбеддинг 9000 фрагментов занимает около 22 минут на CPU ноутбука, так что контейнер никогда не должен делать это при запуске. Мы разбили конвейер на три этапа:</p><table><thead><tr><th>Этап</th><th>Когда</th><th>Стоимость</th></tr></thead><tbody><tr><td><code>snapshot</code>: корпус → parquet со строками и векторами float16</td><td>когда меняются документы; результат коммитится</td><td>полный прогон около 25 мин на ноутбуке, минуты на многоядерной машине; неизменившиеся фрагменты переиспользуют свои векторы (по ключу — хэшу имени модели и текста)</td></tr><tr><td><code>build</code>: parquet → таблицы Lance и полнотекстовые индексы</td><td><code>docker build</code></td><td>3 с</td></tr><tr><td><code>serve</code>: открыть таблицы, загрузить модели</td><td>запуск контейнера</td><td>1–2 с</td></tr></tbody></table><p>Оба корпуса (документация и описания таблиц) вместе дают снапшот parquet на 12 МБ. Модели запечены в образ, контейнер работает с <code>HF_HUB_OFFLINE=1</code> и готов за 4 с при выключенной сети. Простаивающая память — около 200 МБ.</p><h2 id=сравнение-которое-раньше-было-невозможно>Сравнение, которое раньше было невозможно</h2><p>Когда облачный индекс вернулся, мы прогнали обе системы на 15 вопросах по документации из нашего набора для оценки агента. У каждого вопроса есть набор эталонных кодов страниц: страниц, которые правильный ответ обязан процитировать. Результат считается попаданием на ранге <em>n</em>, если <em>n</em>-й фрагмент принадлежит одной из этих страниц или называет её. Оба индекса построены из одной и той же базы знаний в Markdown.</p><p>На облачной стороне мы попробовали три режима на одном и том же индексе: только ключевые слова, гибридный (ключевые слова плюс векторы <code>text-embedding-3-small</code>, 1536 измерений) и гибридный с семантическим реранкером сервиса. Каждый вопрос задавался дважды: как короткий поисковый запрос, который написал бы агент, и как исходный вопрос пользователя.</p><p><strong>Запросы в стиле агента</strong> (например, <em>«equipment downtime registration screen»</em>):</p><table><thead><tr><th>Система</th><th>hit@1</th><th>hit@5</th><th>MRR</th><th>задержка p50</th></tr></thead><tbody><tr><td>Локально: гибрид + реранк</td><td>0,60</td><td>0,87</td><td>0,71</td><td>0,99 с</td></tr><tr><td>Локально: гибрид, без реранка</td><td>0,60</td><td>0,80</td><td>0,70</td><td><strong>0,03 с</strong></td></tr><tr><td>Облако: ключевые слова</td><td>0,40</td><td>0,80</td><td>0,57</td><td>0,87 с</td></tr><tr><td>Облако: гибрид</td><td><strong>0,67</strong></td><td><strong>1,00</strong></td><td><strong>0,81</strong></td><td>1,10 с</td></tr><tr><td>Облако: гибрид + семантический реранк</td><td>0,53</td><td>0,80</td><td>0,67</td><td>1,18 с</td></tr></tbody></table><p><strong>Исходные вопросы пользователя</strong> (например, <em>«How is equipment downtime registered? Is it the same as a planned outage, and where do I record it?»</em>):</p><table><thead><tr><th>Система</th><th>hit@1</th><th>hit@5</th><th>MRR</th><th>задержка p50</th></tr></thead><tbody><tr><td>Локально: гибрид + реранк</td><td>0,47</td><td>0,87</td><td><strong>0,64</strong></td><td>1,11 с</td></tr><tr><td>Локально: гибрид, без реранка</td><td>0,47</td><td>0,80</td><td>0,57</td><td><strong>0,04 с</strong></td></tr><tr><td>Облако: ключевые слова</td><td>0,27</td><td>0,67</td><td>0,47</td><td>0,92 с</td></tr><tr><td>Облако: гибрид</td><td>0,47</td><td><strong>0,93</strong></td><td>0,63</td><td>1,17 с</td></tr><tr><td>Облако: гибрид + семантический реранк</td><td><strong>0,53</strong></td><td>0,73</td><td>0,61</td><td>1,31 с</td></tr></tbody></table><p>Как это читать:</p><ul><li><strong>Облачный гибрид — лучшая система на чистых запросах.</strong> Он нашёл эталонную страницу в топ-5 для всех 15. Здесь проявляется его более крупная модель эмбеддингов, особенно на коротких запросах с малым пересечением по словам.</li><li><strong>На исходных вопросах обе системы на одном уровне</strong> (MRR 0,64 против 0,63). Длинным, разговорным вопросам нужен реранкер; без него локальный MRR падает до 0,57.</li><li><strong>Поиск только по ключевым словам явно хуже</strong> с обеих сторон. Если ваш «локальный RAG» — это только BM25, вы теряете 15–25 пунктов MRR.</li><li><strong>Семантический реранкер облака не помог</strong> на этом наборе. Он поднял некоторые эталонные страницы на первое место, но вытолкнул другие из топ-5. Измеряйте, прежде чем платить за это.</li><li><strong>Пятнадцать вопросов — маленькая выборка.</strong> Один вопрос двигает hit@k на 0,067. Считайте различия меньше 0,1 шумом. На полном наборе из 69 вопросов по документации локальный движок даёт hit@5 0,83, MRR 0,64 — согласуется с цифрами выше.</li></ul><h3 id=поиск-таблиц-где-окупаются-доменные-правила>Поиск таблиц: где окупаются доменные правила</h3><p>Второй инструмент сопоставляет вопрос с одним из примерно 3300 описаний таблиц. В облачном индексе те же описания (3298 документов, векторы <code>text-embedding-3-small</code>, семантическая настройка). Та же процедура: 15 вопросов из набора, эталон — таблицы, которые использует правильный ответ.</p><table><thead><tr><th>Система</th><th>Запрос агента: hit@1</th><th>hit@5</th><th>MRR</th><th>Исходный вопрос: hit@1</th><th>hit@5</th><th>MRR</th></tr></thead><tbody><tr><td>Локально: гибрид + априорные + реранк</td><td><strong>0,53</strong></td><td><strong>0,87</strong></td><td><strong>0,67</strong></td><td><strong>0,67</strong></td><td><strong>0,80</strong></td><td><strong>0,72</strong></td></tr><tr><td>Облако: ключевые слова</td><td>0,27</td><td>0,33</td><td>0,33</td><td>0,13</td><td>0,40</td><td>0,26</td></tr><tr><td>Облако: гибрид</td><td>0,27</td><td>0,53</td><td>0,40</td><td>0,27</td><td>0,73</td><td>0,49</td></tr><tr><td>Облако: гибрид + семантический реранк</td><td>0,47</td><td><strong>0,87</strong></td><td>0,62</td><td>0,33</td><td>0,73</td><td>0,49</td></tr></tbody></table><p>Здесь картина переворачивается. Имена таблиц — это плотные аббревиатуры, и многие таблицы делят между собой большинство слов («дневные итоги по площадке», «месячные итоги по площадке», доступная только для чтения дневная сводка того же самого). Обобщённая релевантность не может их разделить, а априорная вероятность по популярности, сигнал временного масштаба («дневной», «месячный») и раскрытие аббревиатур в именах — могут. Семантический реранкер облака окупает свою стоимость на этом индексе (MRR 0,40 → 0,62 на запросах агента), но на исходных вопросах всё равно сильно отстаёт.</p><p><strong>Одна честная оговорка насчёт обоих инструментов:</strong> локальные веса были настроены на том же наборе, из которого взяты эти 15 вопросов. Это преимущество «в рамках выборки», которого нет у облачного индекса. Больше всего это важно для поиска таблиц, где правила наиболее специфичны. Читайте разрыв в поиске таблиц как «доменные правила стоят многого», а не как «локальный движок в целом лучше».</p><h2 id=насколько-это-быстро>Насколько это быстро?</h2><table><thead><tr><th>Шаг</th><th>Медиана</th></tr></thead><tbody><tr><td>Эмбеддинг запроса (bge-small)</td><td>13 мс</td></tr><tr><td>BM25 + векторный поиск, топ-100 каждый</td><td>30–40 мс</td></tr><tr><td>Реранк кросс-энкодером, 20 фрагментов</td><td>~1000 мс</td></tr><tr><td>Реранк кросс-энкодером, 10 фрагментов</td><td>~500 мс</td></tr></tbody></table><p>Поиск сам по себе практически бесплатен — время уходит на реранкер. Реранк 10 фрагментов вместо 20 сократил стоимость вдвое без изменений на запросах в стиле агента (MRR 0,71 в обоих случаях) и с небольшой потерей на исходных вопросах (0,64 → 0,61). Если ваш агент пишет хорошие поисковые запросы — а описание инструмента может это требовать — можно выключить реранкер и отвечать за ~40 мс.</p><p>Облачные цифры включают сетевой путь туда-обратно от ноутбука в Европе до региона в США и, в гибридном режиме, собственный вызов сервисом модели эмбеддингов. В том же регионе они были бы ниже. В локальных цифрах сетевого перехода нет вовсе.</p><h2 id=плюсы-и-минусы>Плюсы и минусы</h2><table><thead><tr><th>Локально</th><th>Облачный поисковый сервис</th></tr></thead><tbody><tr><td>Нет аккаунта, нет ключей, нет исходящего трафика: документы не покидают машину</td><td>Управляется провайдером: масштабирование, доступность, проверки безопасности — не ваша забота</td></tr><tr><td>Индекс — это файл: версионируется вместе с кодом, воспроизводим, поддаётся diff</td><td>Индекс живёт в сервисе; пересборка — это пайплайн, а не коммит</td></tr><tr><td>Любое правило ранжирования можно менять и тестировать (поиск таблиц: MRR 0,72 против 0,49 на исходных вопросах)</td><td>Ручки ранжирования ограничены тем, что открывает сервис</td></tr><tr><td>30–40 мс без реранка</td><td>Из коробки доступны более крупные модели эмбеддингов</td></tr><tr><td>Работает в air-gapped и клиентских инсталляциях</td><td>Справляется с миллионами документов и частыми обновлениями</td></tr><tr><td>Вы сами владеете настройкой, обновлением моделей и набором для оценки</td><td>Лучшее качество с первой попытки на коротких, общих запросах (документация: MRR 0,81 против 0,71)</td></tr><tr><td>Образ на ~2 ГБ с моделями и рантаймом; реранкер нагружает CPU</td><td>Постоянный ежемесячный счёт за единицу поиска плюс вызовы эмбеддингов</td></tr></tbody></table><h2 id=чего-ожидать-если-вы-это-сделаете>Чего ожидать, если вы это сделаете</h2><ul><li><strong>День первый:</strong> обобщённый конвейер выше, контейнер и инструменты агента, переключённые на него. Агент снова цитирует настоящие страницы.</li><li><strong>День второй:</strong> набор из 50–100 реальных вопросов с известными ответами и доменные правила из шага 4. Здесь вы приближаетесь к гибридному режиму облака.</li><li><strong>Постоянно:</strong> перезапускайте <code>snapshot</code>, когда меняется документация, и перезапускайте оценку каждый раз, когда трогаете вес. Смена модели эмбеддингов означает переэмбеддинг всего, так что выберите одну и держитесь её.</li><li><strong>Не подходит для:</strong> корпусов, которые меняются каждую минуту, миллионов документов или множества языков (bge-small — английская модель; есть многоязычные модели, но сначала оцените их).</li></ul><h2 id=ограничения>Ограничения</h2><ul><li><strong>Размер эмбеддинга важен на коротких запросах.</strong> 384-мерная модель на CPU дешёвая и хорошая, но не такая хорошая, как 1536-мерная модель через API, на коротких запросах с малым пересечением слов. Доменные правила и реранкер закрывают большую часть разрыва, но не убирают его целиком.</li><li><strong>Кросс-энкодер — это налог на CPU.</strong> Около секунды на 20 фрагментов. Закладывайте это в размер контейнера или ограничивайте его длинными вопросами.</li><li><strong>Набор для оценки — это и есть продукт.</strong> Каждая цифра в этой статье взялась из набора вопросов, который кто-то должен был написать и оценить. Без него нельзя понять, помогло ли изменение, и нечего с чем сравнивать.</li><li><strong>Настроено внутри выборки.</strong> Наши веса взялись из того же набора вопросов, что и сравнение. Для честного реванша нужен отложенный набор, написанный после настройки.</li></ul><h2 id=итог>Итог</h2><p>Облачный поисковый индекс удобен, но не незаменим. Для корпуса из нескольких тысяч документов встроенный движок с BM25 и векторами, маленькая модель эмбеддингов на CPU и reciprocal rank fusion дают рабочую замену за один день. С парой доменных правил и реранкером результат укладывается в шум по сравнению с гибридным режимом облака на вопросах по документации, немного отстаёт на чистых коротких запросах и уверенно опережает на поиске таблиц, где всю работу делают доменные правила. В обмен на это индекс становится файлом в вашем репозитории, ранжирование — кодом, который можно тестировать, и ничего не покидает машину. Конвейер — это лёгкая часть. Первое, что мы построили бы в следующий раз, — это набор вопросов.</p></p><div class=post-comments><div id=disqus_thread></div><script>window.disqus_config=function(){},function(){if(["localhost","127.0.0.1"].indexOf(window.location.hostname)!=-1){document.getElementById("disqus_thread").innerHTML="Disqus comments not available by default when the website is previewed locally.";return}var t=document,e=t.createElement("script");e.async=!0,e.src="//lynxline.disqus.com/embed.js",e.setAttribute("data-timestamp",+new Date),(t.head||t.body).appendChild(e)}()</script><noscript>Please enable JavaScript to view the <a href=https://disqus.com/?ref_noscript>comments powered by Disqus.</a></noscript><a href=https://disqus.com class=dsq-brlink>comments powered by <span class=logo-disqus>Disqus</span></a></div></div><div class=prev-next></div></div></main><footer class=footer><span>Made using <a target=_blank href=https://gohugo.io/>HUGO</a></span></footer></body></html>
+<!DOCTYPE html>
+<html lang="ru"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>План Б для RAG: замена облачного поискового индекса локальным за один день</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='AI, MCP, Python, RAG'>
+
+    <meta property="og:url" content="https://lynxline.com/ru/posts/local-rag-mcp/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="План Б для RAG: замена облачного поискового индекса локальным за один день">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="План Б для RAG: замена облачного поискового индекса локальным за один день">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/ru/posts/local-rag-mcp/">
+    <meta property="twitter:url" content="https://lynxline.com/ru/posts/local-rag-mcp/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/ru/posts/local-rag-mcp/" />
+
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/local-rag-mcp/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/local-rag-mcp/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Услуги </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ru/posts/"><span data-feather='layers'></span> Записи </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ru/tags/"><span data-feather='tag'></span> Теги </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Контакты </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Услуги </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ru/posts/"><span data-feather='layers'></span> Записи </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ru/tags/"><span data-feather='tag'></span> Теги </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Контакты </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header>
+<main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>План Б для RAG: замена облачного поискового индекса локальным за один день</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">22.11.2026
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/ai">AI</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/mcp">MCP</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/python">Python</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/rag">RAG</a></li>
+        
+        </ul>
+
+        
+        <p class="post-translations">Читать на другом языке:
+        
+            <a href="/posts/local-rag-mcp/" hreflang="en" onclick="try { localStorage.setItem('lang-choice', 'en') } catch (e) {}">English</a>
+        
+            <a href="/ja/posts/local-rag-mcp/" hreflang="ja" onclick="try { localStorage.setItem('lang-choice', 'ja') } catch (e) {}">日本語</a>
+        
+            <a href="/ko/posts/local-rag-mcp/" hreflang="ko" onclick="try { localStorage.setItem('lang-choice', 'ko') } catch (e) {}">한국어</a>
+        
+        </p>
+        
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>Однажды в понедельник наш облачный поисковый сервис отключили, без даты возврата. На нём держались два инструмента нашего агента: один находит нужную таблицу базы данных по вопросу, другой ищет по документации продукта. Без них агент всё равно отвечал, но отвечал по памяти — а именно это инструмент документации должен предотвращать.</p>
+<p>У нас было два варианта: подождать или построить локальную замену. Мы построили её за один день. Она работает как маленький контейнер рядом с сервером инструментов агента, не требует облачного аккаунта и запускается примерно за секунду. Через день облачный индекс вернулся, и мы наконец смогли сделать то, что откладывали: прогнать оба на одних и тех же вопросах и посмотреть, насколько они расходятся.</p>
+<p>Эта статья продолжает нашу серию об инструментах для агентов через MCP. <a href="https://lynxline.com/ru/posts/sandboxed-python-mcp/">Первая</a> дала агенту песочницу для Python, <a href="https://lynxline.com/ru/posts/agent-data-artifacts-mcp/">вторая</a> передавала данные по ссылке, <a href="https://lynxline.com/ru/posts/laya-decision-model/">третья</a> опробовала маленькую модель принятия решений для поиска таблиц, а <a href="https://lynxline.com/ru/posts/agent-recall-mcp/">четвёртая</a> дала агенту возможность искать по прошлым чатам. Та статья использовала funes, который хранит свой индекс в формате <a href="https://lancedb.github.io/lancedb/">Lance</a>. Здесь Lance возвращается.</p>
+<h2 id="что-должен-заменить-локальный-rag">Что должен заменить «локальный RAG»</h2>
+<p>Управляемый поисковый сервис делает за вас четыре вещи:</p>
+<ol>
+<li><strong>Поиск по ключевым словам</strong> (BM25) со стеммингом и весами полей.</li>
+<li><strong>Векторный поиск</strong> с моделью эмбеддингов, которую сервис вызывает за вас при индексации и при запросе.</li>
+<li><strong>Слияние</strong> двух списков (гибридный поиск) и, опционально, <strong>реранкер</strong> сверху.</li>
+<li><strong>Эксплуатация</strong>: хранение, масштабирование, API, ключи.</li>
+</ol>
+<p>Первые три укладываются в один Python-процесс. Четвёртая по большей части не нужна, когда корпус — это несколько тысяч документов, которые меняются с каждым релизом, а не каждую минуту. Наша документация — это около 2100 страниц в Markdown (справка по экранам, технические заметки, инструкции, заметки о релизах), что превращается в 9000 фрагментов. Это немного. С этим справляется CPU ноутбука.</p>
+<h2 id="стек">Стек</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Задача</th>
+					<th>Выбор</th>
+					<th>Почему</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Хранение, BM25, векторный поиск</td>
+					<td><a href="https://lancedb.github.io/lancedb/">LanceDB</a> 0.41</td>
+					<td>одна встроенная библиотека делает оба вида поиска, файлы на диске, без сервера</td>
+			</tr>
+			<tr>
+					<td>Эмбеддинги</td>
+					<td><code>BAAI/bge-small-en-v1.5</code> через <a href="https://github.com/qdrant/fastembed">fastembed</a></td>
+					<td>384 измерения, ONNX на CPU, 33 млн параметров</td>
+			</tr>
+			<tr>
+					<td>Реранкер (опционально)</td>
+					<td><code>jinaai/jina-reranker-v1-turbo-en</code> через fastembed</td>
+					<td>маленький кросс-энкодер, тоже на CPU</td>
+			</tr>
+			<tr>
+					<td>Интерфейс для агента</td>
+					<td>инструмент MCP (<a href="https://gofastmcp.com">FastMCP</a>) или простой HTTP-маршрут</td>
+					<td>что угодно, что ваш агент уже умеет вызывать</td>
+			</tr>
+	</tbody>
+</table>
+<p>Никакого GPU, никакого API моделей, никакого сервера векторной базы данных. Модели скачиваются один раз при сборке образа, и контейнер работает офлайн.</p>
+<p><img src="/posts/local-rag-mcp/diagrams/01-architecture.svg" alt="Архитектура: офлайн-снапшот и сборка, гибридный поиск во время работы — всё в одном контейнере"></p>
+<h2 id="шаг-1-нарезка-на-чанки-и-индексация">Шаг 1: нарезка на чанки и индексация</h2>
+<p>Разрезайте каждую страницу по заголовкам <code>##</code>/<code>###</code> и храните путь заголовков вместе с фрагментом. Чанки, выровненные по заголовкам, лучше чанков фиксированного размера, потому что разделы страницы справки обычно отвечают на один вопрос каждый, а заголовок — лучшее резюме, которое дал автор.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">chunks</span>(root, max_chars<span style="color:#f92672">=</span><span style="color:#ae81ff">1600</span>):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> path <span style="color:#f92672">in</span> sorted(Path(root)<span style="color:#f92672">.</span>rglob(<span style="color:#e6db74">&#34;*.md&#34;</span>)):
+</span></span><span style="display:flex;"><span>        text <span style="color:#f92672">=</span> path<span style="color:#f92672">.</span>read_text(errors<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;ignore&#34;</span>)
+</span></span><span style="display:flex;"><span>        title <span style="color:#f92672">=</span> next(iter(re<span style="color:#f92672">.</span>findall(<span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;^# (.+)$&#34;</span>, text, re<span style="color:#f92672">.</span>M)), path<span style="color:#f92672">.</span>stem)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> section <span style="color:#f92672">in</span> re<span style="color:#f92672">.</span>split(<span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;\n(?=#{2,3} )&#34;</span>, text):
+</span></span><span style="display:flex;"><span>            heading <span style="color:#f92672">=</span> section<span style="color:#f92672">.</span>splitlines()[<span style="color:#ae81ff">0</span>]<span style="color:#f92672">.</span>lstrip(<span style="color:#e6db74">&#34;# &#34;</span>)<span style="color:#f92672">.</span>strip() <span style="color:#66d9ef">if</span> section<span style="color:#f92672">.</span>startswith(<span style="color:#e6db74">&#34;#&#34;</span>) <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">0</span>, len(section), max_chars):
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">yield</span> {<span style="color:#e6db74">&#34;path&#34;</span>: str(path<span style="color:#f92672">.</span>relative_to(root)), <span style="color:#e6db74">&#34;title&#34;</span>: title, <span style="color:#e6db74">&#34;heading&#34;</span>: heading, <span style="color:#e6db74">&#34;text&#34;</span>: section[i:i <span style="color:#f92672">+</span> max_chars]}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">build</span>(root, data_dir):
+</span></span><span style="display:flex;"><span>    rows <span style="color:#f92672">=</span> list(chunks(root))
+</span></span><span style="display:flex;"><span>    embedder <span style="color:#f92672">=</span> TextEmbedding(<span style="color:#e6db74">&#34;BAAI/bge-small-en-v1.5&#34;</span>)
+</span></span><span style="display:flex;"><span>    vectors <span style="color:#f92672">=</span> embedder<span style="color:#f92672">.</span>embed([<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;title&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74"> &gt; </span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;heading&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;text&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#66d9ef">for</span> r <span style="color:#f92672">in</span> rows], batch_size<span style="color:#f92672">=</span><span style="color:#ae81ff">64</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> r, v <span style="color:#f92672">in</span> zip(rows, vectors):
+</span></span><span style="display:flex;"><span>        r[<span style="color:#e6db74">&#34;vector&#34;</span>] <span style="color:#f92672">=</span> v<span style="color:#f92672">.</span>tolist()
+</span></span><span style="display:flex;"><span>    table <span style="color:#f92672">=</span> lancedb<span style="color:#f92672">.</span>connect(data_dir)<span style="color:#f92672">.</span>create_table(<span style="color:#e6db74">&#34;docs&#34;</span>, data<span style="color:#f92672">=</span>rows, mode<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;overwrite&#34;</span>)
+</span></span><span style="display:flex;"><span>    table<span style="color:#f92672">.</span>create_fts_index(<span style="color:#e6db74">&#34;text&#34;</span>, use_tantivy<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, language<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;English&#34;</span>, stem<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>, remove_stop_words<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
+</span></span></code></pre></div><p>Эмбеддите заголовок страницы и заголовок раздела вместе с текстом. Фрагмент «Нажмите Insert, чтобы добавить запись» ничего не значит без «Простои оборудования &gt; Ввод событий» над ним.</p>
+<h2 id="шаг-2-гибридный-поиск-с-reciprocal-rank-fusion">Шаг 2: гибридный поиск с reciprocal rank fusion</h2>
+<p>Запустите оба поиска, затем объедините их по <strong>рангу</strong>, а не по оценке. Оценки BM25 и косинусные расстояния живут в разных масштабах, и reciprocal rank fusion (RRF) позволяет не калибровать их: каждый список даёт документу <code>1 / (60 + rank)</code>, а решают суммы.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">search</span>(self, query, k<span style="color:#f92672">=</span><span style="color:#ae81ff">5</span>):
+</span></span><span style="display:flex;"><span>    vec <span style="color:#f92672">=</span> next(iter(self<span style="color:#f92672">.</span>embedder<span style="color:#f92672">.</span>embed([QUERY_PREFIX <span style="color:#f92672">+</span> query])))
+</span></span><span style="display:flex;"><span>    keyword <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>table<span style="color:#f92672">.</span>search(query, query_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;fts&#34;</span>)<span style="color:#f92672">.</span>with_row_id(<span style="color:#66d9ef">True</span>)<span style="color:#f92672">.</span>limit(<span style="color:#ae81ff">50</span>)<span style="color:#f92672">.</span>to_list()
+</span></span><span style="display:flex;"><span>    semantic <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>table<span style="color:#f92672">.</span>search(vec)<span style="color:#f92672">.</span>distance_type(<span style="color:#e6db74">&#34;cosine&#34;</span>)<span style="color:#f92672">.</span>with_row_id(<span style="color:#66d9ef">True</span>)<span style="color:#f92672">.</span>limit(<span style="color:#ae81ff">50</span>)<span style="color:#f92672">.</span>to_list()
+</span></span><span style="display:flex;"><span>    scores, rows <span style="color:#f92672">=</span> {}, {}
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> hits <span style="color:#f92672">in</span> (keyword, semantic):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> rank, r <span style="color:#f92672">in</span> enumerate(hits):
+</span></span><span style="display:flex;"><span>            scores[r[<span style="color:#e6db74">&#34;_rowid&#34;</span>]] <span style="color:#f92672">=</span> scores<span style="color:#f92672">.</span>get(r[<span style="color:#e6db74">&#34;_rowid&#34;</span>], <span style="color:#ae81ff">0</span>) <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span> <span style="color:#f92672">/</span> (<span style="color:#ae81ff">60</span> <span style="color:#f92672">+</span> rank <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>            rows[r[<span style="color:#e6db74">&#34;_rowid&#34;</span>]] <span style="color:#f92672">=</span> r
+</span></span><span style="display:flex;"><span>    top <span style="color:#f92672">=</span> [rows[i] <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> sorted(scores, key<span style="color:#f92672">=</span>scores<span style="color:#f92672">.</span>get, reverse<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)[:max(k, <span style="color:#ae81ff">10</span>)]]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>reranker:
+</span></span><span style="display:flex;"><span>        ce <span style="color:#f92672">=</span> list(self<span style="color:#f92672">.</span>reranker<span style="color:#f92672">.</span>rerank(query, [<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;title&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74"> &gt; </span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;heading&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;text&#39;</span>][:<span style="color:#ae81ff">1000</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#66d9ef">for</span> r <span style="color:#f92672">in</span> top]))
+</span></span><span style="display:flex;"><span>        top <span style="color:#f92672">=</span> [r <span style="color:#66d9ef">for</span> _, r <span style="color:#f92672">in</span> sorted(zip(ce, top), key<span style="color:#f92672">=</span><span style="color:#66d9ef">lambda</span> p: <span style="color:#f92672">-</span>p[<span style="color:#ae81ff">0</span>])]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> top[:k]
+</span></span></code></pre></div><p><code>QUERY_PREFIX</code> — это инструкция, с которой модели bge были обучены на стороне запроса («Represent this sentence for searching relevant passages: »). Фрагменты эмбеддятся без неё.</p>
+<h2 id="шаг-3-предоставить-это-как-инструмент">Шаг 3: предоставить это как инструмент</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>mcp <span style="color:#f92672">=</span> FastMCP(<span style="color:#e6db74">&#34;local-docs&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@mcp.tool</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">search_documentation</span>(query: str, k: int <span style="color:#f92672">=</span> <span style="color:#ae81ff">5</span>) <span style="color:#f92672">-&gt;</span> list[dict]:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Search the product documentation. Returns passages with file path and heading; cite the path.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> search(query, min(k, <span style="color:#ae81ff">10</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>mcp<span style="color:#f92672">.</span>run(transport<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;http&#34;</span>, host<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;0.0.0.0&#34;</span>, port<span style="color:#f92672">=</span><span style="color:#ae81ff">8080</span>)
+</span></span></code></pre></div><p>Это вся обобщённая версия: около 90 строк, протестированная на выборке из 300 страниц (686 фрагментов проиндексированы за 70 с на ноутбуке, 0,5–0,7 с на вызов инструмента при включённом реранкере).</p>
+<h2 id="шаг-4-часть-специфичная-именно-для-вас">Шаг 4: часть, специфичная именно для вас</h2>
+<p>Обобщённый конвейер проводит вас большую часть пути. Остальное взялось не из библиотеки, а из набора для оценки. В нашей продакшен-версии числа изменили следующие вещи:</p>
+<ul>
+<li><strong>У структурированных полей свои собственные веса.</strong> BM25 работает по нескольким полям: <code>title</code> ×3, имя и код страницы ×3, <code>headings</code> ×2, <code>text</code> ×1.</li>
+<li><strong>Коды в запросе — точные сигналы.</strong> Когда вопрос называет код страницы (<code>MT.0020</code>), собственная страница справки этого кода закрепляется на первом месте. Эмбеддинги смазывают коды; фильтр — нет.</li>
+<li><strong>Руководства побеждают заметки о релизах,</strong> если вопрос не спрашивает о версии или релизе. Заметки о релизах упоминают всё и не объясняют ничего.</li>
+<li><strong>Не больше двух фрагментов на страницу,</strong> чтобы одна длинная страница не заполнила весь список результатов.</li>
+<li><strong>Популярность как априорная вероятность</strong> (для инструмента поиска таблиц): таблица, которую упоминают многие другие описания таблиц, вероятнее окажется ответом, чем малоизвестное представление с похожим именем. Именно эта единственная априорная вероятность дала там наш самый большой выигрыш.</li>
+</ul>
+<p>Каждое из этих правил — строка или две кода подсчёта оценки, настроенная по фиксированному набору вопросов (<code>hit@k</code>, <code>MRR</code>) и перезапускаемая после каждого изменения. Без этого набора мы настраивали бы всё на глазок.</p>
+<h2 id="шаг-5-сделать-запуск-скучным">Шаг 5: сделать запуск скучным</h2>
+<p>Эмбеддинг 9000 фрагментов занимает около 22 минут на CPU ноутбука, так что контейнер никогда не должен делать это при запуске. Мы разбили конвейер на три этапа:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Этап</th>
+					<th>Когда</th>
+					<th>Стоимость</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>snapshot</code>: корпус → parquet со строками и векторами float16</td>
+					<td>когда меняются документы; результат коммитится</td>
+					<td>полный прогон около 25 мин на ноутбуке, минуты на многоядерной машине; неизменившиеся фрагменты переиспользуют свои векторы (по ключу — хэшу имени модели и текста)</td>
+			</tr>
+			<tr>
+					<td><code>build</code>: parquet → таблицы Lance и полнотекстовые индексы</td>
+					<td><code>docker build</code></td>
+					<td>3 с</td>
+			</tr>
+			<tr>
+					<td><code>serve</code>: открыть таблицы, загрузить модели</td>
+					<td>запуск контейнера</td>
+					<td>1–2 с</td>
+			</tr>
+	</tbody>
+</table>
+<p>Оба корпуса (документация и описания таблиц) вместе дают снапшот parquet на 12 МБ. Модели запечены в образ, контейнер работает с <code>HF_HUB_OFFLINE=1</code> и готов за 4 с при выключенной сети. Простаивающая память — около 200 МБ.</p>
+<h2 id="сравнение-которое-раньше-было-невозможно">Сравнение, которое раньше было невозможно</h2>
+<p>Когда облачный индекс вернулся, мы прогнали обе системы на 15 вопросах по документации из нашего набора для оценки агента. У каждого вопроса есть набор эталонных кодов страниц: страниц, которые правильный ответ обязан процитировать. Результат считается попаданием на ранге <em>n</em>, если <em>n</em>-й фрагмент принадлежит одной из этих страниц или называет её. Оба индекса построены из одной и той же базы знаний в Markdown.</p>
+<p>На облачной стороне мы попробовали три режима на одном и том же индексе: только ключевые слова, гибридный (ключевые слова плюс векторы <code>text-embedding-3-small</code>, 1536 измерений) и гибридный с семантическим реранкером сервиса. Каждый вопрос задавался дважды: как короткий поисковый запрос, который написал бы агент, и как исходный вопрос пользователя.</p>
+<p><strong>Запросы в стиле агента</strong> (например, <em>«equipment downtime registration screen»</em>):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Система</th>
+					<th>hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+					<th>задержка p50</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Локально: гибрид + реранк</td>
+					<td>0,60</td>
+					<td>0,87</td>
+					<td>0,71</td>
+					<td>0,99 с</td>
+			</tr>
+			<tr>
+					<td>Локально: гибрид, без реранка</td>
+					<td>0,60</td>
+					<td>0,80</td>
+					<td>0,70</td>
+					<td><strong>0,03 с</strong></td>
+			</tr>
+			<tr>
+					<td>Облако: ключевые слова</td>
+					<td>0,40</td>
+					<td>0,80</td>
+					<td>0,57</td>
+					<td>0,87 с</td>
+			</tr>
+			<tr>
+					<td>Облако: гибрид</td>
+					<td><strong>0,67</strong></td>
+					<td><strong>1,00</strong></td>
+					<td><strong>0,81</strong></td>
+					<td>1,10 с</td>
+			</tr>
+			<tr>
+					<td>Облако: гибрид + семантический реранк</td>
+					<td>0,53</td>
+					<td>0,80</td>
+					<td>0,67</td>
+					<td>1,18 с</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Исходные вопросы пользователя</strong> (например, <em>«How is equipment downtime registered? Is it the same as a planned outage, and where do I record it?»</em>):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Система</th>
+					<th>hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+					<th>задержка p50</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Локально: гибрид + реранк</td>
+					<td>0,47</td>
+					<td>0,87</td>
+					<td><strong>0,64</strong></td>
+					<td>1,11 с</td>
+			</tr>
+			<tr>
+					<td>Локально: гибрид, без реранка</td>
+					<td>0,47</td>
+					<td>0,80</td>
+					<td>0,57</td>
+					<td><strong>0,04 с</strong></td>
+			</tr>
+			<tr>
+					<td>Облако: ключевые слова</td>
+					<td>0,27</td>
+					<td>0,67</td>
+					<td>0,47</td>
+					<td>0,92 с</td>
+			</tr>
+			<tr>
+					<td>Облако: гибрид</td>
+					<td>0,47</td>
+					<td><strong>0,93</strong></td>
+					<td>0,63</td>
+					<td>1,17 с</td>
+			</tr>
+			<tr>
+					<td>Облако: гибрид + семантический реранк</td>
+					<td><strong>0,53</strong></td>
+					<td>0,73</td>
+					<td>0,61</td>
+					<td>1,31 с</td>
+			</tr>
+	</tbody>
+</table>
+<p>Как это читать:</p>
+<ul>
+<li><strong>Облачный гибрид — лучшая система на чистых запросах.</strong> Он нашёл эталонную страницу в топ-5 для всех 15. Здесь проявляется его более крупная модель эмбеддингов, особенно на коротких запросах с малым пересечением по словам.</li>
+<li><strong>На исходных вопросах обе системы на одном уровне</strong> (MRR 0,64 против 0,63). Длинным, разговорным вопросам нужен реранкер; без него локальный MRR падает до 0,57.</li>
+<li><strong>Поиск только по ключевым словам явно хуже</strong> с обеих сторон. Если ваш «локальный RAG» — это только BM25, вы теряете 15–25 пунктов MRR.</li>
+<li><strong>Семантический реранкер облака не помог</strong> на этом наборе. Он поднял некоторые эталонные страницы на первое место, но вытолкнул другие из топ-5. Измеряйте, прежде чем платить за это.</li>
+<li><strong>Пятнадцать вопросов — маленькая выборка.</strong> Один вопрос двигает hit@k на 0,067. Считайте различия меньше 0,1 шумом. На полном наборе из 69 вопросов по документации локальный движок даёт hit@5 0,83, MRR 0,64 — согласуется с цифрами выше.</li>
+</ul>
+<h3 id="поиск-таблиц-где-окупаются-доменные-правила">Поиск таблиц: где окупаются доменные правила</h3>
+<p>Второй инструмент сопоставляет вопрос с одним из примерно 3300 описаний таблиц. В облачном индексе те же описания (3298 документов, векторы <code>text-embedding-3-small</code>, семантическая настройка). Та же процедура: 15 вопросов из набора, эталон — таблицы, которые использует правильный ответ.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Система</th>
+					<th>Запрос агента: hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+					<th>Исходный вопрос: hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Локально: гибрид + априорные + реранк</td>
+					<td><strong>0,53</strong></td>
+					<td><strong>0,87</strong></td>
+					<td><strong>0,67</strong></td>
+					<td><strong>0,67</strong></td>
+					<td><strong>0,80</strong></td>
+					<td><strong>0,72</strong></td>
+			</tr>
+			<tr>
+					<td>Облако: ключевые слова</td>
+					<td>0,27</td>
+					<td>0,33</td>
+					<td>0,33</td>
+					<td>0,13</td>
+					<td>0,40</td>
+					<td>0,26</td>
+			</tr>
+			<tr>
+					<td>Облако: гибрид</td>
+					<td>0,27</td>
+					<td>0,53</td>
+					<td>0,40</td>
+					<td>0,27</td>
+					<td>0,73</td>
+					<td>0,49</td>
+			</tr>
+			<tr>
+					<td>Облако: гибрид + семантический реранк</td>
+					<td>0,47</td>
+					<td><strong>0,87</strong></td>
+					<td>0,62</td>
+					<td>0,33</td>
+					<td>0,73</td>
+					<td>0,49</td>
+			</tr>
+	</tbody>
+</table>
+<p>Здесь картина переворачивается. Имена таблиц — это плотные аббревиатуры, и многие таблицы делят между собой большинство слов («дневные итоги по площадке», «месячные итоги по площадке», доступная только для чтения дневная сводка того же самого). Обобщённая релевантность не может их разделить, а априорная вероятность по популярности, сигнал временного масштаба («дневной», «месячный») и раскрытие аббревиатур в именах — могут. Семантический реранкер облака окупает свою стоимость на этом индексе (MRR 0,40 → 0,62 на запросах агента), но на исходных вопросах всё равно сильно отстаёт.</p>
+<p><strong>Одна честная оговорка насчёт обоих инструментов:</strong> локальные веса были настроены на том же наборе, из которого взяты эти 15 вопросов. Это преимущество «в рамках выборки», которого нет у облачного индекса. Больше всего это важно для поиска таблиц, где правила наиболее специфичны. Читайте разрыв в поиске таблиц как «доменные правила стоят многого», а не как «локальный движок в целом лучше».</p>
+<h2 id="насколько-это-быстро">Насколько это быстро?</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Шаг</th>
+					<th>Медиана</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Эмбеддинг запроса (bge-small)</td>
+					<td>13 мс</td>
+			</tr>
+			<tr>
+					<td>BM25 + векторный поиск, топ-100 каждый</td>
+					<td>30–40 мс</td>
+			</tr>
+			<tr>
+					<td>Реранк кросс-энкодером, 20 фрагментов</td>
+					<td>~1000 мс</td>
+			</tr>
+			<tr>
+					<td>Реранк кросс-энкодером, 10 фрагментов</td>
+					<td>~500 мс</td>
+			</tr>
+	</tbody>
+</table>
+<p>Поиск сам по себе практически бесплатен — время уходит на реранкер. Реранк 10 фрагментов вместо 20 сократил стоимость вдвое без изменений на запросах в стиле агента (MRR 0,71 в обоих случаях) и с небольшой потерей на исходных вопросах (0,64 → 0,61). Если ваш агент пишет хорошие поисковые запросы — а описание инструмента может это требовать — можно выключить реранкер и отвечать за ~40 мс.</p>
+<p>Облачные цифры включают сетевой путь туда-обратно от ноутбука в Европе до региона в США и, в гибридном режиме, собственный вызов сервисом модели эмбеддингов. В том же регионе они были бы ниже. В локальных цифрах сетевого перехода нет вовсе.</p>
+<h2 id="плюсы-и-минусы">Плюсы и минусы</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Локально</th>
+					<th>Облачный поисковый сервис</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Нет аккаунта, нет ключей, нет исходящего трафика: документы не покидают машину</td>
+					<td>Управляется провайдером: масштабирование, доступность, проверки безопасности — не ваша забота</td>
+			</tr>
+			<tr>
+					<td>Индекс — это файл: версионируется вместе с кодом, воспроизводим, поддаётся diff</td>
+					<td>Индекс живёт в сервисе; пересборка — это пайплайн, а не коммит</td>
+			</tr>
+			<tr>
+					<td>Любое правило ранжирования можно менять и тестировать (поиск таблиц: MRR 0,72 против 0,49 на исходных вопросах)</td>
+					<td>Ручки ранжирования ограничены тем, что открывает сервис</td>
+			</tr>
+			<tr>
+					<td>30–40 мс без реранка</td>
+					<td>Из коробки доступны более крупные модели эмбеддингов</td>
+			</tr>
+			<tr>
+					<td>Работает в air-gapped и клиентских инсталляциях</td>
+					<td>Справляется с миллионами документов и частыми обновлениями</td>
+			</tr>
+			<tr>
+					<td>Вы сами владеете настройкой, обновлением моделей и набором для оценки</td>
+					<td>Лучшее качество с первой попытки на коротких, общих запросах (документация: MRR 0,81 против 0,71)</td>
+			</tr>
+			<tr>
+					<td>Образ на ~2 ГБ с моделями и рантаймом; реранкер нагружает CPU</td>
+					<td>Постоянный ежемесячный счёт за единицу поиска плюс вызовы эмбеддингов</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="чего-ожидать-если-вы-это-сделаете">Чего ожидать, если вы это сделаете</h2>
+<ul>
+<li><strong>День первый:</strong> обобщённый конвейер выше, контейнер и инструменты агента, переключённые на него. Агент снова цитирует настоящие страницы.</li>
+<li><strong>День второй:</strong> набор из 50–100 реальных вопросов с известными ответами и доменные правила из шага 4. Здесь вы приближаетесь к гибридному режиму облака.</li>
+<li><strong>Постоянно:</strong> перезапускайте <code>snapshot</code>, когда меняется документация, и перезапускайте оценку каждый раз, когда трогаете вес. Смена модели эмбеддингов означает переэмбеддинг всего, так что выберите одну и держитесь её.</li>
+<li><strong>Не подходит для:</strong> корпусов, которые меняются каждую минуту, миллионов документов или множества языков (bge-small — английская модель; есть многоязычные модели, но сначала оцените их).</li>
+</ul>
+<h2 id="ограничения">Ограничения</h2>
+<ul>
+<li><strong>Размер эмбеддинга важен на коротких запросах.</strong> 384-мерная модель на CPU дешёвая и хорошая, но не такая хорошая, как 1536-мерная модель через API, на коротких запросах с малым пересечением слов. Доменные правила и реранкер закрывают большую часть разрыва, но не убирают его целиком.</li>
+<li><strong>Кросс-энкодер — это налог на CPU.</strong> Около секунды на 20 фрагментов. Закладывайте это в размер контейнера или ограничивайте его длинными вопросами.</li>
+<li><strong>Набор для оценки — это и есть продукт.</strong> Каждая цифра в этой статье взялась из набора вопросов, который кто-то должен был написать и оценить. Без него нельзя понять, помогло ли изменение, и нечего с чем сравнивать.</li>
+<li><strong>Настроено внутри выборки.</strong> Наши веса взялись из того же набора вопросов, что и сравнение. Для честного реванша нужен отложенный набор, написанный после настройки.</li>
+</ul>
+<h2 id="итог">Итог</h2>
+<p>Облачный поисковый индекс удобен, но не незаменим. Для корпуса из нескольких тысяч документов встроенный движок с BM25 и векторами, маленькая модель эмбеддингов на CPU и reciprocal rank fusion дают рабочую замену за один день. С парой доменных правил и реранкером результат укладывается в шум по сравнению с гибридным режимом облака на вопросах по документации, немного отстаёт на чистых коротких запросах и уверенно опережает на поиске таблиц, где всю работу делают доменные правила. В обмен на это индекс становится файлом в вашем репозитории, ранжирование — кодом, который можно тестировать, и ничего не покидает машину. Конвейер — это лёгкая часть. Первое, что мы построили бы в следующий раз, — это набор вопросов.</p>
+
+        </p>
+        
+        <div class="post-comments">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "lynxline" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+		<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+		<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+	
+        </div>
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

@@ -1,47 +1,676 @@
-<!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon type=image/x-icon href=/favicon.ico><link rel=icon type=image/png sizes=32x32 href=/favicon-32x32.png><link rel=icon type=image/png sizes=16x16 href=/favicon-16x16.png><link rel=apple-touch-icon sizes=180x180 href=/apple-touch-icon.png><style>:root{--accent-color:#FF4D4D}</style><title>Plan B for RAG: Replacing a Cloud Search Index with a Local One in a Day</title><meta name=description content><meta name=keywords content='AI,MCP,Python,RAG'><meta property="og:url" content="https://lynxline.com/posts/local-rag-mcp/"><meta property="og:type" content="website"><meta property="og:title" content="Plan B for RAG: Replacing a Cloud Search Index with a Local One in a Day"><meta property="og:description" content><meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png"><meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="Plan B for RAG: Replacing a Cloud Search Index with a Local One in a Day"><meta name=twitter:description content><meta property="twitter:domain" content="https://lynxline.com/posts/local-rag-mcp/"><meta property="twitter:url" content="https://lynxline.com/posts/local-rag-mcp/"><meta name=twitter:image content="https://lynxline.com/images/lynxline-logo.png"><link rel=canonical href=https://lynxline.com/posts/local-rag-mcp/><link rel=alternate hreflang=en href=https://lynxline.com/posts/local-rag-mcp/><link rel=alternate hreflang=ja href=https://lynxline.com/ja/posts/local-rag-mcp/><link rel=alternate hreflang=ko href=https://lynxline.com/ko/posts/local-rag-mcp/><link rel=alternate hreflang=ru href=https://lynxline.com/ru/posts/local-rag-mcp/><link rel=alternate hreflang=x-default href=https://lynxline.com/posts/local-rag-mcp/><script>(function(){try{var t,e=localStorage.getItem("lang-choice");if(e==="en")return;t=navigator.languages&&navigator.languages[0]||navigator.language||"",(e==="ja"||new RegExp("^ja\\b","i").test(t))&&location.replace("/ja/posts/local-rag-mcp/")}catch{}})()</script><script>(function(){try{var t,e=localStorage.getItem("lang-choice");if(e==="en")return;t=navigator.languages&&navigator.languages[0]||navigator.language||"",(e==="ko"||new RegExp("^ko\\b","i").test(t))&&location.replace("/ko/posts/local-rag-mcp/")}catch{}})()</script><script>(function(){try{var t,e=localStorage.getItem("lang-choice");if(e==="en")return;t=navigator.languages&&navigator.languages[0]||navigator.language||"",(e==="ru"||new RegExp("^ru\\b","i").test(t))&&location.replace("/ru/posts/local-rag-mcp/")}catch{}})()</script><link rel=stylesheet type=text/css href=/css/normalize.min.css media=print><link rel=stylesheet type=text/css href=/css/site.min.css><link id=dark-theme rel=stylesheet href=/css/site-dark.min.css><script src=/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb+LXPLTIHAVCXeRsI="></script></head><body><script type=text/javascript>setThemeByUserPref()</script><header class=header><nav class=header-nav><div class=avatar><a href=https://lynxline.com/><img src=/images/lynxline-logo.png alt="LynxLine — lynx with neural-network ears and circuit traces"></a></div><div class=nav-title><a class=nav-brand href=https://lynxline.com/>LynxLine</a></div><div class=nav-links><div class=nav-link><a href=https://lynxline.com/services/><span data-feather=zap></span> Services</a></div><div class=nav-link><a href=https://lynxline.com/posts/><span data-feather=layers></span> Posts</a></div><div class=nav-link><a href=https://lynxline.com/tags/><span data-feather=tag></span> Tags</a></div><div class=nav-link><a href=https://lynxline.com/contact/><span data-feather=mail></span> Contact</a></div><div class=nav-link><a href=https://github.com><span data-feather=github></span></a></div><span class=nav-icons-divider></span><div class="nav-link dark-theme-toggle"><span id=dark-theme-toggle-screen-reader-target class=sr-only></span>
-<a><span id=theme-toggle-icon data-feather=moon></span></a></div><div class=nav-link id=hamburger-menu-toggle><span id=hamburger-menu-toggle-screen-reader-target class=sr-only>menu</span>
-<a><span data-feather=menu></span></a></div><ul class="nav-hamburger-list visibility-hidden"><li class=nav-item><a href=https://lynxline.com/services/><span data-feather=zap></span> Services</a></li><li class=nav-item><a href=https://lynxline.com/posts/><span data-feather=layers></span> Posts</a></li><li class=nav-item><a href=https://lynxline.com/tags/><span data-feather=tag></span> Tags</a></li><li class=nav-item><a href=https://lynxline.com/contact/><span data-feather=mail></span> Contact</a></li><li class=nav-item><a href=https://github.com><span data-feather=github></span></a></li><li class="nav-item dark-theme-toggle"><span id=dark-theme-toggle-screen-reader-target class=sr-only>theme</span>
-<a><span id=theme-toggle-icon data-feather=moon></span></a></li></ul></div></nav></header><main id=content><div class="post container"><div class=post-header-section><h1>Plan B for RAG: Replacing a Cloud Search Index with a Local One in a Day</h1><small role=doc-subtitle></small><p class=post-date>November 22, 2026</p><ul class=post-tags><li class=post-tag><a href=https://lynxline.com/tags/ai>AI</a></li><li class=post-tag><a href=https://lynxline.com/tags/mcp>MCP</a></li><li class=post-tag><a href=https://lynxline.com/tags/python>Python</a></li><li class=post-tag><a href=https://lynxline.com/tags/rag>RAG</a></li></ul><p class=post-translations>Read in:
-<a href=/ja/posts/local-rag-mcp/ hreflang=ja onclick='try{localStorage.setItem("lang-choice","ja")}catch{}'>日本語</a>
-<a href=/ko/posts/local-rag-mcp/ hreflang=ko onclick='try{localStorage.setItem("lang-choice","ko")}catch{}'>한국어</a>
-<a href=/ru/posts/local-rag-mcp/ hreflang=ru onclick='try{localStorage.setItem("lang-choice","ru")}catch{}'>Русский</a></p></div><div class=post-content><p><p>One Monday our cloud search service was switched off, with no date for its return. Two of our agent&rsquo;s tools sat on top of it: one finds the right database table for a question, the other searches the product documentation. Without them the agent still answered, but it answered from memory, and that is exactly what a documentation tool is there to prevent.</p><p>We had two choices: wait, or build a local replacement. We built one in a day. It runs as a small container next to the agent&rsquo;s tool server, needs no cloud account, and starts in about a second. A day later the cloud index came back, so we could finally do what we had skipped: put both on the same questions and see how far apart they are.</p><p>This piece continues our series on agent tooling over MCP. The <a href=https://lynxline.com/posts/sandboxed-python-mcp/>first</a> gave the agent a sandbox for Python, the <a href=https://lynxline.com/posts/agent-data-artifacts-mcp/>second</a> passed data by reference, the <a href=https://lynxline.com/posts/laya-decision-model/>third</a> tried a small decision model for table lookup, and the <a href=https://lynxline.com/posts/agent-recall-mcp/>fourth</a> gave the agent searchable recall of past chats. That one used <a href=https://github.com/huggingface/funes>funes</a>, which stores its index in the <a href=https://lancedb.github.io/lancedb/>Lance</a> format. Lance comes back here.</p><h2 id=what-local-rag-has-to-replace>What &ldquo;local RAG&rdquo; has to replace</h2><p>A managed search service does four things for you:</p><ol><li><strong>Keyword search</strong> (BM25) with stemming and field boosts.</li><li><strong>Vector search</strong>, with an embedding model it calls for you at index and query time.</li><li><strong>Fusion</strong> of the two lists (hybrid search), and optionally a <strong>reranker</strong> on top.</li><li><strong>Operations</strong>: storage, scaling, an API, keys.</li></ol><p>The first three fit in one Python process. The fourth mostly goes away when the corpus is a few thousand documents that change with each release, not every minute. Our documentation is about 2,100 markdown pages (screen help, technical notes, how-tos, release notes), which becomes 9,000 passages. That is small. A laptop CPU handles it.</p><h2 id=the-stack>The stack</h2><table><thead><tr><th>Job</th><th>Choice</th><th>Why</th></tr></thead><tbody><tr><td>Storage, BM25, vector search</td><td><a href=https://lancedb.github.io/lancedb/>LanceDB</a> 0.41</td><td>one embedded library does both kinds of search, files on disk, no server</td></tr><tr><td>Embeddings</td><td><code>BAAI/bge-small-en-v1.5</code> via <a href=https://github.com/qdrant/fastembed>fastembed</a></td><td>384 dimensions, ONNX on CPU, 33 M parameters</td></tr><tr><td>Reranker (optional)</td><td><code>jinaai/jina-reranker-v1-turbo-en</code> via fastembed</td><td>small cross-encoder, also CPU</td></tr><tr><td>Agent interface</td><td>an MCP tool (<a href=https://gofastmcp.com>FastMCP</a>) or a plain HTTP route</td><td>whatever your agent already calls</td></tr></tbody></table><p>No GPU, no model API, no vector database server. The models are downloaded once when the image is built, and the container runs offline.</p><p><img src=/posts/local-rag-mcp/diagrams/01-architecture.svg alt="Architecture: offline snapshot and build, runtime hybrid search in one container"></p><h2 id=step-1-chunk-and-index>Step 1: chunk and index</h2><p>Cut each page at its <code>##</code>/<code>###</code> headings and keep the heading path with the passage. Heading-aligned chunks beat fixed windows because a help page&rsquo;s sections usually answer one question each, and the heading is the best summary the author gave you.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>chunks</span>(root, max_chars<span style=color:#f92672>=</span><span style=color:#ae81ff>1600</span>):
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>for</span> path <span style=color:#f92672>in</span> sorted(Path(root)<span style=color:#f92672>.</span>rglob(<span style=color:#e6db74>&#34;*.md&#34;</span>)):
-</span></span><span style=display:flex><span>        text <span style=color:#f92672>=</span> path<span style=color:#f92672>.</span>read_text(errors<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;ignore&#34;</span>)
-</span></span><span style=display:flex><span>        title <span style=color:#f92672>=</span> next(iter(re<span style=color:#f92672>.</span>findall(<span style=color:#e6db74>r</span><span style=color:#e6db74>&#34;^# (.+)$&#34;</span>, text, re<span style=color:#f92672>.</span>M)), path<span style=color:#f92672>.</span>stem)
-</span></span><span style=display:flex><span>        <span style=color:#66d9ef>for</span> section <span style=color:#f92672>in</span> re<span style=color:#f92672>.</span>split(<span style=color:#e6db74>r</span><span style=color:#e6db74>&#34;\n(?=#{2,3} )&#34;</span>, text):
-</span></span><span style=display:flex><span>            heading <span style=color:#f92672>=</span> section<span style=color:#f92672>.</span>splitlines()[<span style=color:#ae81ff>0</span>]<span style=color:#f92672>.</span>lstrip(<span style=color:#e6db74>&#34;# &#34;</span>)<span style=color:#f92672>.</span>strip() <span style=color:#66d9ef>if</span> section<span style=color:#f92672>.</span>startswith(<span style=color:#e6db74>&#34;#&#34;</span>) <span style=color:#66d9ef>else</span> <span style=color:#e6db74>&#34;&#34;</span>
-</span></span><span style=display:flex><span>            <span style=color:#66d9ef>for</span> i <span style=color:#f92672>in</span> range(<span style=color:#ae81ff>0</span>, len(section), max_chars):
-</span></span><span style=display:flex><span>                <span style=color:#66d9ef>yield</span> {<span style=color:#e6db74>&#34;path&#34;</span>: str(path<span style=color:#f92672>.</span>relative_to(root)), <span style=color:#e6db74>&#34;title&#34;</span>: title, <span style=color:#e6db74>&#34;heading&#34;</span>: heading, <span style=color:#e6db74>&#34;text&#34;</span>: section[i:i <span style=color:#f92672>+</span> max_chars]}
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>build</span>(root, data_dir):
-</span></span><span style=display:flex><span>    rows <span style=color:#f92672>=</span> list(chunks(root))
-</span></span><span style=display:flex><span>    embedder <span style=color:#f92672>=</span> TextEmbedding(<span style=color:#e6db74>&#34;BAAI/bge-small-en-v1.5&#34;</span>)
-</span></span><span style=display:flex><span>    vectors <span style=color:#f92672>=</span> embedder<span style=color:#f92672>.</span>embed([<span style=color:#e6db74>f</span><span style=color:#e6db74>&#34;</span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;title&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#e6db74> &gt; </span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;heading&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#ae81ff>\n</span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;text&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#e6db74>&#34;</span> <span style=color:#66d9ef>for</span> r <span style=color:#f92672>in</span> rows], batch_size<span style=color:#f92672>=</span><span style=color:#ae81ff>64</span>)
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>for</span> r, v <span style=color:#f92672>in</span> zip(rows, vectors):
-</span></span><span style=display:flex><span>        r[<span style=color:#e6db74>&#34;vector&#34;</span>] <span style=color:#f92672>=</span> v<span style=color:#f92672>.</span>tolist()
-</span></span><span style=display:flex><span>    table <span style=color:#f92672>=</span> lancedb<span style=color:#f92672>.</span>connect(data_dir)<span style=color:#f92672>.</span>create_table(<span style=color:#e6db74>&#34;docs&#34;</span>, data<span style=color:#f92672>=</span>rows, mode<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;overwrite&#34;</span>)
-</span></span><span style=display:flex><span>    table<span style=color:#f92672>.</span>create_fts_index(<span style=color:#e6db74>&#34;text&#34;</span>, use_tantivy<span style=color:#f92672>=</span><span style=color:#66d9ef>False</span>, language<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;English&#34;</span>, stem<span style=color:#f92672>=</span><span style=color:#66d9ef>True</span>, remove_stop_words<span style=color:#f92672>=</span><span style=color:#66d9ef>True</span>)
-</span></span></code></pre></div><p>Embed the title and heading together with the text. A passage that says &ldquo;Press Insert to add a record&rdquo; means nothing without the &ldquo;Equipment downtime > Entering events&rdquo; above it.</p><h2 id=step-2-hybrid-search-with-reciprocal-rank-fusion>Step 2: hybrid search with reciprocal rank fusion</h2><p>Run both searches, then merge them by <strong>rank</strong>, not by score. BM25 scores and cosine distances live on different scales, and reciprocal rank fusion (RRF) avoids having to calibrate them: each list gives a document <code>1 / (60 + rank)</code>, and the sums decide.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>search</span>(self, query, k<span style=color:#f92672>=</span><span style=color:#ae81ff>5</span>):
-</span></span><span style=display:flex><span>    vec <span style=color:#f92672>=</span> next(iter(self<span style=color:#f92672>.</span>embedder<span style=color:#f92672>.</span>embed([QUERY_PREFIX <span style=color:#f92672>+</span> query])))
-</span></span><span style=display:flex><span>    keyword <span style=color:#f92672>=</span> self<span style=color:#f92672>.</span>table<span style=color:#f92672>.</span>search(query, query_type<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;fts&#34;</span>)<span style=color:#f92672>.</span>with_row_id(<span style=color:#66d9ef>True</span>)<span style=color:#f92672>.</span>limit(<span style=color:#ae81ff>50</span>)<span style=color:#f92672>.</span>to_list()
-</span></span><span style=display:flex><span>    semantic <span style=color:#f92672>=</span> self<span style=color:#f92672>.</span>table<span style=color:#f92672>.</span>search(vec)<span style=color:#f92672>.</span>distance_type(<span style=color:#e6db74>&#34;cosine&#34;</span>)<span style=color:#f92672>.</span>with_row_id(<span style=color:#66d9ef>True</span>)<span style=color:#f92672>.</span>limit(<span style=color:#ae81ff>50</span>)<span style=color:#f92672>.</span>to_list()
-</span></span><span style=display:flex><span>    scores, rows <span style=color:#f92672>=</span> {}, {}
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>for</span> hits <span style=color:#f92672>in</span> (keyword, semantic):
-</span></span><span style=display:flex><span>        <span style=color:#66d9ef>for</span> rank, r <span style=color:#f92672>in</span> enumerate(hits):
-</span></span><span style=display:flex><span>            scores[r[<span style=color:#e6db74>&#34;_rowid&#34;</span>]] <span style=color:#f92672>=</span> scores<span style=color:#f92672>.</span>get(r[<span style=color:#e6db74>&#34;_rowid&#34;</span>], <span style=color:#ae81ff>0</span>) <span style=color:#f92672>+</span> <span style=color:#ae81ff>1</span> <span style=color:#f92672>/</span> (<span style=color:#ae81ff>60</span> <span style=color:#f92672>+</span> rank <span style=color:#f92672>+</span> <span style=color:#ae81ff>1</span>)
-</span></span><span style=display:flex><span>            rows[r[<span style=color:#e6db74>&#34;_rowid&#34;</span>]] <span style=color:#f92672>=</span> r
-</span></span><span style=display:flex><span>    top <span style=color:#f92672>=</span> [rows[i] <span style=color:#66d9ef>for</span> i <span style=color:#f92672>in</span> sorted(scores, key<span style=color:#f92672>=</span>scores<span style=color:#f92672>.</span>get, reverse<span style=color:#f92672>=</span><span style=color:#66d9ef>True</span>)[:max(k, <span style=color:#ae81ff>10</span>)]]
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>if</span> self<span style=color:#f92672>.</span>reranker:
-</span></span><span style=display:flex><span>        ce <span style=color:#f92672>=</span> list(self<span style=color:#f92672>.</span>reranker<span style=color:#f92672>.</span>rerank(query, [<span style=color:#e6db74>f</span><span style=color:#e6db74>&#34;</span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;title&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#e6db74> &gt; </span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;heading&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#ae81ff>\n</span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;text&#39;</span>][:<span style=color:#ae81ff>1000</span>]<span style=color:#e6db74>}</span><span style=color:#e6db74>&#34;</span> <span style=color:#66d9ef>for</span> r <span style=color:#f92672>in</span> top]))
-</span></span><span style=display:flex><span>        top <span style=color:#f92672>=</span> [r <span style=color:#66d9ef>for</span> _, r <span style=color:#f92672>in</span> sorted(zip(ce, top), key<span style=color:#f92672>=</span><span style=color:#66d9ef>lambda</span> p: <span style=color:#f92672>-</span>p[<span style=color:#ae81ff>0</span>])]
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> top[:k]
-</span></span></code></pre></div><p><code>QUERY_PREFIX</code> is the instruction bge models were trained with on the query side (&ldquo;Represent this sentence for searching relevant passages: &ldquo;). Passages are embedded without it.</p><h2 id=step-3-expose-it-as-a-tool>Step 3: expose it as a tool</h2><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span>mcp <span style=color:#f92672>=</span> FastMCP(<span style=color:#e6db74>&#34;local-docs&#34;</span>)
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#a6e22e>@mcp.tool</span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>search_documentation</span>(query: str, k: int <span style=color:#f92672>=</span> <span style=color:#ae81ff>5</span>) <span style=color:#f92672>-&gt;</span> list[dict]:
-</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;&#34;&#34;Search the product documentation. Returns passages with file path and heading; cite the path.&#34;&#34;&#34;</span>
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> search(query, min(k, <span style=color:#ae81ff>10</span>))
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>mcp<span style=color:#f92672>.</span>run(transport<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http&#34;</span>, host<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;0.0.0.0&#34;</span>, port<span style=color:#f92672>=</span><span style=color:#ae81ff>8080</span>)
-</span></span></code></pre></div><p>That is the whole generic version: about 90 lines, tested on a 300-page sample (686 passages indexed in 70 s on a laptop, 0.5–0.7 s per tool call with the reranker on).</p><h2 id=step-4-the-part-that-is-specific-to-you>Step 4: the part that is specific to you</h2><p>The generic pipeline gets you most of the way. The rest came from the eval set, not from the library. In our production version, these changed the numbers:</p><ul><li><strong>Structured fields get their own boosts.</strong> BM25 runs over several fields: <code>title</code> ×3, the screen name and code ×3, <code>headings</code> ×2, <code>text</code> ×1.</li><li><strong>Codes in the query are exact signals.</strong> When a question names a page code (<code>MT.0020</code>), that screen&rsquo;s own help page is pinned to the top. Embeddings blur codes; a filter doesn&rsquo;t.</li><li><strong>Manuals beat release notes,</strong> unless the question asks about a version or a release. Release notes mention everything and explain nothing.</li><li><strong>At most two passages per page,</strong> so one long page can&rsquo;t fill the whole result list.</li><li><strong>Popularity as a prior</strong> (for the table-lookup tool): a table that many other table descriptions mention is more likely the answer than an obscure view with a similar name. That single prior gave our largest gain there.</li></ul><p>Each of these is a line or two of scoring code, tuned against a fixed question set (<code>hit@k</code>, MRR) and re-run after every change. Without that set we would have been tuning by gut feeling.</p><h2 id=step-5-make-startup-boring>Step 5: make startup boring</h2><p>Embedding 9,000 passages takes about 22 minutes on a laptop CPU, so the container must never do it at startup. We split the pipeline into three stages:</p><table><thead><tr><th>Stage</th><th>When</th><th>Cost</th></tr></thead><tbody><tr><td><code>snapshot</code>: corpus → parquet with rows and float16 vectors</td><td>when the docs change; the result is committed</td><td>full run about 25 min on a laptop, minutes on a many-core box; unchanged passages reuse their vectors (keyed by a hash of model name and text)</td></tr><tr><td><code>build</code>: parquet → Lance tables and full-text indexes</td><td><code>docker build</code></td><td>3 s</td></tr><tr><td><code>serve</code>: open tables, load models</td><td>container start</td><td>1–2 s</td></tr></tbody></table><p>Both corpora (documentation and table descriptions) come to a 12 MB parquet snapshot. The models are baked into the image, and the container runs with <code>HF_HUB_OFFLINE=1</code> and becomes ready in 4 s with networking disabled. Idle memory is about 200 MB.</p><h2 id=the-comparison-we-couldnt-do-before>The comparison we couldn&rsquo;t do before</h2><p>When the cloud index came back, we ran both systems on 15 documentation questions from our agent-scoring suite. Each question has a set of gold page codes: the pages a correct answer has to cite. A result counts as a hit at rank <em>n</em> if the <em>n</em>-th passage belongs to, or names, one of those pages. Both indexes are built from the same markdown knowledge base.</p><p>On the cloud side we tried three modes on the same index: keyword only, hybrid (keyword plus <code>text-embedding-3-small</code> vectors, 1,536 dimensions), and hybrid with the service&rsquo;s semantic reranker. Each question was asked twice: as the short search query an agent writes, and as the raw user question.</p><p><strong>Agent-style queries</strong> (e.g. <em>&ldquo;equipment downtime registration screen&rdquo;</em>):</p><table><thead><tr><th>System</th><th>hit@1</th><th>hit@5</th><th>MRR</th><th>p50 latency</th></tr></thead><tbody><tr><td>Local: hybrid + rerank</td><td>0.60</td><td>0.87</td><td>0.71</td><td>0.99 s</td></tr><tr><td>Local: hybrid, no rerank</td><td>0.60</td><td>0.80</td><td>0.70</td><td><strong>0.03 s</strong></td></tr><tr><td>Cloud: keyword</td><td>0.40</td><td>0.80</td><td>0.57</td><td>0.87 s</td></tr><tr><td>Cloud: hybrid</td><td><strong>0.67</strong></td><td><strong>1.00</strong></td><td><strong>0.81</strong></td><td>1.10 s</td></tr><tr><td>Cloud: hybrid + semantic rerank</td><td>0.53</td><td>0.80</td><td>0.67</td><td>1.18 s</td></tr></tbody></table><p><strong>Raw user questions</strong> (e.g. <em>&ldquo;How is equipment downtime registered? Is it the same as a planned outage, and where do I record it?&rdquo;</em>):</p><table><thead><tr><th>System</th><th>hit@1</th><th>hit@5</th><th>MRR</th><th>p50 latency</th></tr></thead><tbody><tr><td>Local: hybrid + rerank</td><td>0.47</td><td>0.87</td><td><strong>0.64</strong></td><td>1.11 s</td></tr><tr><td>Local: hybrid, no rerank</td><td>0.47</td><td>0.80</td><td>0.57</td><td><strong>0.04 s</strong></td></tr><tr><td>Cloud: keyword</td><td>0.27</td><td>0.67</td><td>0.47</td><td>0.92 s</td></tr><tr><td>Cloud: hybrid</td><td>0.47</td><td><strong>0.93</strong></td><td>0.63</td><td>1.17 s</td></tr><tr><td>Cloud: hybrid + semantic rerank</td><td><strong>0.53</strong></td><td>0.73</td><td>0.61</td><td>1.31 s</td></tr></tbody></table><p>How to read this:</p><ul><li><strong>Cloud hybrid is the best system on clean queries.</strong> It found a gold page in the top 5 for all 15. Its larger embedding model shows here, especially on short queries with little keyword overlap.</li><li><strong>On raw questions the two are level</strong> (MRR 0.64 vs 0.63). Long, chatty questions need the reranker; without it the local MRR drops to 0.57.</li><li><strong>Keyword-only search is clearly worse</strong> on both sides. If your &ldquo;local RAG&rdquo; is only BM25, you are leaving 15–25 MRR points behind.</li><li><strong>The cloud&rsquo;s semantic reranker didn&rsquo;t help</strong> on this set. It moved some gold pages up to rank 1 and pushed others out of the top 5. Measure before you pay for it.</li><li><strong>Fifteen questions is a small sample.</strong> One question moves hit@k by 0.067. Treat differences under about 0.1 as noise. On our full 69-question documentation set the local engine scores hit@5 0.83, MRR 0.64, consistent with the numbers above.</li></ul><h3 id=table-lookup-where-the-domain-rules-pay-off>Table lookup: where the domain rules pay off</h3><p>The second tool maps a question to one of about 3,300 table descriptions. The cloud index has the same descriptions (3,298 documents, <code>text-embedding-3-small</code> vectors, semantic configuration). Same procedure: 15 questions from the suite, gold = the tables a correct answer uses.</p><table><thead><tr><th>System</th><th>Agent query: hit@1</th><th>hit@5</th><th>MRR</th><th>Raw question: hit@1</th><th>hit@5</th><th>MRR</th></tr></thead><tbody><tr><td>Local: hybrid + priors + rerank</td><td><strong>0.53</strong></td><td><strong>0.87</strong></td><td><strong>0.67</strong></td><td><strong>0.67</strong></td><td><strong>0.80</strong></td><td><strong>0.72</strong></td></tr><tr><td>Cloud: keyword</td><td>0.27</td><td>0.33</td><td>0.33</td><td>0.13</td><td>0.40</td><td>0.26</td></tr><tr><td>Cloud: hybrid</td><td>0.27</td><td>0.53</td><td>0.40</td><td>0.27</td><td>0.73</td><td>0.49</td></tr><tr><td>Cloud: hybrid + semantic rerank</td><td>0.47</td><td><strong>0.87</strong></td><td>0.62</td><td>0.33</td><td>0.73</td><td>0.49</td></tr></tbody></table><p>Here the picture flips. Table names are dense abbreviations and many tables share most of their words (&ldquo;daily totals per site&rdquo;, &ldquo;monthly totals per site&rdquo;, a read-only daily summary of the same). Generic relevance can&rsquo;t separate them; the popularity prior, the time-grain cue (&ldquo;daily&rdquo;, &ldquo;monthly&rdquo;) and the expansion of abbreviations in names can. The cloud&rsquo;s semantic reranker earns its cost on this index (MRR 0.40 → 0.62 on agent queries), but stays far behind on raw questions.</p><p><strong>One honest caveat for both tools:</strong> the local weights were tuned on the suite these 15 questions come from. That is an in-sample advantage the cloud index doesn&rsquo;t have. It matters most for the table lookup, where the rules are most specific. Read the table-lookup gap as &ldquo;domain rules are worth a lot&rdquo;, not as &ldquo;the local engine is generally better&rdquo;.</p><h2 id=how-fast-is-it>How fast is it?</h2><table><thead><tr><th>Step</th><th>Median</th></tr></thead><tbody><tr><td>Embed the query (bge-small)</td><td>13 ms</td></tr><tr><td>BM25 + vector search, top 100 each</td><td>30–40 ms</td></tr><tr><td>Cross-encoder rerank, 20 passages</td><td>~1,000 ms</td></tr><tr><td>Cross-encoder rerank, 10 passages</td><td>~500 ms</td></tr><tr><td>Retrieval is effectively free; the reranker is where the time goes. Reranking 10 passages instead of 20 halved the cost with no change on agent-style queries (MRR 0.71 both) and a small loss on raw questions (0.64 → 0.61). If your agent writes good search queries, which a tool description can ask for, you can switch the reranker off and answer in about 40 ms.</td><td></td></tr></tbody></table><p>The cloud numbers include the round trip from a laptop in Europe to a US region and, in hybrid mode, the service&rsquo;s own call to the embedding model. In the same region they would be lower. The local numbers have no network hop at all.</p><h2 id=pros-and-cons>Pros and cons</h2><table><thead><tr><th>Local</th><th>Cloud search service</th></tr></thead><tbody><tr><td>No account, no keys, no egress: the docs never leave the box</td><td>Managed: scaling, availability, security reviews done by someone else</td></tr><tr><td>Index is a file: versioned with the code, reproducible, diffable</td><td>Index lives in the service; rebuilding is a pipeline, not a commit</td></tr><tr><td>Every ranking rule is yours to change and test (table lookup: MRR 0.72 vs 0.49 on raw questions)</td><td>Ranking knobs limited to what the service exposes</td></tr><tr><td>30–40 ms without rerank</td><td>Larger embedding models available out of the box</td></tr><tr><td>Runs in air-gapped and customer-hosted installs</td><td>Handles millions of documents and frequent updates</td></tr><tr><td>You own tuning, model updates and the eval set</td><td>Better first-try quality on short, generic queries (docs: MRR 0.81 vs 0.71)</td></tr><tr><td>~2 GB image with models and runtime; CPU-heavy reranker</td><td>A standing monthly bill per search unit, plus embedding calls</td></tr></tbody></table><h2 id=what-to-expect-if-you-do-this>What to expect if you do this</h2><ul><li><strong>Day one:</strong> the generic pipeline above, a container, and the agent&rsquo;s tools switched to it. The agent cites real pages again.</li><li><strong>Day two:</strong> an eval set of 50–100 real questions with known answers, and the domain rules from Step 4. This is where you get close to the cloud&rsquo;s hybrid mode.</li><li><strong>Ongoing:</strong> re-run <code>snapshot</code> when the docs change, and re-run the eval when you touch a weight. Swapping the embedding model means re-embedding everything, so pick one and keep it.</li><li><strong>Not for:</strong> corpora that change by the minute, millions of documents, or many languages (bge-small is English; there are multilingual models, but evaluate them first).</li></ul><h2 id=limits>Limits</h2><ul><li><strong>Embedding size matters on short queries.</strong> A 384-dimension CPU model is cheap and good, but not as good as a 1,536-dimension API model on terse, low-overlap queries. Domain rules and a reranker close most of the gap; they don&rsquo;t erase it.</li><li><strong>The cross-encoder is a CPU tax.</strong> About a second for 20 passages. Size the container for it, or limit it to long questions.</li><li><strong>The eval set is the product.</strong> Every number in this article comes from a question set someone had to write and grade. Without one you can&rsquo;t tell whether a change helped, and you can&rsquo;t compare against anything.</li><li><strong>Tuned in-sample.</strong> Our weights came from the same question suite as the comparison. A fair rematch needs a held-out set written after tuning.</li></ul><h2 id=wrap-up>Wrap-up</h2><p>A cloud search index is convenient, not irreplaceable. For a corpus of a few thousand documents, an embedded engine with BM25 and vectors, a small CPU embedding model and reciprocal rank fusion gets you a working replacement in a day. With a handful of domain rules and a reranker, it lands within noise of the cloud&rsquo;s hybrid mode on documentation questions, a step behind on clean short queries, and well ahead on table lookup, where the domain rules do the work. In return, the index is a file in your repository, the ranking is code you can test, and nothing leaves the machine. The pipeline is the easy part. What we would build first next time is the question set.</p></p><div class=post-comments><div id=disqus_thread></div><script>window.disqus_config=function(){},function(){if(["localhost","127.0.0.1"].indexOf(window.location.hostname)!=-1){document.getElementById("disqus_thread").innerHTML="Disqus comments not available by default when the website is previewed locally.";return}var t=document,e=t.createElement("script");e.async=!0,e.src="//lynxline.disqus.com/embed.js",e.setAttribute("data-timestamp",+new Date),(t.head||t.body).appendChild(e)}()</script><noscript>Please enable JavaScript to view the <a href=https://disqus.com/?ref_noscript>comments powered by Disqus.</a></noscript><a href=https://disqus.com class=dsq-brlink>comments powered by <span class=logo-disqus>Disqus</span></a></div></div><div class=prev-next></div></div></main><footer class=footer><span>Made using <a target=_blank href=https://gohugo.io/>HUGO</a></span></footer></body></html>
+<!DOCTYPE html>
+<html lang="en-us"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Plan B for RAG: Replacing a Cloud Search Index with a Local One in a Day</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='AI, MCP, Python, RAG'>
+
+    <meta property="og:url" content="https://lynxline.com/posts/local-rag-mcp/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Plan B for RAG: Replacing a Cloud Search Index with a Local One in a Day">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Plan B for RAG: Replacing a Cloud Search Index with a Local One in a Day">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/posts/local-rag-mcp/">
+    <meta property="twitter:url" content="https://lynxline.com/posts/local-rag-mcp/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/posts/local-rag-mcp/" />
+
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/local-rag-mcp/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/local-rag-mcp/" />
+    
+    
+
+    
+    
+    
+    <script>
+        (function () {
+            try {
+                var choice = localStorage.getItem("lang-choice");
+                if (choice === "en") return;
+                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+                if (choice === "ja" || new RegExp("^" + "ja" + "\\b", "i").test(lang)) location.replace("/ja/posts/local-rag-mcp/");
+            } catch (e) {}
+        })();
+    </script>
+    
+    <script>
+        (function () {
+            try {
+                var choice = localStorage.getItem("lang-choice");
+                if (choice === "en") return;
+                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+                if (choice === "ko" || new RegExp("^" + "ko" + "\\b", "i").test(lang)) location.replace("/ko/posts/local-rag-mcp/");
+            } catch (e) {}
+        })();
+    </script>
+    
+    <script>
+        (function () {
+            try {
+                var choice = localStorage.getItem("lang-choice");
+                if (choice === "en") return;
+                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+                if (choice === "ru" || new RegExp("^" + "ru" + "\\b", "i").test(lang)) location.replace("/ru/posts/local-rag-mcp/");
+            } catch (e) {}
+        })();
+    </script>
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Services </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/posts/"><span data-feather='layers'></span> Posts </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/tags/"><span data-feather='tag'></span> Tags </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Contact </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Services </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/posts/"><span data-feather='layers'></span> Posts </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/tags/"><span data-feather='tag'></span> Tags </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Contact </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header>
+<main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Plan B for RAG: Replacing a Cloud Search Index with a Local One in a Day</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">November 22, 2026
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/tags/ai">AI</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/tags/mcp">MCP</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/tags/python">Python</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/tags/rag">RAG</a></li>
+        
+        </ul>
+
+        
+        <p class="post-translations">Read in:
+        
+            <a href="/ja/posts/local-rag-mcp/" hreflang="ja" onclick="try { localStorage.setItem('lang-choice', 'ja') } catch (e) {}">日本語</a>
+        
+            <a href="/ko/posts/local-rag-mcp/" hreflang="ko" onclick="try { localStorage.setItem('lang-choice', 'ko') } catch (e) {}">한국어</a>
+        
+            <a href="/ru/posts/local-rag-mcp/" hreflang="ru" onclick="try { localStorage.setItem('lang-choice', 'ru') } catch (e) {}">Русский</a>
+        
+        </p>
+        
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>One Monday our cloud search service was switched off, with no date for its return. Two of our agent&rsquo;s tools sat on top of it: one finds the right database table for a question, the other searches the product documentation. Without them the agent still answered, but it answered from memory, and that is exactly what a documentation tool is there to prevent.</p>
+<p>We had two choices: wait, or build a local replacement. We built one in a day. It runs as a small container next to the agent&rsquo;s tool server, needs no cloud account, and starts in about a second. A day later the cloud index came back, so we could finally do what we had skipped: put both on the same questions and see how far apart they are.</p>
+<p>This piece continues our series on agent tooling over MCP. The <a href="https://lynxline.com/posts/sandboxed-python-mcp/">first</a> gave the agent a sandbox for Python, the <a href="https://lynxline.com/posts/agent-data-artifacts-mcp/">second</a> passed data by reference, the <a href="https://lynxline.com/posts/laya-decision-model/">third</a> tried a small decision model for table lookup, and the <a href="https://lynxline.com/posts/agent-recall-mcp/">fourth</a> gave the agent searchable recall of past chats. That one used <a href="https://github.com/huggingface/funes">funes</a>, which stores its index in the <a href="https://lancedb.github.io/lancedb/">Lance</a> format. Lance comes back here.</p>
+<h2 id="what-local-rag-has-to-replace">What &ldquo;local RAG&rdquo; has to replace</h2>
+<p>A managed search service does four things for you:</p>
+<ol>
+<li><strong>Keyword search</strong> (BM25) with stemming and field boosts.</li>
+<li><strong>Vector search</strong>, with an embedding model it calls for you at index and query time.</li>
+<li><strong>Fusion</strong> of the two lists (hybrid search), and optionally a <strong>reranker</strong> on top.</li>
+<li><strong>Operations</strong>: storage, scaling, an API, keys.</li>
+</ol>
+<p>The first three fit in one Python process. The fourth mostly goes away when the corpus is a few thousand documents that change with each release, not every minute. Our documentation is about 2,100 markdown pages (screen help, technical notes, how-tos, release notes), which becomes 9,000 passages. That is small. A laptop CPU handles it.</p>
+<h2 id="the-stack">The stack</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Job</th>
+					<th>Choice</th>
+					<th>Why</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Storage, BM25, vector search</td>
+					<td><a href="https://lancedb.github.io/lancedb/">LanceDB</a> 0.41</td>
+					<td>one embedded library does both kinds of search, files on disk, no server</td>
+			</tr>
+			<tr>
+					<td>Embeddings</td>
+					<td><code>BAAI/bge-small-en-v1.5</code> via <a href="https://github.com/qdrant/fastembed">fastembed</a></td>
+					<td>384 dimensions, ONNX on CPU, 33 M parameters</td>
+			</tr>
+			<tr>
+					<td>Reranker (optional)</td>
+					<td><code>jinaai/jina-reranker-v1-turbo-en</code> via fastembed</td>
+					<td>small cross-encoder, also CPU</td>
+			</tr>
+			<tr>
+					<td>Agent interface</td>
+					<td>an MCP tool (<a href="https://gofastmcp.com">FastMCP</a>) or a plain HTTP route</td>
+					<td>whatever your agent already calls</td>
+			</tr>
+	</tbody>
+</table>
+<p>No GPU, no model API, no vector database server. The models are downloaded once when the image is built, and the container runs offline.</p>
+<p><img src="/posts/local-rag-mcp/diagrams/01-architecture.svg" alt="Architecture: offline snapshot and build, runtime hybrid search in one container"></p>
+<h2 id="step-1-chunk-and-index">Step 1: chunk and index</h2>
+<p>Cut each page at its <code>##</code>/<code>###</code> headings and keep the heading path with the passage. Heading-aligned chunks beat fixed windows because a help page&rsquo;s sections usually answer one question each, and the heading is the best summary the author gave you.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">chunks</span>(root, max_chars<span style="color:#f92672">=</span><span style="color:#ae81ff">1600</span>):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> path <span style="color:#f92672">in</span> sorted(Path(root)<span style="color:#f92672">.</span>rglob(<span style="color:#e6db74">&#34;*.md&#34;</span>)):
+</span></span><span style="display:flex;"><span>        text <span style="color:#f92672">=</span> path<span style="color:#f92672">.</span>read_text(errors<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;ignore&#34;</span>)
+</span></span><span style="display:flex;"><span>        title <span style="color:#f92672">=</span> next(iter(re<span style="color:#f92672">.</span>findall(<span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;^# (.+)$&#34;</span>, text, re<span style="color:#f92672">.</span>M)), path<span style="color:#f92672">.</span>stem)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> section <span style="color:#f92672">in</span> re<span style="color:#f92672">.</span>split(<span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;\n(?=#{2,3} )&#34;</span>, text):
+</span></span><span style="display:flex;"><span>            heading <span style="color:#f92672">=</span> section<span style="color:#f92672">.</span>splitlines()[<span style="color:#ae81ff">0</span>]<span style="color:#f92672">.</span>lstrip(<span style="color:#e6db74">&#34;# &#34;</span>)<span style="color:#f92672">.</span>strip() <span style="color:#66d9ef">if</span> section<span style="color:#f92672">.</span>startswith(<span style="color:#e6db74">&#34;#&#34;</span>) <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">0</span>, len(section), max_chars):
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">yield</span> {<span style="color:#e6db74">&#34;path&#34;</span>: str(path<span style="color:#f92672">.</span>relative_to(root)), <span style="color:#e6db74">&#34;title&#34;</span>: title, <span style="color:#e6db74">&#34;heading&#34;</span>: heading, <span style="color:#e6db74">&#34;text&#34;</span>: section[i:i <span style="color:#f92672">+</span> max_chars]}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">build</span>(root, data_dir):
+</span></span><span style="display:flex;"><span>    rows <span style="color:#f92672">=</span> list(chunks(root))
+</span></span><span style="display:flex;"><span>    embedder <span style="color:#f92672">=</span> TextEmbedding(<span style="color:#e6db74">&#34;BAAI/bge-small-en-v1.5&#34;</span>)
+</span></span><span style="display:flex;"><span>    vectors <span style="color:#f92672">=</span> embedder<span style="color:#f92672">.</span>embed([<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;title&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74"> &gt; </span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;heading&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;text&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#66d9ef">for</span> r <span style="color:#f92672">in</span> rows], batch_size<span style="color:#f92672">=</span><span style="color:#ae81ff">64</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> r, v <span style="color:#f92672">in</span> zip(rows, vectors):
+</span></span><span style="display:flex;"><span>        r[<span style="color:#e6db74">&#34;vector&#34;</span>] <span style="color:#f92672">=</span> v<span style="color:#f92672">.</span>tolist()
+</span></span><span style="display:flex;"><span>    table <span style="color:#f92672">=</span> lancedb<span style="color:#f92672">.</span>connect(data_dir)<span style="color:#f92672">.</span>create_table(<span style="color:#e6db74">&#34;docs&#34;</span>, data<span style="color:#f92672">=</span>rows, mode<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;overwrite&#34;</span>)
+</span></span><span style="display:flex;"><span>    table<span style="color:#f92672">.</span>create_fts_index(<span style="color:#e6db74">&#34;text&#34;</span>, use_tantivy<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, language<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;English&#34;</span>, stem<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>, remove_stop_words<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
+</span></span></code></pre></div><p>Embed the title and heading together with the text. A passage that says &ldquo;Press Insert to add a record&rdquo; means nothing without the &ldquo;Equipment downtime &gt; Entering events&rdquo; above it.</p>
+<h2 id="step-2-hybrid-search-with-reciprocal-rank-fusion">Step 2: hybrid search with reciprocal rank fusion</h2>
+<p>Run both searches, then merge them by <strong>rank</strong>, not by score. BM25 scores and cosine distances live on different scales, and reciprocal rank fusion (RRF) avoids having to calibrate them: each list gives a document <code>1 / (60 + rank)</code>, and the sums decide.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">search</span>(self, query, k<span style="color:#f92672">=</span><span style="color:#ae81ff">5</span>):
+</span></span><span style="display:flex;"><span>    vec <span style="color:#f92672">=</span> next(iter(self<span style="color:#f92672">.</span>embedder<span style="color:#f92672">.</span>embed([QUERY_PREFIX <span style="color:#f92672">+</span> query])))
+</span></span><span style="display:flex;"><span>    keyword <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>table<span style="color:#f92672">.</span>search(query, query_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;fts&#34;</span>)<span style="color:#f92672">.</span>with_row_id(<span style="color:#66d9ef">True</span>)<span style="color:#f92672">.</span>limit(<span style="color:#ae81ff">50</span>)<span style="color:#f92672">.</span>to_list()
+</span></span><span style="display:flex;"><span>    semantic <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>table<span style="color:#f92672">.</span>search(vec)<span style="color:#f92672">.</span>distance_type(<span style="color:#e6db74">&#34;cosine&#34;</span>)<span style="color:#f92672">.</span>with_row_id(<span style="color:#66d9ef">True</span>)<span style="color:#f92672">.</span>limit(<span style="color:#ae81ff">50</span>)<span style="color:#f92672">.</span>to_list()
+</span></span><span style="display:flex;"><span>    scores, rows <span style="color:#f92672">=</span> {}, {}
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> hits <span style="color:#f92672">in</span> (keyword, semantic):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> rank, r <span style="color:#f92672">in</span> enumerate(hits):
+</span></span><span style="display:flex;"><span>            scores[r[<span style="color:#e6db74">&#34;_rowid&#34;</span>]] <span style="color:#f92672">=</span> scores<span style="color:#f92672">.</span>get(r[<span style="color:#e6db74">&#34;_rowid&#34;</span>], <span style="color:#ae81ff">0</span>) <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span> <span style="color:#f92672">/</span> (<span style="color:#ae81ff">60</span> <span style="color:#f92672">+</span> rank <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>            rows[r[<span style="color:#e6db74">&#34;_rowid&#34;</span>]] <span style="color:#f92672">=</span> r
+</span></span><span style="display:flex;"><span>    top <span style="color:#f92672">=</span> [rows[i] <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> sorted(scores, key<span style="color:#f92672">=</span>scores<span style="color:#f92672">.</span>get, reverse<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)[:max(k, <span style="color:#ae81ff">10</span>)]]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>reranker:
+</span></span><span style="display:flex;"><span>        ce <span style="color:#f92672">=</span> list(self<span style="color:#f92672">.</span>reranker<span style="color:#f92672">.</span>rerank(query, [<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;title&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74"> &gt; </span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;heading&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;text&#39;</span>][:<span style="color:#ae81ff">1000</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#66d9ef">for</span> r <span style="color:#f92672">in</span> top]))
+</span></span><span style="display:flex;"><span>        top <span style="color:#f92672">=</span> [r <span style="color:#66d9ef">for</span> _, r <span style="color:#f92672">in</span> sorted(zip(ce, top), key<span style="color:#f92672">=</span><span style="color:#66d9ef">lambda</span> p: <span style="color:#f92672">-</span>p[<span style="color:#ae81ff">0</span>])]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> top[:k]
+</span></span></code></pre></div><p><code>QUERY_PREFIX</code> is the instruction bge models were trained with on the query side (&ldquo;Represent this sentence for searching relevant passages: &ldquo;). Passages are embedded without it.</p>
+<h2 id="step-3-expose-it-as-a-tool">Step 3: expose it as a tool</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>mcp <span style="color:#f92672">=</span> FastMCP(<span style="color:#e6db74">&#34;local-docs&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@mcp.tool</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">search_documentation</span>(query: str, k: int <span style="color:#f92672">=</span> <span style="color:#ae81ff">5</span>) <span style="color:#f92672">-&gt;</span> list[dict]:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Search the product documentation. Returns passages with file path and heading; cite the path.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> search(query, min(k, <span style="color:#ae81ff">10</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>mcp<span style="color:#f92672">.</span>run(transport<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;http&#34;</span>, host<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;0.0.0.0&#34;</span>, port<span style="color:#f92672">=</span><span style="color:#ae81ff">8080</span>)
+</span></span></code></pre></div><p>That is the whole generic version: about 90 lines, tested on a 300-page sample (686 passages indexed in 70 s on a laptop, 0.5–0.7 s per tool call with the reranker on).</p>
+<h2 id="step-4-the-part-that-is-specific-to-you">Step 4: the part that is specific to you</h2>
+<p>The generic pipeline gets you most of the way. The rest came from the eval set, not from the library. In our production version, these changed the numbers:</p>
+<ul>
+<li><strong>Structured fields get their own boosts.</strong> BM25 runs over several fields: <code>title</code> ×3, the screen name and code ×3, <code>headings</code> ×2, <code>text</code> ×1.</li>
+<li><strong>Codes in the query are exact signals.</strong> When a question names a page code (<code>MT.0020</code>), that screen&rsquo;s own help page is pinned to the top. Embeddings blur codes; a filter doesn&rsquo;t.</li>
+<li><strong>Manuals beat release notes,</strong> unless the question asks about a version or a release. Release notes mention everything and explain nothing.</li>
+<li><strong>At most two passages per page,</strong> so one long page can&rsquo;t fill the whole result list.</li>
+<li><strong>Popularity as a prior</strong> (for the table-lookup tool): a table that many other table descriptions mention is more likely the answer than an obscure view with a similar name. That single prior gave our largest gain there.</li>
+</ul>
+<p>Each of these is a line or two of scoring code, tuned against a fixed question set (<code>hit@k</code>, MRR) and re-run after every change. Without that set we would have been tuning by gut feeling.</p>
+<h2 id="step-5-make-startup-boring">Step 5: make startup boring</h2>
+<p>Embedding 9,000 passages takes about 22 minutes on a laptop CPU, so the container must never do it at startup. We split the pipeline into three stages:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Stage</th>
+					<th>When</th>
+					<th>Cost</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>snapshot</code>: corpus → parquet with rows and float16 vectors</td>
+					<td>when the docs change; the result is committed</td>
+					<td>full run about 25 min on a laptop, minutes on a many-core box; unchanged passages reuse their vectors (keyed by a hash of model name and text)</td>
+			</tr>
+			<tr>
+					<td><code>build</code>: parquet → Lance tables and full-text indexes</td>
+					<td><code>docker build</code></td>
+					<td>3 s</td>
+			</tr>
+			<tr>
+					<td><code>serve</code>: open tables, load models</td>
+					<td>container start</td>
+					<td>1–2 s</td>
+			</tr>
+	</tbody>
+</table>
+<p>Both corpora (documentation and table descriptions) come to a 12 MB parquet snapshot. The models are baked into the image, and the container runs with <code>HF_HUB_OFFLINE=1</code> and becomes ready in 4 s with networking disabled. Idle memory is about 200 MB.</p>
+<h2 id="the-comparison-we-couldnt-do-before">The comparison we couldn&rsquo;t do before</h2>
+<p>When the cloud index came back, we ran both systems on 15 documentation questions from our agent-scoring suite. Each question has a set of gold page codes: the pages a correct answer has to cite. A result counts as a hit at rank <em>n</em> if the <em>n</em>-th passage belongs to, or names, one of those pages. Both indexes are built from the same markdown knowledge base.</p>
+<p>On the cloud side we tried three modes on the same index: keyword only, hybrid (keyword plus <code>text-embedding-3-small</code> vectors, 1,536 dimensions), and hybrid with the service&rsquo;s semantic reranker. Each question was asked twice: as the short search query an agent writes, and as the raw user question.</p>
+<p><strong>Agent-style queries</strong> (e.g. <em>&ldquo;equipment downtime registration screen&rdquo;</em>):</p>
+<table>
+	<thead>
+			<tr>
+					<th>System</th>
+					<th>hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+					<th>p50 latency</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Local: hybrid + rerank</td>
+					<td>0.60</td>
+					<td>0.87</td>
+					<td>0.71</td>
+					<td>0.99 s</td>
+			</tr>
+			<tr>
+					<td>Local: hybrid, no rerank</td>
+					<td>0.60</td>
+					<td>0.80</td>
+					<td>0.70</td>
+					<td><strong>0.03 s</strong></td>
+			</tr>
+			<tr>
+					<td>Cloud: keyword</td>
+					<td>0.40</td>
+					<td>0.80</td>
+					<td>0.57</td>
+					<td>0.87 s</td>
+			</tr>
+			<tr>
+					<td>Cloud: hybrid</td>
+					<td><strong>0.67</strong></td>
+					<td><strong>1.00</strong></td>
+					<td><strong>0.81</strong></td>
+					<td>1.10 s</td>
+			</tr>
+			<tr>
+					<td>Cloud: hybrid + semantic rerank</td>
+					<td>0.53</td>
+					<td>0.80</td>
+					<td>0.67</td>
+					<td>1.18 s</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Raw user questions</strong> (e.g. <em>&ldquo;How is equipment downtime registered? Is it the same as a planned outage, and where do I record it?&rdquo;</em>):</p>
+<table>
+	<thead>
+			<tr>
+					<th>System</th>
+					<th>hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+					<th>p50 latency</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Local: hybrid + rerank</td>
+					<td>0.47</td>
+					<td>0.87</td>
+					<td><strong>0.64</strong></td>
+					<td>1.11 s</td>
+			</tr>
+			<tr>
+					<td>Local: hybrid, no rerank</td>
+					<td>0.47</td>
+					<td>0.80</td>
+					<td>0.57</td>
+					<td><strong>0.04 s</strong></td>
+			</tr>
+			<tr>
+					<td>Cloud: keyword</td>
+					<td>0.27</td>
+					<td>0.67</td>
+					<td>0.47</td>
+					<td>0.92 s</td>
+			</tr>
+			<tr>
+					<td>Cloud: hybrid</td>
+					<td>0.47</td>
+					<td><strong>0.93</strong></td>
+					<td>0.63</td>
+					<td>1.17 s</td>
+			</tr>
+			<tr>
+					<td>Cloud: hybrid + semantic rerank</td>
+					<td><strong>0.53</strong></td>
+					<td>0.73</td>
+					<td>0.61</td>
+					<td>1.31 s</td>
+			</tr>
+	</tbody>
+</table>
+<p>How to read this:</p>
+<ul>
+<li><strong>Cloud hybrid is the best system on clean queries.</strong> It found a gold page in the top 5 for all 15. Its larger embedding model shows here, especially on short queries with little keyword overlap.</li>
+<li><strong>On raw questions the two are level</strong> (MRR 0.64 vs 0.63). Long, chatty questions need the reranker; without it the local MRR drops to 0.57.</li>
+<li><strong>Keyword-only search is clearly worse</strong> on both sides. If your &ldquo;local RAG&rdquo; is only BM25, you are leaving 15–25 MRR points behind.</li>
+<li><strong>The cloud&rsquo;s semantic reranker didn&rsquo;t help</strong> on this set. It moved some gold pages up to rank 1 and pushed others out of the top 5. Measure before you pay for it.</li>
+<li><strong>Fifteen questions is a small sample.</strong> One question moves hit@k by 0.067. Treat differences under about 0.1 as noise. On our full 69-question documentation set the local engine scores hit@5 0.83, MRR 0.64, consistent with the numbers above.</li>
+</ul>
+<h3 id="table-lookup-where-the-domain-rules-pay-off">Table lookup: where the domain rules pay off</h3>
+<p>The second tool maps a question to one of about 3,300 table descriptions. The cloud index has the same descriptions (3,298 documents, <code>text-embedding-3-small</code> vectors, semantic configuration). Same procedure: 15 questions from the suite, gold = the tables a correct answer uses.</p>
+<table>
+	<thead>
+			<tr>
+					<th>System</th>
+					<th>Agent query: hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+					<th>Raw question: hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Local: hybrid + priors + rerank</td>
+					<td><strong>0.53</strong></td>
+					<td><strong>0.87</strong></td>
+					<td><strong>0.67</strong></td>
+					<td><strong>0.67</strong></td>
+					<td><strong>0.80</strong></td>
+					<td><strong>0.72</strong></td>
+			</tr>
+			<tr>
+					<td>Cloud: keyword</td>
+					<td>0.27</td>
+					<td>0.33</td>
+					<td>0.33</td>
+					<td>0.13</td>
+					<td>0.40</td>
+					<td>0.26</td>
+			</tr>
+			<tr>
+					<td>Cloud: hybrid</td>
+					<td>0.27</td>
+					<td>0.53</td>
+					<td>0.40</td>
+					<td>0.27</td>
+					<td>0.73</td>
+					<td>0.49</td>
+			</tr>
+			<tr>
+					<td>Cloud: hybrid + semantic rerank</td>
+					<td>0.47</td>
+					<td><strong>0.87</strong></td>
+					<td>0.62</td>
+					<td>0.33</td>
+					<td>0.73</td>
+					<td>0.49</td>
+			</tr>
+	</tbody>
+</table>
+<p>Here the picture flips. Table names are dense abbreviations and many tables share most of their words (&ldquo;daily totals per site&rdquo;, &ldquo;monthly totals per site&rdquo;, a read-only daily summary of the same). Generic relevance can&rsquo;t separate them; the popularity prior, the time-grain cue (&ldquo;daily&rdquo;, &ldquo;monthly&rdquo;) and the expansion of abbreviations in names can. The cloud&rsquo;s semantic reranker earns its cost on this index (MRR 0.40 → 0.62 on agent queries), but stays far behind on raw questions.</p>
+<p><strong>One honest caveat for both tools:</strong> the local weights were tuned on the suite these 15 questions come from. That is an in-sample advantage the cloud index doesn&rsquo;t have. It matters most for the table lookup, where the rules are most specific. Read the table-lookup gap as &ldquo;domain rules are worth a lot&rdquo;, not as &ldquo;the local engine is generally better&rdquo;.</p>
+<h2 id="how-fast-is-it">How fast is it?</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Step</th>
+					<th>Median</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Embed the query (bge-small)</td>
+					<td>13 ms</td>
+			</tr>
+			<tr>
+					<td>BM25 + vector search, top 100 each</td>
+					<td>30–40 ms</td>
+			</tr>
+			<tr>
+					<td>Cross-encoder rerank, 20 passages</td>
+					<td>~1,000 ms</td>
+			</tr>
+			<tr>
+					<td>Cross-encoder rerank, 10 passages</td>
+					<td>~500 ms</td>
+			</tr>
+			<tr>
+					<td>Retrieval is effectively free; the reranker is where the time goes. Reranking 10 passages instead of 20 halved the cost with no change on agent-style queries (MRR 0.71 both) and a small loss on raw questions (0.64 → 0.61). If your agent writes good search queries, which a tool description can ask for, you can switch the reranker off and answer in about 40 ms.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<p>The cloud numbers include the round trip from a laptop in Europe to a US region and, in hybrid mode, the service&rsquo;s own call to the embedding model. In the same region they would be lower. The local numbers have no network hop at all.</p>
+<h2 id="pros-and-cons">Pros and cons</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Local</th>
+					<th>Cloud search service</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>No account, no keys, no egress: the docs never leave the box</td>
+					<td>Managed: scaling, availability, security reviews done by someone else</td>
+			</tr>
+			<tr>
+					<td>Index is a file: versioned with the code, reproducible, diffable</td>
+					<td>Index lives in the service; rebuilding is a pipeline, not a commit</td>
+			</tr>
+			<tr>
+					<td>Every ranking rule is yours to change and test (table lookup: MRR 0.72 vs 0.49 on raw questions)</td>
+					<td>Ranking knobs limited to what the service exposes</td>
+			</tr>
+			<tr>
+					<td>30–40 ms without rerank</td>
+					<td>Larger embedding models available out of the box</td>
+			</tr>
+			<tr>
+					<td>Runs in air-gapped and customer-hosted installs</td>
+					<td>Handles millions of documents and frequent updates</td>
+			</tr>
+			<tr>
+					<td>You own tuning, model updates and the eval set</td>
+					<td>Better first-try quality on short, generic queries (docs: MRR 0.81 vs 0.71)</td>
+			</tr>
+			<tr>
+					<td>~2 GB image with models and runtime; CPU-heavy reranker</td>
+					<td>A standing monthly bill per search unit, plus embedding calls</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="what-to-expect-if-you-do-this">What to expect if you do this</h2>
+<ul>
+<li><strong>Day one:</strong> the generic pipeline above, a container, and the agent&rsquo;s tools switched to it. The agent cites real pages again.</li>
+<li><strong>Day two:</strong> an eval set of 50–100 real questions with known answers, and the domain rules from Step 4. This is where you get close to the cloud&rsquo;s hybrid mode.</li>
+<li><strong>Ongoing:</strong> re-run <code>snapshot</code> when the docs change, and re-run the eval when you touch a weight. Swapping the embedding model means re-embedding everything, so pick one and keep it.</li>
+<li><strong>Not for:</strong> corpora that change by the minute, millions of documents, or many languages (bge-small is English; there are multilingual models, but evaluate them first).</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li><strong>Embedding size matters on short queries.</strong> A 384-dimension CPU model is cheap and good, but not as good as a 1,536-dimension API model on terse, low-overlap queries. Domain rules and a reranker close most of the gap; they don&rsquo;t erase it.</li>
+<li><strong>The cross-encoder is a CPU tax.</strong> About a second for 20 passages. Size the container for it, or limit it to long questions.</li>
+<li><strong>The eval set is the product.</strong> Every number in this article comes from a question set someone had to write and grade. Without one you can&rsquo;t tell whether a change helped, and you can&rsquo;t compare against anything.</li>
+<li><strong>Tuned in-sample.</strong> Our weights came from the same question suite as the comparison. A fair rematch needs a held-out set written after tuning.</li>
+</ul>
+<h2 id="wrap-up">Wrap-up</h2>
+<p>A cloud search index is convenient, not irreplaceable. For a corpus of a few thousand documents, an embedded engine with BM25 and vectors, a small CPU embedding model and reciprocal rank fusion gets you a working replacement in a day. With a handful of domain rules and a reranker, it lands within noise of the cloud&rsquo;s hybrid mode on documentation questions, a step behind on clean short queries, and well ahead on table lookup, where the domain rules do the work. In return, the index is a file in your repository, the ranking is code you can test, and nothing leaves the machine. The pipeline is the easy part. What we would build first next time is the question set.</p>
+
+        </p>
+        
+        <div class="post-comments">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "lynxline" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+		<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+		<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+	
+        </div>
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

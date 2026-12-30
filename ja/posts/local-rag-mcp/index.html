@@ -1,47 +1,638 @@
-<!doctype html><html lang=ja><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon type=image/x-icon href=/favicon.ico><link rel=icon type=image/png sizes=32x32 href=/favicon-32x32.png><link rel=icon type=image/png sizes=16x16 href=/favicon-16x16.png><link rel=apple-touch-icon sizes=180x180 href=/apple-touch-icon.png><style>:root{--accent-color:#FF4D4D}</style><title>RAG のプラン B：クラウド検索インデックスを 1 日でローカルに置き換える</title><meta name=description content><meta name=keywords content='AI,MCP,Python,RAG'><meta property="og:url" content="https://lynxline.com/ja/posts/local-rag-mcp/"><meta property="og:type" content="website"><meta property="og:title" content="RAG のプラン B：クラウド検索インデックスを 1 日でローカルに置き換える"><meta property="og:description" content><meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png"><meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="RAG のプラン B：クラウド検索インデックスを 1 日でローカルに置き換える"><meta name=twitter:description content><meta property="twitter:domain" content="https://lynxline.com/ja/posts/local-rag-mcp/"><meta property="twitter:url" content="https://lynxline.com/ja/posts/local-rag-mcp/"><meta name=twitter:image content="https://lynxline.com/images/lynxline-logo.png"><link rel=canonical href=https://lynxline.com/ja/posts/local-rag-mcp/><link rel=alternate hreflang=ja href=https://lynxline.com/ja/posts/local-rag-mcp/><link rel=alternate hreflang=en href=https://lynxline.com/posts/local-rag-mcp/><link rel=alternate hreflang=ko href=https://lynxline.com/ko/posts/local-rag-mcp/><link rel=alternate hreflang=ru href=https://lynxline.com/ru/posts/local-rag-mcp/><link rel=alternate hreflang=x-default href=https://lynxline.com/posts/local-rag-mcp/><link rel=stylesheet type=text/css href=/css/normalize.min.css media=print><link rel=stylesheet type=text/css href=/css/site.min.css><link id=dark-theme rel=stylesheet href=/css/site-dark.min.css><script src=/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb+LXPLTIHAVCXeRsI="></script></head><body><script type=text/javascript>setThemeByUserPref()</script><header class=header><nav class=header-nav><div class=avatar><a href=https://lynxline.com/><img src=/images/lynxline-logo.png alt="LynxLine — lynx with neural-network ears and circuit traces"></a></div><div class=nav-title><a class=nav-brand href=https://lynxline.com/>LynxLine</a></div><div class=nav-links><div class=nav-link><a href=https://lynxline.com/services/><span data-feather=zap></span> サービス</a></div><div class=nav-link><a href=https://lynxline.com/ja/posts/><span data-feather=layers></span> 記事</a></div><div class=nav-link><a href=https://lynxline.com/ja/tags/><span data-feather=tag></span> タグ</a></div><div class=nav-link><a href=https://lynxline.com/contact/><span data-feather=mail></span> お問い合わせ</a></div><div class=nav-link><a href=https://github.com><span data-feather=github></span></a></div><span class=nav-icons-divider></span><div class="nav-link dark-theme-toggle"><span id=dark-theme-toggle-screen-reader-target class=sr-only></span>
-<a><span id=theme-toggle-icon data-feather=moon></span></a></div><div class=nav-link id=hamburger-menu-toggle><span id=hamburger-menu-toggle-screen-reader-target class=sr-only>menu</span>
-<a><span data-feather=menu></span></a></div><ul class="nav-hamburger-list visibility-hidden"><li class=nav-item><a href=https://lynxline.com/services/><span data-feather=zap></span> サービス</a></li><li class=nav-item><a href=https://lynxline.com/ja/posts/><span data-feather=layers></span> 記事</a></li><li class=nav-item><a href=https://lynxline.com/ja/tags/><span data-feather=tag></span> タグ</a></li><li class=nav-item><a href=https://lynxline.com/contact/><span data-feather=mail></span> お問い合わせ</a></li><li class=nav-item><a href=https://github.com><span data-feather=github></span></a></li><li class="nav-item dark-theme-toggle"><span id=dark-theme-toggle-screen-reader-target class=sr-only>theme</span>
-<a><span id=theme-toggle-icon data-feather=moon></span></a></li></ul></div></nav></header><main id=content><div class="post container"><div class=post-header-section><h1>RAG のプラン B：クラウド検索インデックスを 1 日でローカルに置き換える</h1><small role=doc-subtitle></small><p class=post-date>2026年11月22日</p><ul class=post-tags><li class=post-tag><a href=https://lynxline.com/ja/tags/ai>AI</a></li><li class=post-tag><a href=https://lynxline.com/ja/tags/mcp>MCP</a></li><li class=post-tag><a href=https://lynxline.com/ja/tags/python>Python</a></li><li class=post-tag><a href=https://lynxline.com/ja/tags/rag>RAG</a></li></ul><p class=post-translations>この記事を読む：
-<a href=/posts/local-rag-mcp/ hreflang=en onclick='try{localStorage.setItem("lang-choice","en")}catch{}'>English</a>
-<a href=/ko/posts/local-rag-mcp/ hreflang=ko onclick='try{localStorage.setItem("lang-choice","ko")}catch{}'>한국어</a>
-<a href=/ru/posts/local-rag-mcp/ hreflang=ru onclick='try{localStorage.setItem("lang-choice","ru")}catch{}'>Русский</a></p></div><div class=post-content><p><p>ある月曜日、私たちが使っていたクラウド検索サービスが停止しました。復旧の見込みもありません。エージェントのツールのうち 2 つがこれに乗っていました。1 つは質問に合うデータベースのテーブルを見つけるもの、もう 1 つは製品ドキュメントを検索するものです。これらがなくてもエージェントは答えましたが、その答えは記憶から来たものであり、それこそドキュメント検索ツールが防ぐはずのものでした。</p><p>選択肢は 2 つでした。待つか、ローカルな代替を作るか。私たちは 1 日で作りました。エージェントのツールサーバーの隣で小さなコンテナとして動き、クラウドのアカウントも不要で、起動は約 1 秒です。1 日後、クラウドのインデックスが復旧し、ようやく後回しにしていたことができました。同じ質問を両方に投げて、どれくらい差があるかを見る、というものです。</p><p>この記事は、MCP 上でのエージェント向けツール群についてのシリーズを続けます。<a href=/ja/posts/sandboxed-python-mcp/>1 本目</a>は、エージェントに Python のためのサンドボックスを用意しました。<a href=/ja/posts/agent-data-artifacts-mcp/>2 本目</a>は、行ではなく参照を渡しました。<a href=/ja/posts/laya-decision-model/>3 本目</a>は、テーブル検索に小さな決定モデルを試しました。そして <a href=/ja/posts/agent-recall-mcp/>4 本目</a>は、エージェントに過去のチャットを検索できる想起機能を与えました。その記事では funes を使い、funes はインデックスを <a href=https://lancedb.github.io/lancedb/>Lance</a> 形式で保存します。ここで Lance が再登場します。</p><h2 id=ローカル-ragが代わりに担うもの>「ローカル RAG」が代わりに担うもの</h2><p>マネージドの検索サービスは、次の 4 つを代わりにやってくれます。</p><ol><li><strong>キーワード検索</strong>（BM25）、ステミングとフィールドブースト付き。</li><li><strong>ベクトル検索</strong>。インデックス時とクエリ時に、埋め込みモデルを代わりに呼び出してくれます。</li><li>2 つのリストの<strong>融合</strong>（ハイブリッド検索）、そして任意で、その上に<strong>リランカー</strong>。</li><li><strong>運用</strong>：ストレージ、スケーリング、API、キー。</li></ol><p>最初の 3 つは、1 つの Python プロセスに収まります。4 つ目は、コーパスが分単位ではなくリリースごとに変わる、数千件規模のドキュメントであれば、たいてい必要なくなります。私たちのドキュメントは約 2,100 ページの Markdown（画面ヘルプ、技術メモ、手順、リリースノート）で、これが 9,000 個のパッセージになります。小さな規模です。ノート PC の CPU で十分です。</p><h2 id=スタック>スタック</h2><table><thead><tr><th>役割</th><th>選択</th><th>理由</th></tr></thead><tbody><tr><td>ストレージ、BM25、ベクトル検索</td><td><a href=https://lancedb.github.io/lancedb/>LanceDB</a> 0.41</td><td>1 つの組み込みライブラリが両方の検索をこなし、ファイルはディスク上、サーバーなし</td></tr><tr><td>埋め込み</td><td><code>BAAI/bge-small-en-v1.5</code>（<a href=https://github.com/qdrant/fastembed>fastembed</a> 経由）</td><td>384 次元、CPU 上で ONNX、3,300 万パラメータ</td></tr><tr><td>リランカー（任意）</td><td><code>jinaai/jina-reranker-v1-turbo-en</code>（fastembed 経由）</td><td>小さなクロスエンコーダー、これも CPU</td></tr><tr><td>エージェント側のインターフェース</td><td>MCP ツール（<a href=https://gofastmcp.com>FastMCP</a>）か、ただの HTTP ルート</td><td>エージェントがすでに呼んでいるものに合わせる</td></tr></tbody></table><p>GPU もモデル API もベクトルデータベースサーバーも要りません。モデルはイメージをビルドするときに一度だけダウンロードされ、コンテナはオフラインで動きます。</p><p><img src=/posts/local-rag-mcp/diagrams/01-architecture.svg alt="アーキテクチャ：オフラインでのスナップショットとビルド、実行時のハイブリッド検索を 1 つのコンテナに"></p><h2 id=ステップ-1チャンクに分けてインデックス化する>ステップ 1：チャンクに分けてインデックス化する</h2><p>各ページを <code>##</code>/<code>###</code> の見出しで切り分け、見出しのパスをパッセージと一緒に保持します。見出しに揃えたチャンクが固定長ウィンドウより優れているのは、ヘルプページのセクションがたいてい 1 つの質問にそれぞれ答えており、見出しが著者の与えてくれる最良の要約だからです。</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>chunks</span>(root, max_chars<span style=color:#f92672>=</span><span style=color:#ae81ff>1600</span>):
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>for</span> path <span style=color:#f92672>in</span> sorted(Path(root)<span style=color:#f92672>.</span>rglob(<span style=color:#e6db74>&#34;*.md&#34;</span>)):
-</span></span><span style=display:flex><span>        text <span style=color:#f92672>=</span> path<span style=color:#f92672>.</span>read_text(errors<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;ignore&#34;</span>)
-</span></span><span style=display:flex><span>        title <span style=color:#f92672>=</span> next(iter(re<span style=color:#f92672>.</span>findall(<span style=color:#e6db74>r</span><span style=color:#e6db74>&#34;^# (.+)$&#34;</span>, text, re<span style=color:#f92672>.</span>M)), path<span style=color:#f92672>.</span>stem)
-</span></span><span style=display:flex><span>        <span style=color:#66d9ef>for</span> section <span style=color:#f92672>in</span> re<span style=color:#f92672>.</span>split(<span style=color:#e6db74>r</span><span style=color:#e6db74>&#34;\n(?=#{2,3} )&#34;</span>, text):
-</span></span><span style=display:flex><span>            heading <span style=color:#f92672>=</span> section<span style=color:#f92672>.</span>splitlines()[<span style=color:#ae81ff>0</span>]<span style=color:#f92672>.</span>lstrip(<span style=color:#e6db74>&#34;# &#34;</span>)<span style=color:#f92672>.</span>strip() <span style=color:#66d9ef>if</span> section<span style=color:#f92672>.</span>startswith(<span style=color:#e6db74>&#34;#&#34;</span>) <span style=color:#66d9ef>else</span> <span style=color:#e6db74>&#34;&#34;</span>
-</span></span><span style=display:flex><span>            <span style=color:#66d9ef>for</span> i <span style=color:#f92672>in</span> range(<span style=color:#ae81ff>0</span>, len(section), max_chars):
-</span></span><span style=display:flex><span>                <span style=color:#66d9ef>yield</span> {<span style=color:#e6db74>&#34;path&#34;</span>: str(path<span style=color:#f92672>.</span>relative_to(root)), <span style=color:#e6db74>&#34;title&#34;</span>: title, <span style=color:#e6db74>&#34;heading&#34;</span>: heading, <span style=color:#e6db74>&#34;text&#34;</span>: section[i:i <span style=color:#f92672>+</span> max_chars]}
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>build</span>(root, data_dir):
-</span></span><span style=display:flex><span>    rows <span style=color:#f92672>=</span> list(chunks(root))
-</span></span><span style=display:flex><span>    embedder <span style=color:#f92672>=</span> TextEmbedding(<span style=color:#e6db74>&#34;BAAI/bge-small-en-v1.5&#34;</span>)
-</span></span><span style=display:flex><span>    vectors <span style=color:#f92672>=</span> embedder<span style=color:#f92672>.</span>embed([<span style=color:#e6db74>f</span><span style=color:#e6db74>&#34;</span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;title&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#e6db74> &gt; </span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;heading&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#ae81ff>\n</span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;text&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#e6db74>&#34;</span> <span style=color:#66d9ef>for</span> r <span style=color:#f92672>in</span> rows], batch_size<span style=color:#f92672>=</span><span style=color:#ae81ff>64</span>)
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>for</span> r, v <span style=color:#f92672>in</span> zip(rows, vectors):
-</span></span><span style=display:flex><span>        r[<span style=color:#e6db74>&#34;vector&#34;</span>] <span style=color:#f92672>=</span> v<span style=color:#f92672>.</span>tolist()
-</span></span><span style=display:flex><span>    table <span style=color:#f92672>=</span> lancedb<span style=color:#f92672>.</span>connect(data_dir)<span style=color:#f92672>.</span>create_table(<span style=color:#e6db74>&#34;docs&#34;</span>, data<span style=color:#f92672>=</span>rows, mode<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;overwrite&#34;</span>)
-</span></span><span style=display:flex><span>    table<span style=color:#f92672>.</span>create_fts_index(<span style=color:#e6db74>&#34;text&#34;</span>, use_tantivy<span style=color:#f92672>=</span><span style=color:#66d9ef>False</span>, language<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;English&#34;</span>, stem<span style=color:#f92672>=</span><span style=color:#66d9ef>True</span>, remove_stop_words<span style=color:#f92672>=</span><span style=color:#66d9ef>True</span>)
-</span></span></code></pre></div><p>タイトルと見出しをテキストと一緒に埋め込みます。「レコードを追加するには Insert を押してください」というパッセージは、その上にある「設備のダウンタイム > イベントの入力」がなければ意味を持ちません。</p><h2 id=ステップ-2reciprocal-rank-fusion-によるハイブリッド検索>ステップ 2：reciprocal rank fusion によるハイブリッド検索</h2><p>両方の検索を実行し、スコアではなく<strong>ランク</strong>で統合します。BM25 のスコアとコサイン距離は異なるスケールに属しており、reciprocal rank fusion（RRF）を使えば、それらを揃える必要がなくなります。各リストは文書に <code>1 / (60 + rank)</code> を与え、その合計で決まります。</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>search</span>(self, query, k<span style=color:#f92672>=</span><span style=color:#ae81ff>5</span>):
-</span></span><span style=display:flex><span>    vec <span style=color:#f92672>=</span> next(iter(self<span style=color:#f92672>.</span>embedder<span style=color:#f92672>.</span>embed([QUERY_PREFIX <span style=color:#f92672>+</span> query])))
-</span></span><span style=display:flex><span>    keyword <span style=color:#f92672>=</span> self<span style=color:#f92672>.</span>table<span style=color:#f92672>.</span>search(query, query_type<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;fts&#34;</span>)<span style=color:#f92672>.</span>with_row_id(<span style=color:#66d9ef>True</span>)<span style=color:#f92672>.</span>limit(<span style=color:#ae81ff>50</span>)<span style=color:#f92672>.</span>to_list()
-</span></span><span style=display:flex><span>    semantic <span style=color:#f92672>=</span> self<span style=color:#f92672>.</span>table<span style=color:#f92672>.</span>search(vec)<span style=color:#f92672>.</span>distance_type(<span style=color:#e6db74>&#34;cosine&#34;</span>)<span style=color:#f92672>.</span>with_row_id(<span style=color:#66d9ef>True</span>)<span style=color:#f92672>.</span>limit(<span style=color:#ae81ff>50</span>)<span style=color:#f92672>.</span>to_list()
-</span></span><span style=display:flex><span>    scores, rows <span style=color:#f92672>=</span> {}, {}
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>for</span> hits <span style=color:#f92672>in</span> (keyword, semantic):
-</span></span><span style=display:flex><span>        <span style=color:#66d9ef>for</span> rank, r <span style=color:#f92672>in</span> enumerate(hits):
-</span></span><span style=display:flex><span>            scores[r[<span style=color:#e6db74>&#34;_rowid&#34;</span>]] <span style=color:#f92672>=</span> scores<span style=color:#f92672>.</span>get(r[<span style=color:#e6db74>&#34;_rowid&#34;</span>], <span style=color:#ae81ff>0</span>) <span style=color:#f92672>+</span> <span style=color:#ae81ff>1</span> <span style=color:#f92672>/</span> (<span style=color:#ae81ff>60</span> <span style=color:#f92672>+</span> rank <span style=color:#f92672>+</span> <span style=color:#ae81ff>1</span>)
-</span></span><span style=display:flex><span>            rows[r[<span style=color:#e6db74>&#34;_rowid&#34;</span>]] <span style=color:#f92672>=</span> r
-</span></span><span style=display:flex><span>    top <span style=color:#f92672>=</span> [rows[i] <span style=color:#66d9ef>for</span> i <span style=color:#f92672>in</span> sorted(scores, key<span style=color:#f92672>=</span>scores<span style=color:#f92672>.</span>get, reverse<span style=color:#f92672>=</span><span style=color:#66d9ef>True</span>)[:max(k, <span style=color:#ae81ff>10</span>)]]
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>if</span> self<span style=color:#f92672>.</span>reranker:
-</span></span><span style=display:flex><span>        ce <span style=color:#f92672>=</span> list(self<span style=color:#f92672>.</span>reranker<span style=color:#f92672>.</span>rerank(query, [<span style=color:#e6db74>f</span><span style=color:#e6db74>&#34;</span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;title&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#e6db74> &gt; </span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;heading&#39;</span>]<span style=color:#e6db74>}</span><span style=color:#ae81ff>\n</span><span style=color:#e6db74>{</span>r[<span style=color:#e6db74>&#39;text&#39;</span>][:<span style=color:#ae81ff>1000</span>]<span style=color:#e6db74>}</span><span style=color:#e6db74>&#34;</span> <span style=color:#66d9ef>for</span> r <span style=color:#f92672>in</span> top]))
-</span></span><span style=display:flex><span>        top <span style=color:#f92672>=</span> [r <span style=color:#66d9ef>for</span> _, r <span style=color:#f92672>in</span> sorted(zip(ce, top), key<span style=color:#f92672>=</span><span style=color:#66d9ef>lambda</span> p: <span style=color:#f92672>-</span>p[<span style=color:#ae81ff>0</span>])]
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> top[:k]
-</span></span></code></pre></div><p><code>QUERY_PREFIX</code> は、bge モデルがクエリ側で学習時に使った指示文です（「Represent this sentence for searching relevant passages: 」）。パッセージはこれなしで埋め込まれます。</p><h2 id=ステップ-3ツールとして公開する>ステップ 3：ツールとして公開する</h2><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span>mcp <span style=color:#f92672>=</span> FastMCP(<span style=color:#e6db74>&#34;local-docs&#34;</span>)
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#a6e22e>@mcp.tool</span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>search_documentation</span>(query: str, k: int <span style=color:#f92672>=</span> <span style=color:#ae81ff>5</span>) <span style=color:#f92672>-&gt;</span> list[dict]:
-</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;&#34;&#34;Search the product documentation. Returns passages with file path and heading; cite the path.&#34;&#34;&#34;</span>
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> search(query, min(k, <span style=color:#ae81ff>10</span>))
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>mcp<span style=color:#f92672>.</span>run(transport<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http&#34;</span>, host<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;0.0.0.0&#34;</span>, port<span style=color:#f92672>=</span><span style=color:#ae81ff>8080</span>)
-</span></span></code></pre></div><p>これが汎用版のすべてです。約 90 行で、300 ページのサンプル（686 パッセージをノート PC で 70 秒でインデックス化、リランカーを有効にした状態でツール呼び出し 1 回あたり 0.5〜0.7 秒）でテストしました。</p><h2 id=ステップ-4あなた自身に固有の部分>ステップ 4：あなた自身に固有の部分</h2><p>汎用パイプラインで、道のりの大部分は片付きます。残りは、ライブラリからではなく評価セットから来ました。私たちのプロダクション版で数値を変えたのは、次のようなものです。</p><ul><li><strong>構造化されたフィールドには、それぞれ専用のブーストを与える。</strong> BM25 は複数のフィールドにわたって動きます：<code>title</code> ×3、ページ名とコード ×3、<code>headings</code> ×2、<code>text</code> ×1。</li><li><strong>クエリ中のコードは、正確な信号になる。</strong> 質問がページコード（<code>MT.0020</code>）を名指しすると、そのページ自身のヘルプページが最上位に固定されます。埋め込みはコードをぼかしますが、フィルターはぼかしません。</li><li><strong>マニュアルはリリースノートに勝る、</strong> 質問がバージョンやリリースについて尋ねている場合を除いて。リリースノートはすべてに言及し、何も説明しません。</li><li><strong>1 ページにつき最大 2 パッセージまで、</strong> 1 つの長いページが結果リスト全体を埋めてしまわないように。</li><li><strong>事前確率としての人気度</strong>（テーブル検索ツール向け）：他の多くのテーブル説明から言及されているテーブルは、名前が似ている無名のビューよりも答えである可能性が高い。この 1 つの事前確率が、そこで最大の効果をもたらしました。</li></ul><p>これらはそれぞれ 1〜2 行のスコアリングコードで、固定の質問セット（<code>hit@k</code>、<code>MRR</code>）に対して調整し、変更するたびに再実行しました。このセットがなければ、感覚だけで調整することになっていたでしょう。</p><h2 id=ステップ-5起動をつまらないものにする>ステップ 5：起動をつまらないものにする</h2><p>9,000 個のパッセージを埋め込むには、ノート PC の CPU で約 22 分かかります。だからこそ、コンテナは起動時にこれを絶対にやってはいけません。パイプラインを 3 段階に分けました。</p><table><thead><tr><th>ステージ</th><th>いつ</th><th>コスト</th></tr></thead><tbody><tr><td><code>snapshot</code>：コーパス → 行と float16 ベクトルを持つ parquet</td><td>ドキュメントが変わったとき；結果はコミットする</td><td>ノート PC でフル実行約 25 分、コア数の多いマシンなら数分；変化のないパッセージはベクトルを再利用（モデル名とテキストのハッシュをキーにする）</td></tr><tr><td><code>build</code>：parquet → Lance のテーブルと全文検索インデックス</td><td><code>docker build</code></td><td>3 秒</td></tr><tr><td><code>serve</code>：テーブルを開き、モデルを読み込む</td><td>コンテナ起動時</td><td>1〜2 秒</td></tr></tbody></table><p>両方のコーパス（ドキュメントとテーブル説明）を合わせても、parquet のスナップショットは 12 MB です。モデルはイメージに焼き込まれ、コンテナは <code>HF_HUB_OFFLINE=1</code> で動き、ネットワークを無効にした状態で 4 秒で準備が整います。アイドル時のメモリは約 200 MB です。</p><h2 id=これまでできなかった比較>これまでできなかった比較</h2><p>クラウドのインデックスが復旧したとき、私たちはエージェント評価スイートから取った 15 件のドキュメント質問で、両方のシステムを走らせました。各質問には、正解が引用すべきページ、つまり正解のページコードの集合があります。<em>n</em> 番目のパッセージがそれらのページのいずれかに属しているか、それを名指ししていれば、ランク <em>n</em> でのヒットとして数えます。両方のインデックスは、同じ Markdown のナレッジベースから構築されています。</p><p>クラウド側では、同じインデックスに対して 3 つのモードを試しました。キーワードのみ、ハイブリッド（キーワードに <code>text-embedding-3-small</code> のベクトル、1,536 次元を加えたもの）、そしてサービスのセマンティックリランカーを加えたハイブリッドです。各質問は 2 回尋ねました。エージェントが書くような短い検索クエリとして、そして生のユーザー質問としてです。</p><p><strong>エージェント風のクエリ</strong>（例：<em>「equipment downtime registration screen」</em>）：</p><table><thead><tr><th>システム</th><th>hit@1</th><th>hit@5</th><th>MRR</th><th>p50 レイテンシ</th></tr></thead><tbody><tr><td>ローカル：ハイブリッド + リランク</td><td>0.60</td><td>0.87</td><td>0.71</td><td>0.99 s</td></tr><tr><td>ローカル：ハイブリッド、リランクなし</td><td>0.60</td><td>0.80</td><td>0.70</td><td><strong>0.03 s</strong></td></tr><tr><td>クラウド：キーワード</td><td>0.40</td><td>0.80</td><td>0.57</td><td>0.87 s</td></tr><tr><td>クラウド：ハイブリッド</td><td><strong>0.67</strong></td><td><strong>1.00</strong></td><td><strong>0.81</strong></td><td>1.10 s</td></tr><tr><td>クラウド：ハイブリッド + セマンティックリランク</td><td>0.53</td><td>0.80</td><td>0.67</td><td>1.18 s</td></tr></tbody></table><p><strong>生のユーザー質問</strong>（例：<em>「How is equipment downtime registered? Is it the same as a planned outage, and where do I record it?」</em>）：</p><table><thead><tr><th>システム</th><th>hit@1</th><th>hit@5</th><th>MRR</th><th>p50 レイテンシ</th></tr></thead><tbody><tr><td>ローカル：ハイブリッド + リランク</td><td>0.47</td><td>0.87</td><td><strong>0.64</strong></td><td>1.11 s</td></tr><tr><td>ローカル：ハイブリッド、リランクなし</td><td>0.47</td><td>0.80</td><td>0.57</td><td><strong>0.04 s</strong></td></tr><tr><td>クラウド：キーワード</td><td>0.27</td><td>0.67</td><td>0.47</td><td>0.92 s</td></tr><tr><td>クラウド：ハイブリッド</td><td>0.47</td><td><strong>0.93</strong></td><td>0.63</td><td>1.17 s</td></tr><tr><td>クラウド：ハイブリッド + セマンティックリランク</td><td><strong>0.53</strong></td><td>0.73</td><td>0.61</td><td>1.31 s</td></tr></tbody></table><p>この結果の読み方：</p><ul><li><strong>クラウドのハイブリッドは、きれいなクエリでは最良のシステムです。</strong> 15 件すべてで、トップ 5 以内に正解ページを見つけました。より大きな埋め込みモデルの効果がここに表れています。特に、語の重なりが少ない短いクエリで。</li><li><strong>生の質問では、両者はほぼ同じレベルです</strong>（MRR 0.64 対 0.63）。長く、口語的な質問にはリランカーが必要です。リランカーなしでは、ローカルの MRR は 0.57 まで落ちます。</li><li><strong>キーワードのみの検索は、両側で明らかに劣ります。</strong> あなたの「ローカル RAG」が BM25 だけなら、MRR で 15〜25 ポイントを捨てていることになります。</li><li><strong>クラウドのセマンティックリランカーは、このセットでは役に立ちませんでした。</strong> 一部の正解ページを 1 位に押し上げましたが、別のものをトップ 5 の外に押し出しました。お金を払う前に測ってください。</li><li><strong>15 件は小さなサンプルです。</strong> 1 件の質問が hit@k を 0.067 動かします。0.1 未満の差はノイズとして扱ってください。69 件のドキュメント質問からなる完全なセットでは、ローカルエンジンは hit@5 が 0.83、MRR が 0.64 で、上の数値と一致しています。</li></ul><h3 id=テーブル検索ドメインルールが効いてくるところ>テーブル検索：ドメインルールが効いてくるところ</h3><p>2 つ目のツールは、質問を約 3,300 件のテーブル説明のいずれかに対応づけます。クラウドのインデックスにも同じ説明があります（3,298 件のドキュメント、<code>text-embedding-3-small</code> のベクトル、セマンティック設定）。手順は同じです。セットから 15 件の質問、正解は正しい答えが使うテーブルです。</p><table><thead><tr><th>システム</th><th>エージェントクエリ：hit@1</th><th>hit@5</th><th>MRR</th><th>生の質問：hit@1</th><th>hit@5</th><th>MRR</th></tr></thead><tbody><tr><td>ローカル：ハイブリッド + 事前確率 + リランク</td><td><strong>0.53</strong></td><td><strong>0.87</strong></td><td><strong>0.67</strong></td><td><strong>0.67</strong></td><td><strong>0.80</strong></td><td><strong>0.72</strong></td></tr><tr><td>クラウド：キーワード</td><td>0.27</td><td>0.33</td><td>0.33</td><td>0.13</td><td>0.40</td><td>0.26</td></tr><tr><td>クラウド：ハイブリッド</td><td>0.27</td><td>0.53</td><td>0.40</td><td>0.27</td><td>0.73</td><td>0.49</td></tr><tr><td>クラウド：ハイブリッド + セマンティックリランク</td><td>0.47</td><td><strong>0.87</strong></td><td>0.62</td><td>0.33</td><td>0.73</td><td>0.49</td></tr></tbody></table><p>ここでは構図が逆転します。テーブル名は密な略語で、多くのテーブルがほとんどの単語を共有しています（「拠点別の日次合計」「拠点別の月次合計」、同じものの読み取り専用の日次サマリー）。汎用的な関連性判定ではこれらを区別できませんが、人気度の事前確率、時間粒度の手がかり（「日次」「月次」）、そして名前に含まれる略語の展開であれば区別できます。クラウドのセマンティックリランカーは、このインデックスではコストに見合う働きをします（エージェントクエリで MRR 0.40 → 0.62）が、生の質問では依然として大きく後れを取ります。</p><p><strong>両方のツールについて、1 つ正直に言っておくべきこと:</strong> ローカルの重みは、この 15 件の質問が取られたのと同じスイートでチューニングされています。これはクラウドのインデックスにはない、サンプル内での優位性です。これが最も影響するのは、ルールが最も具体的なテーブル検索です。テーブル検索での差は、「ローカルエンジンの方が全般的に優れている」ではなく、「ドメインルールには大きな価値がある」と読んでください。</p><h2 id=どれくらい速いのか>どれくらい速いのか？</h2><table><thead><tr><th>ステップ</th><th>中央値</th></tr></thead><tbody><tr><td>クエリの埋め込み（bge-small）</td><td>13 ms</td></tr><tr><td>BM25 + ベクトル検索、それぞれ上位 100 件</td><td>30–40 ms</td></tr><tr><td>クロスエンコーダーのリランク、20 パッセージ</td><td>~1,000 ms</td></tr><tr><td>クロスエンコーダーのリランク、10 パッセージ</td><td>~500 ms</td></tr></tbody></table><p>検索そのものは実質無料で、時間がかかるのはリランカーの部分です。20 件ではなく 10 件のパッセージをリランクすることで、エージェント風クエリでは変化なし（MRR はどちらも 0.71）でコストが半分になり、生の質問ではわずかな低下があります（0.64 → 0.61）。あなたのエージェントが良い検索クエリを書くなら（ツールの説明文でそう求めることができます）、リランカーを切って約 40 ms で答えられます。</p><p>クラウドの数値には、ヨーロッパのノート PC からアメリカのリージョンまでの往復と、ハイブリッドモードではサービス自身による埋め込みモデルの呼び出しが含まれています。同じリージョンであれば、もっと低くなるはずです。ローカルの数値には、ネットワークのホップが一切ありません。</p><h2 id=長所と短所>長所と短所</h2><table><thead><tr><th>ローカル</th><th>クラウド検索サービス</th></tr></thead><tbody><tr><td>アカウントもキーも不要、送信データもなし：ドキュメントが外に出ない</td><td>マネージド：スケーリング、可用性、セキュリティレビューを他の誰かがやってくれる</td></tr><tr><td>インデックスはファイル：コードと一緒にバージョン管理でき、再現可能、diff もできる</td><td>インデックスはサービスの中にある：再構築はコミットではなくパイプライン</td></tr><tr><td>すべてのランキングルールを自分で変更・テストできる（テーブル検索：生の質問で MRR 0.72 対 0.49）</td><td>ランキングの調整ノブは、サービスが公開している範囲に限られる</td></tr><tr><td>リランクなしで 30–40 ms</td><td>標準でより大きな埋め込みモデルが使える</td></tr><tr><td>エアギャップ環境や顧客ホスティングでも動く</td><td>数百万件のドキュメントと頻繁な更新を扱える</td></tr><tr><td>チューニング、モデル更新、評価セットを自分で持つ</td><td>短く一般的なクエリでの初回品質が良い（ドキュメント：MRR 0.81 対 0.71）</td></tr><tr><td>モデルとランタイムを含め ~2 GB のイメージ、CPU 負荷の高いリランカー</td><td>検索ユニットごとの固定月額料金、加えて埋め込み呼び出しの費用</td></tr></tbody></table><h2 id=自分でやってみるとどうなるか>自分でやってみるとどうなるか</h2><ul><li><strong>1 日目:</strong> 上の汎用パイプライン、コンテナ 1 つ、そしてエージェントのツールをそちらに切り替えること。エージェントは再び本物のページを引用するようになります。</li><li><strong>2 日目:</strong> 既知の答えを持つ 50〜100 件の実際の質問からなる評価セットと、ステップ 4 のドメインルール。ここで、クラウドのハイブリッドモードに近づきます。</li><li><strong>継続的に:</strong> ドキュメントが変わったら <code>snapshot</code> を再実行し、重みをいじるたびに評価を再実行してください。埋め込みモデルを変えるということは、すべてを再埋め込みするということなので、1 つを選んだら使い続けてください。</li><li><strong>向いていないもの:</strong> 分単位で変わるコーパス、数百万件のドキュメント、多言語（bge-small は英語モデルです。多言語モデルもありますが、まず評価してください）。</li></ul><h2 id=限界>限界</h2><ul><li><strong>埋め込みの次元数は、短いクエリで重要になります。</strong> 384 次元の CPU モデルは安価で優秀ですが、語の重なりが少ない短いクエリでは、1,536 次元の API モデルには及びません。ドメインルールとリランカーがその差の大部分を埋めますが、完全には消せません。</li><li><strong>クロスエンコーダーは CPU への税金です。</strong> 20 パッセージで約 1 秒。これを見込んでコンテナのサイズを決めるか、長い質問だけに限定してください。</li><li><strong>評価セットこそが製品です。</strong> この記事のすべての数値は、誰かが書いて採点しなければならなかった質問セットから来ています。それがなければ、何かの変更が役に立ったかどうかはわからず、何とも比較できません。</li><li><strong>サンプル内でチューニングされている。</strong> 私たちの重みは、比較に使ったのと同じ質問スイートから来ています。公正な再戦には、チューニング後に書かれたホールドアウトセットが必要です。</li></ul><h2 id=まとめ>まとめ</h2><p>クラウドの検索インデックスは便利ですが、置き換え不可能というわけではありません。数千件規模のドキュメントのコーパスであれば、BM25 とベクトルを使う組み込みエンジン、小さな CPU 埋め込みモデル、そして reciprocal rank fusion があれば、1 日で実際に使える代替が手に入ります。いくつかのドメインルールとリランカーを加えれば、ドキュメント質問ではクラウドのハイブリッドモードとほぼ誤差の範囲に収まり、きれいで短いクエリでは一歩後れを取りますが、ドメインルールが仕事をするテーブル検索では大きく先を行きます。その見返りとして、インデックスはリポジトリの中の 1 つのファイルになり、ランキングはテストできるコードになり、何もマシンの外には出ません。パイプラインは簡単な部分です。次に作るとしたら、まず質問セットを最初に作るでしょう。</p></p><div class=post-comments><div id=disqus_thread></div><script>window.disqus_config=function(){},function(){if(["localhost","127.0.0.1"].indexOf(window.location.hostname)!=-1){document.getElementById("disqus_thread").innerHTML="Disqus comments not available by default when the website is previewed locally.";return}var t=document,e=t.createElement("script");e.async=!0,e.src="//lynxline.disqus.com/embed.js",e.setAttribute("data-timestamp",+new Date),(t.head||t.body).appendChild(e)}()</script><noscript>Please enable JavaScript to view the <a href=https://disqus.com/?ref_noscript>comments powered by Disqus.</a></noscript><a href=https://disqus.com class=dsq-brlink>comments powered by <span class=logo-disqus>Disqus</span></a></div></div><div class=prev-next></div></div></main><footer class=footer><span>Made using <a target=_blank href=https://gohugo.io/>HUGO</a></span></footer></body></html>
+<!DOCTYPE html>
+<html lang="ja"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>RAG のプラン B：クラウド検索インデックスを 1 日でローカルに置き換える</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='AI, MCP, Python, RAG'>
+
+    <meta property="og:url" content="https://lynxline.com/ja/posts/local-rag-mcp/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="RAG のプラン B：クラウド検索インデックスを 1 日でローカルに置き換える">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RAG のプラン B：クラウド検索インデックスを 1 日でローカルに置き換える">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/ja/posts/local-rag-mcp/">
+    <meta property="twitter:url" content="https://lynxline.com/ja/posts/local-rag-mcp/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/ja/posts/local-rag-mcp/" />
+
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/local-rag-mcp/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/local-rag-mcp/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> サービス </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ja/posts/"><span data-feather='layers'></span> 記事 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ja/tags/"><span data-feather='tag'></span> タグ </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> お問い合わせ </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> サービス </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ja/posts/"><span data-feather='layers'></span> 記事 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ja/tags/"><span data-feather='tag'></span> タグ </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> お問い合わせ </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header>
+<main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>RAG のプラン B：クラウド検索インデックスを 1 日でローカルに置き換える</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">2026年11月22日
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/ai">AI</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/mcp">MCP</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/python">Python</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/rag">RAG</a></li>
+        
+        </ul>
+
+        
+        <p class="post-translations">この記事を読む：
+        
+            <a href="/posts/local-rag-mcp/" hreflang="en" onclick="try { localStorage.setItem('lang-choice', 'en') } catch (e) {}">English</a>
+        
+            <a href="/ko/posts/local-rag-mcp/" hreflang="ko" onclick="try { localStorage.setItem('lang-choice', 'ko') } catch (e) {}">한국어</a>
+        
+            <a href="/ru/posts/local-rag-mcp/" hreflang="ru" onclick="try { localStorage.setItem('lang-choice', 'ru') } catch (e) {}">Русский</a>
+        
+        </p>
+        
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>ある月曜日、私たちが使っていたクラウド検索サービスが停止しました。復旧の見込みもありません。エージェントのツールのうち 2 つがこれに乗っていました。1 つは質問に合うデータベースのテーブルを見つけるもの、もう 1 つは製品ドキュメントを検索するものです。これらがなくてもエージェントは答えましたが、その答えは記憶から来たものであり、それこそドキュメント検索ツールが防ぐはずのものでした。</p>
+<p>選択肢は 2 つでした。待つか、ローカルな代替を作るか。私たちは 1 日で作りました。エージェントのツールサーバーの隣で小さなコンテナとして動き、クラウドのアカウントも不要で、起動は約 1 秒です。1 日後、クラウドのインデックスが復旧し、ようやく後回しにしていたことができました。同じ質問を両方に投げて、どれくらい差があるかを見る、というものです。</p>
+<p>この記事は、MCP 上でのエージェント向けツール群についてのシリーズを続けます。<a href="/ja/posts/sandboxed-python-mcp/">1 本目</a>は、エージェントに Python のためのサンドボックスを用意しました。<a href="/ja/posts/agent-data-artifacts-mcp/">2 本目</a>は、行ではなく参照を渡しました。<a href="/ja/posts/laya-decision-model/">3 本目</a>は、テーブル検索に小さな決定モデルを試しました。そして <a href="/ja/posts/agent-recall-mcp/">4 本目</a>は、エージェントに過去のチャットを検索できる想起機能を与えました。その記事では funes を使い、funes はインデックスを <a href="https://lancedb.github.io/lancedb/">Lance</a> 形式で保存します。ここで Lance が再登場します。</p>
+<h2 id="ローカル-ragが代わりに担うもの">「ローカル RAG」が代わりに担うもの</h2>
+<p>マネージドの検索サービスは、次の 4 つを代わりにやってくれます。</p>
+<ol>
+<li><strong>キーワード検索</strong>（BM25）、ステミングとフィールドブースト付き。</li>
+<li><strong>ベクトル検索</strong>。インデックス時とクエリ時に、埋め込みモデルを代わりに呼び出してくれます。</li>
+<li>2 つのリストの<strong>融合</strong>（ハイブリッド検索）、そして任意で、その上に<strong>リランカー</strong>。</li>
+<li><strong>運用</strong>：ストレージ、スケーリング、API、キー。</li>
+</ol>
+<p>最初の 3 つは、1 つの Python プロセスに収まります。4 つ目は、コーパスが分単位ではなくリリースごとに変わる、数千件規模のドキュメントであれば、たいてい必要なくなります。私たちのドキュメントは約 2,100 ページの Markdown（画面ヘルプ、技術メモ、手順、リリースノート）で、これが 9,000 個のパッセージになります。小さな規模です。ノート PC の CPU で十分です。</p>
+<h2 id="スタック">スタック</h2>
+<table>
+	<thead>
+			<tr>
+					<th>役割</th>
+					<th>選択</th>
+					<th>理由</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>ストレージ、BM25、ベクトル検索</td>
+					<td><a href="https://lancedb.github.io/lancedb/">LanceDB</a> 0.41</td>
+					<td>1 つの組み込みライブラリが両方の検索をこなし、ファイルはディスク上、サーバーなし</td>
+			</tr>
+			<tr>
+					<td>埋め込み</td>
+					<td><code>BAAI/bge-small-en-v1.5</code>（<a href="https://github.com/qdrant/fastembed">fastembed</a> 経由）</td>
+					<td>384 次元、CPU 上で ONNX、3,300 万パラメータ</td>
+			</tr>
+			<tr>
+					<td>リランカー（任意）</td>
+					<td><code>jinaai/jina-reranker-v1-turbo-en</code>（fastembed 経由）</td>
+					<td>小さなクロスエンコーダー、これも CPU</td>
+			</tr>
+			<tr>
+					<td>エージェント側のインターフェース</td>
+					<td>MCP ツール（<a href="https://gofastmcp.com">FastMCP</a>）か、ただの HTTP ルート</td>
+					<td>エージェントがすでに呼んでいるものに合わせる</td>
+			</tr>
+	</tbody>
+</table>
+<p>GPU もモデル API もベクトルデータベースサーバーも要りません。モデルはイメージをビルドするときに一度だけダウンロードされ、コンテナはオフラインで動きます。</p>
+<p><img src="/posts/local-rag-mcp/diagrams/01-architecture.svg" alt="アーキテクチャ：オフラインでのスナップショットとビルド、実行時のハイブリッド検索を 1 つのコンテナに"></p>
+<h2 id="ステップ-1チャンクに分けてインデックス化する">ステップ 1：チャンクに分けてインデックス化する</h2>
+<p>各ページを <code>##</code>/<code>###</code> の見出しで切り分け、見出しのパスをパッセージと一緒に保持します。見出しに揃えたチャンクが固定長ウィンドウより優れているのは、ヘルプページのセクションがたいてい 1 つの質問にそれぞれ答えており、見出しが著者の与えてくれる最良の要約だからです。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">chunks</span>(root, max_chars<span style="color:#f92672">=</span><span style="color:#ae81ff">1600</span>):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> path <span style="color:#f92672">in</span> sorted(Path(root)<span style="color:#f92672">.</span>rglob(<span style="color:#e6db74">&#34;*.md&#34;</span>)):
+</span></span><span style="display:flex;"><span>        text <span style="color:#f92672">=</span> path<span style="color:#f92672">.</span>read_text(errors<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;ignore&#34;</span>)
+</span></span><span style="display:flex;"><span>        title <span style="color:#f92672">=</span> next(iter(re<span style="color:#f92672">.</span>findall(<span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;^# (.+)$&#34;</span>, text, re<span style="color:#f92672">.</span>M)), path<span style="color:#f92672">.</span>stem)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> section <span style="color:#f92672">in</span> re<span style="color:#f92672">.</span>split(<span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;\n(?=#{2,3} )&#34;</span>, text):
+</span></span><span style="display:flex;"><span>            heading <span style="color:#f92672">=</span> section<span style="color:#f92672">.</span>splitlines()[<span style="color:#ae81ff">0</span>]<span style="color:#f92672">.</span>lstrip(<span style="color:#e6db74">&#34;# &#34;</span>)<span style="color:#f92672">.</span>strip() <span style="color:#66d9ef">if</span> section<span style="color:#f92672">.</span>startswith(<span style="color:#e6db74">&#34;#&#34;</span>) <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">0</span>, len(section), max_chars):
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">yield</span> {<span style="color:#e6db74">&#34;path&#34;</span>: str(path<span style="color:#f92672">.</span>relative_to(root)), <span style="color:#e6db74">&#34;title&#34;</span>: title, <span style="color:#e6db74">&#34;heading&#34;</span>: heading, <span style="color:#e6db74">&#34;text&#34;</span>: section[i:i <span style="color:#f92672">+</span> max_chars]}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">build</span>(root, data_dir):
+</span></span><span style="display:flex;"><span>    rows <span style="color:#f92672">=</span> list(chunks(root))
+</span></span><span style="display:flex;"><span>    embedder <span style="color:#f92672">=</span> TextEmbedding(<span style="color:#e6db74">&#34;BAAI/bge-small-en-v1.5&#34;</span>)
+</span></span><span style="display:flex;"><span>    vectors <span style="color:#f92672">=</span> embedder<span style="color:#f92672">.</span>embed([<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;title&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74"> &gt; </span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;heading&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;text&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#66d9ef">for</span> r <span style="color:#f92672">in</span> rows], batch_size<span style="color:#f92672">=</span><span style="color:#ae81ff">64</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> r, v <span style="color:#f92672">in</span> zip(rows, vectors):
+</span></span><span style="display:flex;"><span>        r[<span style="color:#e6db74">&#34;vector&#34;</span>] <span style="color:#f92672">=</span> v<span style="color:#f92672">.</span>tolist()
+</span></span><span style="display:flex;"><span>    table <span style="color:#f92672">=</span> lancedb<span style="color:#f92672">.</span>connect(data_dir)<span style="color:#f92672">.</span>create_table(<span style="color:#e6db74">&#34;docs&#34;</span>, data<span style="color:#f92672">=</span>rows, mode<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;overwrite&#34;</span>)
+</span></span><span style="display:flex;"><span>    table<span style="color:#f92672">.</span>create_fts_index(<span style="color:#e6db74">&#34;text&#34;</span>, use_tantivy<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, language<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;English&#34;</span>, stem<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>, remove_stop_words<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
+</span></span></code></pre></div><p>タイトルと見出しをテキストと一緒に埋め込みます。「レコードを追加するには Insert を押してください」というパッセージは、その上にある「設備のダウンタイム &gt; イベントの入力」がなければ意味を持ちません。</p>
+<h2 id="ステップ-2reciprocal-rank-fusion-によるハイブリッド検索">ステップ 2：reciprocal rank fusion によるハイブリッド検索</h2>
+<p>両方の検索を実行し、スコアではなく<strong>ランク</strong>で統合します。BM25 のスコアとコサイン距離は異なるスケールに属しており、reciprocal rank fusion（RRF）を使えば、それらを揃える必要がなくなります。各リストは文書に <code>1 / (60 + rank)</code> を与え、その合計で決まります。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">search</span>(self, query, k<span style="color:#f92672">=</span><span style="color:#ae81ff">5</span>):
+</span></span><span style="display:flex;"><span>    vec <span style="color:#f92672">=</span> next(iter(self<span style="color:#f92672">.</span>embedder<span style="color:#f92672">.</span>embed([QUERY_PREFIX <span style="color:#f92672">+</span> query])))
+</span></span><span style="display:flex;"><span>    keyword <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>table<span style="color:#f92672">.</span>search(query, query_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;fts&#34;</span>)<span style="color:#f92672">.</span>with_row_id(<span style="color:#66d9ef">True</span>)<span style="color:#f92672">.</span>limit(<span style="color:#ae81ff">50</span>)<span style="color:#f92672">.</span>to_list()
+</span></span><span style="display:flex;"><span>    semantic <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>table<span style="color:#f92672">.</span>search(vec)<span style="color:#f92672">.</span>distance_type(<span style="color:#e6db74">&#34;cosine&#34;</span>)<span style="color:#f92672">.</span>with_row_id(<span style="color:#66d9ef">True</span>)<span style="color:#f92672">.</span>limit(<span style="color:#ae81ff">50</span>)<span style="color:#f92672">.</span>to_list()
+</span></span><span style="display:flex;"><span>    scores, rows <span style="color:#f92672">=</span> {}, {}
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> hits <span style="color:#f92672">in</span> (keyword, semantic):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> rank, r <span style="color:#f92672">in</span> enumerate(hits):
+</span></span><span style="display:flex;"><span>            scores[r[<span style="color:#e6db74">&#34;_rowid&#34;</span>]] <span style="color:#f92672">=</span> scores<span style="color:#f92672">.</span>get(r[<span style="color:#e6db74">&#34;_rowid&#34;</span>], <span style="color:#ae81ff">0</span>) <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span> <span style="color:#f92672">/</span> (<span style="color:#ae81ff">60</span> <span style="color:#f92672">+</span> rank <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>            rows[r[<span style="color:#e6db74">&#34;_rowid&#34;</span>]] <span style="color:#f92672">=</span> r
+</span></span><span style="display:flex;"><span>    top <span style="color:#f92672">=</span> [rows[i] <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> sorted(scores, key<span style="color:#f92672">=</span>scores<span style="color:#f92672">.</span>get, reverse<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)[:max(k, <span style="color:#ae81ff">10</span>)]]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>reranker:
+</span></span><span style="display:flex;"><span>        ce <span style="color:#f92672">=</span> list(self<span style="color:#f92672">.</span>reranker<span style="color:#f92672">.</span>rerank(query, [<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;title&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74"> &gt; </span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;heading&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;text&#39;</span>][:<span style="color:#ae81ff">1000</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#66d9ef">for</span> r <span style="color:#f92672">in</span> top]))
+</span></span><span style="display:flex;"><span>        top <span style="color:#f92672">=</span> [r <span style="color:#66d9ef">for</span> _, r <span style="color:#f92672">in</span> sorted(zip(ce, top), key<span style="color:#f92672">=</span><span style="color:#66d9ef">lambda</span> p: <span style="color:#f92672">-</span>p[<span style="color:#ae81ff">0</span>])]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> top[:k]
+</span></span></code></pre></div><p><code>QUERY_PREFIX</code> は、bge モデルがクエリ側で学習時に使った指示文です（「Represent this sentence for searching relevant passages: 」）。パッセージはこれなしで埋め込まれます。</p>
+<h2 id="ステップ-3ツールとして公開する">ステップ 3：ツールとして公開する</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>mcp <span style="color:#f92672">=</span> FastMCP(<span style="color:#e6db74">&#34;local-docs&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@mcp.tool</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">search_documentation</span>(query: str, k: int <span style="color:#f92672">=</span> <span style="color:#ae81ff">5</span>) <span style="color:#f92672">-&gt;</span> list[dict]:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Search the product documentation. Returns passages with file path and heading; cite the path.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> search(query, min(k, <span style="color:#ae81ff">10</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>mcp<span style="color:#f92672">.</span>run(transport<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;http&#34;</span>, host<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;0.0.0.0&#34;</span>, port<span style="color:#f92672">=</span><span style="color:#ae81ff">8080</span>)
+</span></span></code></pre></div><p>これが汎用版のすべてです。約 90 行で、300 ページのサンプル（686 パッセージをノート PC で 70 秒でインデックス化、リランカーを有効にした状態でツール呼び出し 1 回あたり 0.5〜0.7 秒）でテストしました。</p>
+<h2 id="ステップ-4あなた自身に固有の部分">ステップ 4：あなた自身に固有の部分</h2>
+<p>汎用パイプラインで、道のりの大部分は片付きます。残りは、ライブラリからではなく評価セットから来ました。私たちのプロダクション版で数値を変えたのは、次のようなものです。</p>
+<ul>
+<li><strong>構造化されたフィールドには、それぞれ専用のブーストを与える。</strong> BM25 は複数のフィールドにわたって動きます：<code>title</code> ×3、ページ名とコード ×3、<code>headings</code> ×2、<code>text</code> ×1。</li>
+<li><strong>クエリ中のコードは、正確な信号になる。</strong> 質問がページコード（<code>MT.0020</code>）を名指しすると、そのページ自身のヘルプページが最上位に固定されます。埋め込みはコードをぼかしますが、フィルターはぼかしません。</li>
+<li><strong>マニュアルはリリースノートに勝る、</strong> 質問がバージョンやリリースについて尋ねている場合を除いて。リリースノートはすべてに言及し、何も説明しません。</li>
+<li><strong>1 ページにつき最大 2 パッセージまで、</strong> 1 つの長いページが結果リスト全体を埋めてしまわないように。</li>
+<li><strong>事前確率としての人気度</strong>（テーブル検索ツール向け）：他の多くのテーブル説明から言及されているテーブルは、名前が似ている無名のビューよりも答えである可能性が高い。この 1 つの事前確率が、そこで最大の効果をもたらしました。</li>
+</ul>
+<p>これらはそれぞれ 1〜2 行のスコアリングコードで、固定の質問セット（<code>hit@k</code>、<code>MRR</code>）に対して調整し、変更するたびに再実行しました。このセットがなければ、感覚だけで調整することになっていたでしょう。</p>
+<h2 id="ステップ-5起動をつまらないものにする">ステップ 5：起動をつまらないものにする</h2>
+<p>9,000 個のパッセージを埋め込むには、ノート PC の CPU で約 22 分かかります。だからこそ、コンテナは起動時にこれを絶対にやってはいけません。パイプラインを 3 段階に分けました。</p>
+<table>
+	<thead>
+			<tr>
+					<th>ステージ</th>
+					<th>いつ</th>
+					<th>コスト</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>snapshot</code>：コーパス → 行と float16 ベクトルを持つ parquet</td>
+					<td>ドキュメントが変わったとき；結果はコミットする</td>
+					<td>ノート PC でフル実行約 25 分、コア数の多いマシンなら数分；変化のないパッセージはベクトルを再利用（モデル名とテキストのハッシュをキーにする）</td>
+			</tr>
+			<tr>
+					<td><code>build</code>：parquet → Lance のテーブルと全文検索インデックス</td>
+					<td><code>docker build</code></td>
+					<td>3 秒</td>
+			</tr>
+			<tr>
+					<td><code>serve</code>：テーブルを開き、モデルを読み込む</td>
+					<td>コンテナ起動時</td>
+					<td>1〜2 秒</td>
+			</tr>
+	</tbody>
+</table>
+<p>両方のコーパス（ドキュメントとテーブル説明）を合わせても、parquet のスナップショットは 12 MB です。モデルはイメージに焼き込まれ、コンテナは <code>HF_HUB_OFFLINE=1</code> で動き、ネットワークを無効にした状態で 4 秒で準備が整います。アイドル時のメモリは約 200 MB です。</p>
+<h2 id="これまでできなかった比較">これまでできなかった比較</h2>
+<p>クラウドのインデックスが復旧したとき、私たちはエージェント評価スイートから取った 15 件のドキュメント質問で、両方のシステムを走らせました。各質問には、正解が引用すべきページ、つまり正解のページコードの集合があります。<em>n</em> 番目のパッセージがそれらのページのいずれかに属しているか、それを名指ししていれば、ランク <em>n</em> でのヒットとして数えます。両方のインデックスは、同じ Markdown のナレッジベースから構築されています。</p>
+<p>クラウド側では、同じインデックスに対して 3 つのモードを試しました。キーワードのみ、ハイブリッド（キーワードに <code>text-embedding-3-small</code> のベクトル、1,536 次元を加えたもの）、そしてサービスのセマンティックリランカーを加えたハイブリッドです。各質問は 2 回尋ねました。エージェントが書くような短い検索クエリとして、そして生のユーザー質問としてです。</p>
+<p><strong>エージェント風のクエリ</strong>（例：<em>「equipment downtime registration screen」</em>）：</p>
+<table>
+	<thead>
+			<tr>
+					<th>システム</th>
+					<th>hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+					<th>p50 レイテンシ</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>ローカル：ハイブリッド + リランク</td>
+					<td>0.60</td>
+					<td>0.87</td>
+					<td>0.71</td>
+					<td>0.99 s</td>
+			</tr>
+			<tr>
+					<td>ローカル：ハイブリッド、リランクなし</td>
+					<td>0.60</td>
+					<td>0.80</td>
+					<td>0.70</td>
+					<td><strong>0.03 s</strong></td>
+			</tr>
+			<tr>
+					<td>クラウド：キーワード</td>
+					<td>0.40</td>
+					<td>0.80</td>
+					<td>0.57</td>
+					<td>0.87 s</td>
+			</tr>
+			<tr>
+					<td>クラウド：ハイブリッド</td>
+					<td><strong>0.67</strong></td>
+					<td><strong>1.00</strong></td>
+					<td><strong>0.81</strong></td>
+					<td>1.10 s</td>
+			</tr>
+			<tr>
+					<td>クラウド：ハイブリッド + セマンティックリランク</td>
+					<td>0.53</td>
+					<td>0.80</td>
+					<td>0.67</td>
+					<td>1.18 s</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>生のユーザー質問</strong>（例：<em>「How is equipment downtime registered? Is it the same as a planned outage, and where do I record it?」</em>）：</p>
+<table>
+	<thead>
+			<tr>
+					<th>システム</th>
+					<th>hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+					<th>p50 レイテンシ</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>ローカル：ハイブリッド + リランク</td>
+					<td>0.47</td>
+					<td>0.87</td>
+					<td><strong>0.64</strong></td>
+					<td>1.11 s</td>
+			</tr>
+			<tr>
+					<td>ローカル：ハイブリッド、リランクなし</td>
+					<td>0.47</td>
+					<td>0.80</td>
+					<td>0.57</td>
+					<td><strong>0.04 s</strong></td>
+			</tr>
+			<tr>
+					<td>クラウド：キーワード</td>
+					<td>0.27</td>
+					<td>0.67</td>
+					<td>0.47</td>
+					<td>0.92 s</td>
+			</tr>
+			<tr>
+					<td>クラウド：ハイブリッド</td>
+					<td>0.47</td>
+					<td><strong>0.93</strong></td>
+					<td>0.63</td>
+					<td>1.17 s</td>
+			</tr>
+			<tr>
+					<td>クラウド：ハイブリッド + セマンティックリランク</td>
+					<td><strong>0.53</strong></td>
+					<td>0.73</td>
+					<td>0.61</td>
+					<td>1.31 s</td>
+			</tr>
+	</tbody>
+</table>
+<p>この結果の読み方：</p>
+<ul>
+<li><strong>クラウドのハイブリッドは、きれいなクエリでは最良のシステムです。</strong> 15 件すべてで、トップ 5 以内に正解ページを見つけました。より大きな埋め込みモデルの効果がここに表れています。特に、語の重なりが少ない短いクエリで。</li>
+<li><strong>生の質問では、両者はほぼ同じレベルです</strong>（MRR 0.64 対 0.63）。長く、口語的な質問にはリランカーが必要です。リランカーなしでは、ローカルの MRR は 0.57 まで落ちます。</li>
+<li><strong>キーワードのみの検索は、両側で明らかに劣ります。</strong> あなたの「ローカル RAG」が BM25 だけなら、MRR で 15〜25 ポイントを捨てていることになります。</li>
+<li><strong>クラウドのセマンティックリランカーは、このセットでは役に立ちませんでした。</strong> 一部の正解ページを 1 位に押し上げましたが、別のものをトップ 5 の外に押し出しました。お金を払う前に測ってください。</li>
+<li><strong>15 件は小さなサンプルです。</strong> 1 件の質問が hit@k を 0.067 動かします。0.1 未満の差はノイズとして扱ってください。69 件のドキュメント質問からなる完全なセットでは、ローカルエンジンは hit@5 が 0.83、MRR が 0.64 で、上の数値と一致しています。</li>
+</ul>
+<h3 id="テーブル検索ドメインルールが効いてくるところ">テーブル検索：ドメインルールが効いてくるところ</h3>
+<p>2 つ目のツールは、質問を約 3,300 件のテーブル説明のいずれかに対応づけます。クラウドのインデックスにも同じ説明があります（3,298 件のドキュメント、<code>text-embedding-3-small</code> のベクトル、セマンティック設定）。手順は同じです。セットから 15 件の質問、正解は正しい答えが使うテーブルです。</p>
+<table>
+	<thead>
+			<tr>
+					<th>システム</th>
+					<th>エージェントクエリ：hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+					<th>生の質問：hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>ローカル：ハイブリッド + 事前確率 + リランク</td>
+					<td><strong>0.53</strong></td>
+					<td><strong>0.87</strong></td>
+					<td><strong>0.67</strong></td>
+					<td><strong>0.67</strong></td>
+					<td><strong>0.80</strong></td>
+					<td><strong>0.72</strong></td>
+			</tr>
+			<tr>
+					<td>クラウド：キーワード</td>
+					<td>0.27</td>
+					<td>0.33</td>
+					<td>0.33</td>
+					<td>0.13</td>
+					<td>0.40</td>
+					<td>0.26</td>
+			</tr>
+			<tr>
+					<td>クラウド：ハイブリッド</td>
+					<td>0.27</td>
+					<td>0.53</td>
+					<td>0.40</td>
+					<td>0.27</td>
+					<td>0.73</td>
+					<td>0.49</td>
+			</tr>
+			<tr>
+					<td>クラウド：ハイブリッド + セマンティックリランク</td>
+					<td>0.47</td>
+					<td><strong>0.87</strong></td>
+					<td>0.62</td>
+					<td>0.33</td>
+					<td>0.73</td>
+					<td>0.49</td>
+			</tr>
+	</tbody>
+</table>
+<p>ここでは構図が逆転します。テーブル名は密な略語で、多くのテーブルがほとんどの単語を共有しています（「拠点別の日次合計」「拠点別の月次合計」、同じものの読み取り専用の日次サマリー）。汎用的な関連性判定ではこれらを区別できませんが、人気度の事前確率、時間粒度の手がかり（「日次」「月次」）、そして名前に含まれる略語の展開であれば区別できます。クラウドのセマンティックリランカーは、このインデックスではコストに見合う働きをします（エージェントクエリで MRR 0.40 → 0.62）が、生の質問では依然として大きく後れを取ります。</p>
+<p><strong>両方のツールについて、1 つ正直に言っておくべきこと:</strong> ローカルの重みは、この 15 件の質問が取られたのと同じスイートでチューニングされています。これはクラウドのインデックスにはない、サンプル内での優位性です。これが最も影響するのは、ルールが最も具体的なテーブル検索です。テーブル検索での差は、「ローカルエンジンの方が全般的に優れている」ではなく、「ドメインルールには大きな価値がある」と読んでください。</p>
+<h2 id="どれくらい速いのか">どれくらい速いのか？</h2>
+<table>
+	<thead>
+			<tr>
+					<th>ステップ</th>
+					<th>中央値</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>クエリの埋め込み（bge-small）</td>
+					<td>13 ms</td>
+			</tr>
+			<tr>
+					<td>BM25 + ベクトル検索、それぞれ上位 100 件</td>
+					<td>30–40 ms</td>
+			</tr>
+			<tr>
+					<td>クロスエンコーダーのリランク、20 パッセージ</td>
+					<td>~1,000 ms</td>
+			</tr>
+			<tr>
+					<td>クロスエンコーダーのリランク、10 パッセージ</td>
+					<td>~500 ms</td>
+			</tr>
+	</tbody>
+</table>
+<p>検索そのものは実質無料で、時間がかかるのはリランカーの部分です。20 件ではなく 10 件のパッセージをリランクすることで、エージェント風クエリでは変化なし（MRR はどちらも 0.71）でコストが半分になり、生の質問ではわずかな低下があります（0.64 → 0.61）。あなたのエージェントが良い検索クエリを書くなら（ツールの説明文でそう求めることができます）、リランカーを切って約 40 ms で答えられます。</p>
+<p>クラウドの数値には、ヨーロッパのノート PC からアメリカのリージョンまでの往復と、ハイブリッドモードではサービス自身による埋め込みモデルの呼び出しが含まれています。同じリージョンであれば、もっと低くなるはずです。ローカルの数値には、ネットワークのホップが一切ありません。</p>
+<h2 id="長所と短所">長所と短所</h2>
+<table>
+	<thead>
+			<tr>
+					<th>ローカル</th>
+					<th>クラウド検索サービス</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>アカウントもキーも不要、送信データもなし：ドキュメントが外に出ない</td>
+					<td>マネージド：スケーリング、可用性、セキュリティレビューを他の誰かがやってくれる</td>
+			</tr>
+			<tr>
+					<td>インデックスはファイル：コードと一緒にバージョン管理でき、再現可能、diff もできる</td>
+					<td>インデックスはサービスの中にある：再構築はコミットではなくパイプライン</td>
+			</tr>
+			<tr>
+					<td>すべてのランキングルールを自分で変更・テストできる（テーブル検索：生の質問で MRR 0.72 対 0.49）</td>
+					<td>ランキングの調整ノブは、サービスが公開している範囲に限られる</td>
+			</tr>
+			<tr>
+					<td>リランクなしで 30–40 ms</td>
+					<td>標準でより大きな埋め込みモデルが使える</td>
+			</tr>
+			<tr>
+					<td>エアギャップ環境や顧客ホスティングでも動く</td>
+					<td>数百万件のドキュメントと頻繁な更新を扱える</td>
+			</tr>
+			<tr>
+					<td>チューニング、モデル更新、評価セットを自分で持つ</td>
+					<td>短く一般的なクエリでの初回品質が良い（ドキュメント：MRR 0.81 対 0.71）</td>
+			</tr>
+			<tr>
+					<td>モデルとランタイムを含め ~2 GB のイメージ、CPU 負荷の高いリランカー</td>
+					<td>検索ユニットごとの固定月額料金、加えて埋め込み呼び出しの費用</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="自分でやってみるとどうなるか">自分でやってみるとどうなるか</h2>
+<ul>
+<li><strong>1 日目:</strong> 上の汎用パイプライン、コンテナ 1 つ、そしてエージェントのツールをそちらに切り替えること。エージェントは再び本物のページを引用するようになります。</li>
+<li><strong>2 日目:</strong> 既知の答えを持つ 50〜100 件の実際の質問からなる評価セットと、ステップ 4 のドメインルール。ここで、クラウドのハイブリッドモードに近づきます。</li>
+<li><strong>継続的に:</strong> ドキュメントが変わったら <code>snapshot</code> を再実行し、重みをいじるたびに評価を再実行してください。埋め込みモデルを変えるということは、すべてを再埋め込みするということなので、1 つを選んだら使い続けてください。</li>
+<li><strong>向いていないもの:</strong> 分単位で変わるコーパス、数百万件のドキュメント、多言語（bge-small は英語モデルです。多言語モデルもありますが、まず評価してください）。</li>
+</ul>
+<h2 id="限界">限界</h2>
+<ul>
+<li><strong>埋め込みの次元数は、短いクエリで重要になります。</strong> 384 次元の CPU モデルは安価で優秀ですが、語の重なりが少ない短いクエリでは、1,536 次元の API モデルには及びません。ドメインルールとリランカーがその差の大部分を埋めますが、完全には消せません。</li>
+<li><strong>クロスエンコーダーは CPU への税金です。</strong> 20 パッセージで約 1 秒。これを見込んでコンテナのサイズを決めるか、長い質問だけに限定してください。</li>
+<li><strong>評価セットこそが製品です。</strong> この記事のすべての数値は、誰かが書いて採点しなければならなかった質問セットから来ています。それがなければ、何かの変更が役に立ったかどうかはわからず、何とも比較できません。</li>
+<li><strong>サンプル内でチューニングされている。</strong> 私たちの重みは、比較に使ったのと同じ質問スイートから来ています。公正な再戦には、チューニング後に書かれたホールドアウトセットが必要です。</li>
+</ul>
+<h2 id="まとめ">まとめ</h2>
+<p>クラウドの検索インデックスは便利ですが、置き換え不可能というわけではありません。数千件規模のドキュメントのコーパスであれば、BM25 とベクトルを使う組み込みエンジン、小さな CPU 埋め込みモデル、そして reciprocal rank fusion があれば、1 日で実際に使える代替が手に入ります。いくつかのドメインルールとリランカーを加えれば、ドキュメント質問ではクラウドのハイブリッドモードとほぼ誤差の範囲に収まり、きれいで短いクエリでは一歩後れを取りますが、ドメインルールが仕事をするテーブル検索では大きく先を行きます。その見返りとして、インデックスはリポジトリの中の 1 つのファイルになり、ランキングはテストできるコードになり、何もマシンの外には出ません。パイプラインは簡単な部分です。次に作るとしたら、まず質問セットを最初に作るでしょう。</p>
+
+        </p>
+        
+        <div class="post-comments">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "lynxline" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+		<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+		<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+	
+        </div>
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

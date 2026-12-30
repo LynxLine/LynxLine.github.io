@@ -1,1 +1,24 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>RAG on LynxLine</title><link>https://lynxline.com/ru/tags/rag/</link><description>Recent content in RAG on LynxLine</description><generator>Hugo</generator><language>ru</language><lastBuildDate>Sun, 22 Nov 2026 09:00:00 +0200</lastBuildDate><atom:link href="https://lynxline.com/ru/tags/rag/index.xml" rel="self" type="application/rss+xml"/><item><title>План Б для RAG: замена облачного поискового индекса локальным за один день</title><link>https://lynxline.com/ru/posts/local-rag-mcp/</link><pubDate>Sun, 22 Nov 2026 09:00:00 +0200</pubDate><guid>https://lynxline.com/ru/posts/local-rag-mcp/</guid><description>&lt;p&gt;Однажды в понедельник наш облачный поисковый сервис отключили, без даты возврата. На нём держались два инструмента нашего агента: один находит нужную таблицу базы данных по вопросу, другой ищет по документации продукта. Без них агент всё равно отвечал, но отвечал по памяти — а именно это инструмент документации должен предотвращать.&lt;/p&gt;&#10;&lt;p&gt;У нас было два варианта: подождать или построить локальную замену. Мы построили её за один день. Она работает как маленький контейнер рядом с сервером инструментов агента, не требует облачного аккаунта и запускается примерно за секунду. Через день облачный индекс вернулся, и мы наконец смогли сделать то, что откладывали: прогнать оба на одних и тех же вопросах и посмотреть, насколько они расходятся.&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>RAG on LynxLine</title>
+		<link>https://lynxline.com/ru/tags/rag/</link>
+		<description>Recent content in RAG on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>ru</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 22 Nov 2026 09:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/ru/tags/rag/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>План Б для RAG: замена облачного поискового индекса локальным за один день</title>
+				<link>https://lynxline.com/ru/posts/local-rag-mcp/</link>
+				<pubDate>Sun, 22 Nov 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/local-rag-mcp/</guid>
+				<description>&lt;p&gt;Однажды в понедельник наш облачный поисковый сервис отключили, без даты возврата. На нём держались два инструмента нашего агента: один находит нужную таблицу базы данных по вопросу, другой ищет по документации продукта. Без них агент всё равно отвечал, но отвечал по памяти — а именно это инструмент документации должен предотвращать.&lt;/p&gt;&#xA;&lt;p&gt;У нас было два варианта: подождать или построить локальную замену. Мы построили её за один день. Она работает как маленький контейнер рядом с сервером инструментов агента, не требует облачного аккаунта и запускается примерно за секунду. Через день облачный индекс вернулся, и мы наконец смогли сделать то, что откладывали: прогнать оба на одних и тех же вопросах и посмотреть, насколько они расходятся.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

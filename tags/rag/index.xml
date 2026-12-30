@@ -1,1 +1,24 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>RAG on LynxLine</title><link>https://lynxline.com/tags/rag/</link><description>Recent content in RAG on LynxLine</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Sun, 22 Nov 2026 09:00:00 +0200</lastBuildDate><atom:link href="https://lynxline.com/tags/rag/index.xml" rel="self" type="application/rss+xml"/><item><title>Plan B for RAG: Replacing a Cloud Search Index with a Local One in a Day</title><link>https://lynxline.com/posts/local-rag-mcp/</link><pubDate>Sun, 22 Nov 2026 09:00:00 +0200</pubDate><guid>https://lynxline.com/posts/local-rag-mcp/</guid><description>&lt;p&gt;One Monday our cloud search service was switched off, with no date for its return. Two of our agent&amp;rsquo;s tools sat on top of it: one finds the right database table for a question, the other searches the product documentation. Without them the agent still answered, but it answered from memory, and that is exactly what a documentation tool is there to prevent.&lt;/p&gt;&#10;&lt;p&gt;We had two choices: wait, or build a local replacement. We built one in a day. It runs as a small container next to the agent&amp;rsquo;s tool server, needs no cloud account, and starts in about a second. A day later the cloud index came back, so we could finally do what we had skipped: put both on the same questions and see how far apart they are.&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>RAG on LynxLine</title>
+		<link>https://lynxline.com/tags/rag/</link>
+		<description>Recent content in RAG on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 22 Nov 2026 09:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/tags/rag/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Plan B for RAG: Replacing a Cloud Search Index with a Local One in a Day</title>
+				<link>https://lynxline.com/posts/local-rag-mcp/</link>
+				<pubDate>Sun, 22 Nov 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/posts/local-rag-mcp/</guid>
+				<description>&lt;p&gt;One Monday our cloud search service was switched off, with no date for its return. Two of our agent&amp;rsquo;s tools sat on top of it: one finds the right database table for a question, the other searches the product documentation. Without them the agent still answered, but it answered from memory, and that is exactly what a documentation tool is there to prevent.&lt;/p&gt;&#xA;&lt;p&gt;We had two choices: wait, or build a local replacement. We built one in a day. It runs as a small container next to the agent&amp;rsquo;s tool server, needs no cloud account, and starts in about a second. A day later the cloud index came back, so we could finally do what we had skipped: put both on the same questions and see how far apart they are.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

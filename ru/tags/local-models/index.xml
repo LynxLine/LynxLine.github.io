@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Local Models on LynxLine</title>
+		<link>https://lynxline.com/ru/tags/local-models/</link>
+		<description>Recent content in Local Models on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>ru</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/ru/tags/local-models/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Локальный запуск Qwen 2.5 через Strata и использование в Claude Code</title>
+				<link>https://lynxline.com/ru/posts/strata-qwen4-claude-code/</link>
+				<pubDate>Wed, 30 Dec 2026 12:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/strata-qwen4-claude-code/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://github.com/strata-ml/strata&#34;&gt;Strata&lt;/a&gt; — лёгкий движок для инференса, делающий запуск открытых моделей локально практичным. Я хотел запустить Qwen 2.5 на своей машине и подключить к Claude Code через CCR (Claude Code Router). Коротко о настройке.&lt;/p&gt;&#xA;&lt;h2 id=&#34;почему-локально-почему-strata&#34;&gt;Почему локально, почему Strata&lt;/h2&gt;&#xA;&lt;p&gt;Обычное облачное решение имеет три проблемы, которых я хотел избежать:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Лимиты контекста.&lt;/strong&gt; Хостинговые API ограничивают 200k токенов. У локальных моделей в Strata нет жёсткого потолка — предел только в RAM.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Данные уходят с машины.&lt;/strong&gt; Каждый промпт, каждый прикреплённый файл, каждый результат инструмента уходит провайдеру. При локальном инференсе ничего не выходит вовне.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Стоимость за токен.&lt;/strong&gt; Нулевая предельная стоимость — можно бросить 500k токенов на рефакторинг, не глядя на дашборд.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Strata приглянулся: один бинарник, без Python-окружения, без Docker, без &lt;code&gt;requirements.txt&lt;/code&gt;. При первом запуске скачивает и кэширует модели, поднимает OpenAI-совместимый эндпоинт и не мешает.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>LLM on LynxLine</title>
+		<link>https://lynxline.com/tags/llm/</link>
+		<description>Recent content in LLM on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/tags/llm/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Running Qwen 4 Locally with Strata and Using It in Claude Code</title>
+				<link>https://lynxline.com/posts/strata-qwen4-claude-code/</link>
+				<pubDate>Wed, 30 Dec 2026 12:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/posts/strata-qwen4-claude-code/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://github.com/strata-ml/strata&#34;&gt;Strata&lt;/a&gt; is a lightweight inference engine that makes running open-weight models locally practical. I wanted to try Qwen 2.5 on my machine and wire it into Claude Code via CCR (Claude Code Router). Here&amp;rsquo;s the setup.&lt;/p&gt;&#xA;&lt;h2 id=&#34;why-local-why-strata&#34;&gt;Why Local, Why Strata&lt;/h2&gt;&#xA;&lt;p&gt;The usual cloud setup has three problems I wanted to avoid:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Context limits.&lt;/strong&gt; Hosted APIs cap you at 200k tokens. Local models running in Strata don&amp;rsquo;t have a hard ceiling — the limit is your RAM.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Data leaves the machine.&lt;/strong&gt; Every prompt, every file you attach, every tool result goes to the provider. With local inference, nothing leaves.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Cost per token.&lt;/strong&gt; Zero marginal cost means I can throw 500k tokens at a refactoring task without checking a dashboard.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Strata appealed because it&amp;rsquo;s a single binary, no Python environment, no Docker, no &lt;code&gt;requirements.txt&lt;/code&gt; hell. It downloads and caches models on first run, serves an OpenAI-compatible endpoint, and gets out of the way.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

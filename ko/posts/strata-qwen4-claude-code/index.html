@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Strata로 Qwen 2.5 로컬 실행하고 Claude Code에서 사용하기</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='AI, LLM, Claude Code, Local Models, Strata'>
+
+    <meta property="og:url" content="https://lynxline.com/ko/posts/strata-qwen4-claude-code/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Strata로 Qwen 2.5 로컬 실행하고 Claude Code에서 사용하기">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Strata로 Qwen 2.5 로컬 실행하고 Claude Code에서 사용하기">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/ko/posts/strata-qwen4-claude-code/">
+    <meta property="twitter:url" content="https://lynxline.com/ko/posts/strata-qwen4-claude-code/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/ko/posts/strata-qwen4-claude-code/" />
+
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/strata-qwen4-claude-code/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/strata-qwen4-claude-code/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/strata-qwen4-claude-code/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/strata-qwen4-claude-code/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/strata-qwen4-claude-code/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> 서비스 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ko/posts/"><span data-feather='layers'></span> 게시물 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ko/tags/"><span data-feather='tag'></span> 태그 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> 문의하기 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> 서비스 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ko/posts/"><span data-feather='layers'></span> 게시물 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ko/tags/"><span data-feather='tag'></span> 태그 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> 문의하기 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header>
+<main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Strata로 Qwen 2.5 로컬 실행하고 Claude Code에서 사용하기</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">2026년 12월 30일
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/ai">AI</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/llm">LLM</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/claude-code">Claude Code</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/local-models">Local Models</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/strata">Strata</a></li>
+        
+        </ul>
+
+        
+        <p class="post-translations">다른 언어로 읽기:
+        
+            <a href="/posts/strata-qwen4-claude-code/" hreflang="en" onclick="try { localStorage.setItem('lang-choice', 'en') } catch (e) {}">English</a>
+        
+            <a href="/ja/posts/strata-qwen4-claude-code/" hreflang="ja" onclick="try { localStorage.setItem('lang-choice', 'ja') } catch (e) {}">日本語</a>
+        
+            <a href="/ru/posts/strata-qwen4-claude-code/" hreflang="ru" onclick="try { localStorage.setItem('lang-choice', 'ru') } catch (e) {}">Русский</a>
+        
+        </p>
+        
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p><a href="https://github.com/strata-ml/strata">Strata</a>는 오픈 웨이트 모델의 로컬 실행을 실용적으로 만드는 경량 추론 엔진입니다. 제 머신에서 Qwen 2.5를 실행하고 CCR(Claude Code Router)을 통해 Claude Code에서 사용해 보았습니다. 설정 과정을 간단히 정리합니다.</p>
+<h2 id="왜-로컬인가-왜-strata인가">왜 로컬인가, 왜 Strata인가</h2>
+<p>일반적인 클라우드 설정에는 피하고 싶은 세 가지 문제가 있습니다:</p>
+<ul>
+<li><strong>컨텍스트 제한.</strong> 호스팅 API는 200k 토큰으로 제한됩니다. Strata에서 실행되는 로컬 모델에는 하드한 상한이 없으며, 제한은 오직 RAM뿐입니다.</li>
+<li><strong>데이터가 머신을 떠남.</strong> 모든 프롬프트, 첨부 파일, 도구 결과가 제공업체로 전송됩니다. 로컬 추론이면 아무 것도 나가지 않습니다.</li>
+<li><strong>토큰당 비용.</strong> 한계 비용이 제로이므로, 리팩토링 작업에 500k 토큰을 쏟아부어도 대시볼을 확인할 필요가 없습니다.</li>
+</ul>
+<p>Strata를 선택한 이유: 단일 바이너리, Python 환경 불필요, Docker 불필요, <code>requirements.txt</code> 지옥 없음. 최초 실행 시 모델을 자동으로 다운로드하고 캐시하며, OpenAI 호환 엔드포인트를 제공하고 나서 방해하지 않습니다.</p>
+<h2 id="strata-설치">Strata 설치</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># macOS (Apple Silicon)</span>
+</span></span><span style="display:flex;"><span>brew install strata-ml/strata/strata
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Linux: GitHub Releases에서 바이너리 다운로드</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Windows: scoop install strata (커뮤니티) 또는 WSL 사용</span>
+</span></span></code></pre></div><p>동작 확인:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>strata version
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata 0.3.2 (또는 최신 버전)</span>
+</span></span></code></pre></div><h2 id="모델-가져오기">모델 가져오기</h2>
+<p>Strata는 Ollama 호환 모델 이름을 사용합니다. Qwen 2.5는 여러 크기로 제공됩니다:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 7B — 적절한 균형, 16 GB 통합 메모리에서 실행</span>
+</span></span><span style="display:flex;"><span>strata pull qwen2.5:7b
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 기타 크기</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:0.5b   # ~400 MB</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:1.5b   # ~1 GB</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:3b     # ~2 GB</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:14b    # ~9 GB</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:32b    # ~19 GB</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:72b    # ~41 GB</span>
+</span></span></code></pre></div><p>최초 pull 시 7B 버전은 4–5 GB 다운로드됩니다. 이후 실행은 캐시된 가중치를 사용합니다.</p>
+<h2 id="ccr-설정">CCR 설정</h2>
+<p>CCR(Claude Code Router)은 Claude Code와 임의의 OpenAI 호환 엔드포인트 사이에 위치합니다. Strata는 기본적으로 <code>http://127.0.0.1:3456/v1</code>을 노출합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># CCR 설치</span>
+</span></span><span style="display:flex;"><span>pipx install claude-code-router
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 초기 설정 생성</span>
+</span></span><span style="display:flex;"><span>ccr config
+</span></span></code></pre></div><p>이렇게 <code>~/.claude-code-router/config.json</code>이 생성됩니다. 다음으로 교체:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;providers&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;strata&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;api_base_url&#34;</span>: <span style="color:#e6db74">&#34;http://127.0.0.1:3456/v1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;api_key&#34;</span>: <span style="color:#e6db74">&#34;not-needed&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;models&#34;</span>: [<span style="color:#e6db74">&#34;qwen2.5:7b&#34;</span>]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;router&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;default_provider&#34;</span>: <span style="color:#e6db74">&#34;strata&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;default_model&#34;</span>: <span style="color:#e6db74">&#34;qwen2.5:7b&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>핵심 포인트:</p>
+<ul>
+<li><code>api_key</code>는 임의의 문자열로 충분 — Strata는 검증하지 않음</li>
+<li><code>models</code>의 이름은 <code>strata pull</code>로 가져온 것과 일치해야 함</li>
+<li>CCR은 시작 시 이 설정을 읽음</li>
+</ul>
+<p>CCR 시작:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ccr start
+</span></span></code></pre></div><p>기본적으로 <code>http://127.0.0.1:3456</code>에서 실행 (Strata와 같은 포트 — CCR이 Strata로 프록시)</p>
+<h2 id="strata-서버-시작">Strata 서버 시작</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>strata serve --host 127.0.0.1 --port <span style="color:#ae81ff">3456</span>
+</span></span></code></pre></div><p>이 프로세스를 계속 실행합니다. 요청 로그가 출력됩니다. 프로덕션에서는 launchd/service/systemd 유닛으로 데몬화하세요.</p>
+<h2 id="claude-code에-연결">Claude Code에 연결</h2>
+<p>CCR은 자체 <code>settings.json</code>을 가진 프로파일 디렉토리를 생성합니다. Claude Code를 여기에 향하게 합니다:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>claude --config-dir ~/.claude-code-router/profiles/default-claude-code/claude
+</span></span></code></pre></div><p>끝입니다. <strong>Claude Code → CCR → Strata → Qwen 2.5</strong> 경로로 동작합니다.</p>
+<p>상태표시줄(사용 중이라면)에는 CCR이 보고하는 모델 이름 — 제 경우 <code>Nemotron 3 Ultra</code> — 이 표시되지만, 실제 추론은 Qwen 2.5입니다.</p>
+<h2 id="작동하는-것과-그렇지-않은-것">작동하는 것과 그렇지 않은 것</h2>
+<table>
+	<thead>
+			<tr>
+					<th>작업</th>
+					<th>Qwen 2.5 7B via Strata</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>리팩토링, 보일러플레이트, 테스트</td>
+					<td>✅ 견고함</td>
+			</tr>
+			<tr>
+					<td>낯선 코드베이스 탐색</td>
+					<td>✅ 양호</td>
+			</tr>
+			<tr>
+					<td>복잡한 아키텍처 추론</td>
+					<td>⚠️ 복불복</td>
+			</tr>
+			<tr>
+					<td>도구를 활용한 다단계 계획</td>
+					<td>⚠️ 종종 문맥을 잃음</td>
+			</tr>
+			<tr>
+					<td>스트리밍 응답</td>
+					<td>❌ 아직 완전히 지원 안 됨</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>초당 35–40 토큰</strong> 속도로 실행 — 에이전트 스타일 코딩 루프(다중 파일 편집, 테스트 생성, 리팩토링 패스)에는 충분한 속도. 100k+ 컨텍스트도 문제없이 처리. 하지만 Opus는 아닙니다. &ldquo;생각하는 방식&quot;이 다릅니다 — 직관적인 통찰은 적고, 모호한 작업에서 자신감 있는 오답이 많음.</p>
+<h2 id="지연-시간-분석">지연 시간 분석</h2>
+<pre tabindex="0"><code>Claude Code → CCR:     ~5 ms  (로컬 HTTP)
+CCR → Strata:          ~5 ms  (로컬 HTTP)
+Strata 추론:           20–200 ms/token (컨텍스트 의존)
+총 오버헤드:           ~10 ms/요청 + 추론 시간
+</code></pre><p>CCR은 한 번의 홉만 추가합니다. 대부분의 코딩 작업에서는 무시할 만한 수준.</p>
+<h2 id="hooks-skills-mcp--모두-작동">Hooks, Skills, MCP — 모두 작동</h2>
+<p>CCR이 Claude Code에 표준 Anthropic 호환 인터페이스를 제공하므로, 기존 설정이 그대로 작동합니다:</p>
+<ul>
+<li><strong>Hooks</strong> (pre/post tool use, session start/stop)</li>
+<li><strong>Skills</strong> (<code>/i-have-adhd</code>, <code>/last30days</code> 등)</li>
+<li><strong>MCP 서버</strong> (filesystem, git, 커스텀)</li>
+<li><strong>상태표시줄</strong> (olext/claude-statusline 제품: 모델, 컨텍스트, 레이트 리밋, funes, caveman 배지 표시)</li>
+</ul>
+<p>바뀌는 것은 &ldquo;뒤에 있는 모델&quot;뿐입니다.</p>
+<h2 id="여전히-클라우드를-쓰는-경우">여전히 클라우드를 쓰는 경우</h2>
+<ul>
+<li>그린필드 아키텍처 결정</li>
+<li>실행 시뮬레이션이 필요한 복잡한 디버깅</li>
+<li>실수가 비용이 큰 작업</li>
+<li>Opus의 긴 &ldquo;사고 사슬&quot;이 도움되는 경우</li>
+</ul>
+<p>나머지 80% — 테스트 작성, 리팩토링, 목 데이터 생성, API 탐색, 문서 초안 — 에서는 Strata + CCR을 통한 로컬 Qwen 2.5가 실용적인 일일 드라이버가 됩니다.</p>
+<h2 id="요약">요약</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1회 설정</span>
+</span></span><span style="display:flex;"><span>brew install strata-ml/strata/strata
+</span></span><span style="display:flex;"><span>pipx install claude-code-router
+</span></span><span style="display:flex;"><span>strata pull qwen2.5:7b
+</span></span><span style="display:flex;"><span>ccr config  <span style="color:#75715e"># ~/.claude-code-router/config.json 편집</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 세션마다</span>
+</span></span><span style="display:flex;"><span>strata serve --host 127.0.0.1 --port <span style="color:#ae81ff">3456</span> &amp;  <span style="color:#75715e"># 또는 서비스로 데몬화</span>
+</span></span><span style="display:flex;"><span>ccr start
+</span></span><span style="display:flex;"><span>claude --config-dir ~/.claude-code-router/profiles/default-claude-code/claude
+</span></span></code></pre></div><p>클라우드 호출 제로. 당신의 코드, 당신의 데이터, 당신의 하드웨어.</p>
+
+        </p>
+        
+        <div class="post-comments">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "lynxline" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+		<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+		<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+	
+        </div>
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

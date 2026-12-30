@@ -239,7 +239,7 @@
 
     <div class="post-content">
         <p>
-            <p><a href="https://github.com/strata-ml/strata">Strata</a> is a lightweight inference engine that makes running open-weight models locally practical. I wanted to try Qwen 2.5 on my machine and wire it into Claude Code via CCR (Claude Code Router). Here&rsquo;s the setup.</p>
+            <p><a href="https://github.com/strata-ml/strata">Strata</a> is a lightweight inference engine that makes running open-weight models locally practical. I wanted to try Qwen 4 on my hardware and eventually wire it into Claude Code. Here&rsquo;s the setup — starting with a remote test on a GPU server, then bringing it local.</p>
 <h2 id="why-local-why-strata">Why Local, Why Strata</h2>
 <p>The usual cloud setup has three problems I wanted to avoid:</p>
 <ul>
@@ -248,73 +248,96 @@
 <li><strong>Cost per token.</strong> Zero marginal cost means I can throw 500k tokens at a refactoring task without checking a dashboard.</li>
 </ul>
 <p>Strata appealed because it&rsquo;s a single binary, no Python environment, no Docker, no <code>requirements.txt</code> hell. It downloads and caches models on first run, serves an OpenAI-compatible endpoint, and gets out of the way.</p>
-<h2 id="install-strata">Install Strata</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># macOS (Apple Silicon)</span>
-</span></span><span style="display:flex;"><span>brew install strata-ml/strata/strata
+<h2 id="step-1-test-on-a-remote-gpu-server-first">Step 1: Test on a Remote GPU Server First</h2>
+<p>Before committing to local hardware, I spun up Strata on a remote box (<code>big1</code>) with a beefy GPU to verify the model quality and throughput.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># On the remote server (big1)</span>
+</span></span><span style="display:flex;"><span>ssh big1
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Linux: download the binary from GitHub releases</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Windows: scoop install strata (community) or use WSL</span>
-</span></span></code></pre></div><p>Verify it works:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>strata version
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata 0.3.2 (or newer)</span>
-</span></span></code></pre></div><h2 id="pull-a-model">Pull a Model</h2>
-<p>Strata uses Ollama-compatible model names. Qwen 2.5 comes in several sizes:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 7B — good balance, runs on 16 GB unified memory</span>
-</span></span><span style="display:flex;"><span>strata pull qwen2.5:7b
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Install Strata (RustingStrata build)</span>
+</span></span><span style="display:flex;"><span>curl -fsSL https://github.com/RustingStudio/RustingStrata/releases/download/v1.9.1/rustingstrata-linux-x86_64 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -o /usr/local/bin/strata <span style="color:#f92672">&amp;&amp;</span> chmod +x /usr/local/bin/strata
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Smaller / larger options</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:0.5b   # ~400 MB</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:1.5b   # ~1 GB</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:3b     # ~2 GB</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:14b    # ~9 GB</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:32b    # ~19 GB</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:72b    # ~41 GB</span>
-</span></span></code></pre></div><p>First pull downloads 4–5 GB for the 7B variant. Subsequent runs use the cached weights.</p>
-<h2 id="configure-ccr">Configure CCR</h2>
-<p>CCR (Claude Code Router) sits between Claude Code and any OpenAI-compatible endpoint. Strata exposes one at <code>http://127.0.0.1:3456/v1</code> by default.</p>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Start server with Qwen 4 35B-A3B MoE (IQ3_XXS quant, ~20 GB)</span>
+</span></span><span style="display:flex;"><span>strata serve <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --model /path/to/Qwen4-35B-A3B-UD-IQ3_XXS.gguf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --ple /path/to/Qwen4-35B-A3B-UD-IQ3_XXS-PLE.gguf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --pack /path/to/qwen4-35b-a3b-ud-iq3_xxs <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --addr 0.0.0.0:8081 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --api-key sk-strata-... <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --no-webui <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --gpu <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --kv int8 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --spec <span style="color:#ae81ff">2</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --max-context <span style="color:#ae81ff">262144</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --prefill <span style="color:#ae81ff">4096</span>
+</span></span></code></pre></div><p>From my local machine, test the endpoint:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Quick health check</span>
+</span></span><span style="display:flex;"><span>curl -H <span style="color:#e6db74">&#34;Authorization: Bearer sk-strata-...&#34;</span> http://big1:8081/v1/models
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Test a completion</span>
+</span></span><span style="display:flex;"><span>curl -X POST http://big1:8081/v1/chat/completions <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#e6db74">&#34;Content-Type: application/json&#34;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#e6db74">&#34;Authorization: Bearer sk-strata-...&#34;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#e6db74">&#39;{&#34;model&#34;:&#34;qwen4-35b-a3b-ud-iq3_xxs&#34;,&#34;messages&#34;:[{&#34;role&#34;:&#34;user&#34;,&#34;content&#34;:&#34;Write a hello world in Rust&#34;}],&#34;max_tokens&#34;:100}&#39;</span>
+</span></span></code></pre></div><p>This lets me verify:</p>
+<ul>
+<li>Model loads correctly</li>
+<li>Throughput (tokens/sec) on the target hardware</li>
+<li>Quality of responses for coding tasks</li>
+<li>Context handling at scale (262k context window)</li>
+</ul>
+<h2 id="step-2-bring-it-local">Step 2: Bring It Local</h2>
+<p>Once satisfied with remote testing, replicate locally:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># macOS (Apple Silicon) - download RustingStrata binary</span>
+</span></span><span style="display:flex;"><span>curl -fsSL https://github.com/RustingStudio/RustingStrata/releases/download/v1.9.1/rustingstrata-macos-arm64 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -o /usr/local/bin/strata <span style="color:#f92672">&amp;&amp;</span> chmod +x /usr/local/bin/strata
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Or Linux</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># curl -fsSL https://github.com/RustingStudio/RustingStrata/releases/download/v1.9.1/rustingstrata-linux-x86_64 \</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#   -o /usr/local/bin/strata &amp;&amp; chmod +x /usr/local/bin/strata</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Pull/copy model weights, then serve locally</span>
+</span></span><span style="display:flex;"><span>strata serve <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --model /path/to/Qwen4-35B-A3B-UD-IQ3_XXS.gguf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --ple /path/to/Qwen4-35B-A3B-UD-IQ3_XXS-PLE.gguf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --pack /path/to/qwen4-35b-a3b-ud-iq3_xxs <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --addr 127.0.0.1:3456 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --gpu  <span style="color:#75715e"># or --fast-cpu on Apple Silicon</span>
+</span></span></code></pre></div><h2 id="step-3-wire-into-claude-code-via-ccr">Step 3: Wire Into Claude Code (via CCR)</h2>
+<p>CCR (Claude Code Router) sits between Claude Code and any OpenAI-compatible endpoint. Strata exposes one at <code>http://127.0.0.1:3456/v1</code> (or remote <code>http://big1:8081/v1</code>).</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Install CCR</span>
 </span></span><span style="display:flex;"><span>pipx install claude-code-router
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e"># Generate initial config</span>
 </span></span><span style="display:flex;"><span>ccr config
-</span></span></code></pre></div><p>This creates <code>~/.claude-code-router/config.json</code>. Replace it with:</p>
+</span></span></code></pre></div><p>Edit the config in <code>~/.claude-code-router/config.json</code> (or via the web UI at <code>http://127.0.0.1:3458</code>):</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;providers&#34;</span>: [
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;strata&#34;</span>,
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;api_base_url&#34;</span>: <span style="color:#e6db74">&#34;http://127.0.0.1:3456/v1&#34;</span>,
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;api_key&#34;</span>: <span style="color:#e6db74">&#34;not-needed&#34;</span>,
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;models&#34;</span>: [<span style="color:#e6db74">&#34;qwen2.5:7b&#34;</span>]
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;api_base_url&#34;</span>: <span style="color:#e6db74">&#34;http://big1:8081/v1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;api_key&#34;</span>: <span style="color:#e6db74">&#34;sk-strata-...&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;models&#34;</span>: [<span style="color:#e6db74">&#34;qwen4-35b-a3b-ud-iq3_xxs&#34;</span>]
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>  ],
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;router&#34;</span>: {
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;default_provider&#34;</span>: <span style="color:#e6db74">&#34;strata&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;default_model&#34;</span>: <span style="color:#e6db74">&#34;qwen2.5:7b&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;default_model&#34;</span>: <span style="color:#e6db74">&#34;qwen4-35b-a3b-ud-iq3_xxs&#34;</span>
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>Key points:</p>
-<ul>
-<li><code>api_key</code> can be any string — Strata doesn&rsquo;t validate it</li>
-<li>The model name in <code>models</code> must match what <code>strata pull</code> downloaded</li>
-<li>CCR reads this config on startup</li>
-</ul>
-<p>Start CCR:</p>
+</span></span></code></pre></div><p>Start CCR:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ccr start
-</span></span></code></pre></div><p>It runs on <code>http://127.0.0.1:3456</code> by default (same port as Strata — CCR proxies to Strata).</p>
-<h2 id="start-strata-server">Start Strata Server</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>strata serve --host 127.0.0.1 --port <span style="color:#ae81ff">3456</span>
-</span></span></code></pre></div><p>Keep this running. You&rsquo;ll see request logs as you use it. For production, run it as a launchd/service/systemd unit.</p>
-<h2 id="wire-it-into-claude-code">Wire It Into Claude Code</h2>
-<p>CCR creates a profile directory with its own <code>settings.json</code>. Point Claude Code at it:</p>
+</span></span></code></pre></div><p>CCR runs its gateway on <code>http://127.0.0.1:3456</code> (Anthropic-compatible) and a web UI on <code>http://127.0.0.1:3458</code>.</p>
+<p>Point Claude Code at CCR&rsquo;s profile:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>claude --config-dir ~/.claude-code-router/profiles/default-claude-code/claude
-</span></span></code></pre></div><p>That&rsquo;s it. Claude Code now routes: <strong>Claude Code → CCR → Strata → Qwen 2.5</strong>.</p>
-<p>The statusline (if you use one) will show the model name CCR reports — in my case <code>Nemotron 3 Ultra</code> — but the actual inference is Qwen 2.5.</p>
-<h2 id="what-works-what-doesnt">What Works, What Doesn&rsquo;t</h2>
+</span></span></code></pre></div><p>That&rsquo;s it. Claude Code now routes: <strong>Claude Code → CCR → Strata → Qwen 4 35B-A3B</strong>.</p>
+<h2 id="performance">Performance</h2>
+<p>The model runs at <strong>~36–37 tokens/sec</strong> on the remote GPU (IQ3_XXS quant, int8 KV, speculative decoding with 2 draft tokens) — enough for agent-style coding loops (multi-file edits, test generation, refactoring passes). It handles 262k context without complaint.</p>
 <table>
 	<thead>
 			<tr>
 					<th>Task</th>
-					<th>Qwen 2.5 7B via Strata</th>
+					<th>Qwen 4 35B-A3B via Strata</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -336,24 +359,23 @@
 			</tr>
 			<tr>
 					<td>Streaming responses</td>
-					<td>❌ Not fully supported yet</td>
+					<td>✅ Supported</td>
 			</tr>
 	</tbody>
 </table>
-<p>The model runs at <strong>35–40 tokens/sec</strong> on my machine — enough for agent-style coding loops (multi-file edits, test generation, refactoring passes). It handles 100k+ context without complaint. But it&rsquo;s not Opus. It doesn&rsquo;t &ldquo;think&rdquo; the same way — fewer aha moments, more confident-but-wrong answers on ambiguous tasks.</p>
-<h2 id="latency-breakdown">Latency Breakdown</h2>
+<p>Not Opus. Doesn&rsquo;t &ldquo;think&rdquo; the same way — fewer aha moments, more confident-but-wrong answers on ambiguous tasks. But for the price (zero) and privacy (total), it&rsquo;s a strong daily driver.</p>
+<h2 id="latency-breakdown-remote">Latency Breakdown (Remote)</h2>
 <pre tabindex="0"><code>Claude Code → CCR:     ~5 ms  (local HTTP)
-CCR → Strata:          ~5 ms  (local HTTP)
-Strata inference:      20–200 ms/token depending on context
-Total overhead:        ~10 ms per request + inference
-</code></pre><p>CCR adds one extra hop. For most coding tasks it&rsquo;s invisible.</p>
-<h2 id="hooks-skills-mcp--all-work">Hooks, Skills, MCP — All Work</h2>
-<p>Because CCR presents a standard Anthropic-compatible interface to Claude Code, everything you&rsquo;ve configured still works:</p>
+CCR → Strata (big1):   ~30–80 ms (LAN/VPN)
+Strata inference:      25–30 ms/token
+Total overhead:        ~35–85 ms per request + inference
+</code></pre><h2 id="hooks-skills-mcp--all-work">Hooks, Skills, MCP — All Work</h2>
+<p>Because CCR presents an Anthropic-compatible interface to Claude Code, everything you&rsquo;ve configured still works:</p>
 <ul>
 <li><strong>Hooks</strong> (pre/post tool use, session start/stop)</li>
 <li><strong>Skills</strong> (<code>/i-have-adhd</code>, <code>/last30days</code>, etc.)</li>
 <li><strong>MCP servers</strong> (filesystem, git, custom)</li>
-<li><strong>Statusline</strong> (the one from olext/claude-statusline shows model, context, rate limits, funes, caveman badges)</li>
+<li><strong>Statusline</strong> (olext/claude-statusline shows model, context, rate limits, funes, caveman badges)</li>
 </ul>
 <p>The only thing that changes is the model behind the curtain.</p>
 <h2 id="when-i-still-use-cloud">When I Still Use Cloud</h2>
@@ -363,16 +385,18 @@ Total overhead:        ~10 ms per request + inference
 <li>Tasks where a wrong answer is expensive</li>
 <li>Anything that benefits from Opus&rsquo;s longer &ldquo;thinking&rdquo; chains</li>
 </ul>
-<p>For the other 80% — writing tests, refactoring, generating mock data, exploring APIs, drafting docs — local Qwen 2.5 via Strata + CCR is a perfectly good daily driver.</p>
+<p>For the other 80% — writing tests, refactoring, generating mock data, exploring APIs, drafting docs — local Qwen 4 via Strata + CCR is a perfectly good daily driver.</p>
 <h2 id="tldr">TL;DR</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># One-time setup</span>
-</span></span><span style="display:flex;"><span>brew install strata-ml/strata/strata
-</span></span><span style="display:flex;"><span>pipx install claude-code-router
-</span></span><span style="display:flex;"><span>strata pull qwen2.5:7b
-</span></span><span style="display:flex;"><span>ccr config  <span style="color:#75715e"># edit ~/.claude-code-router/config.json</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Remote test first</span>
+</span></span><span style="display:flex;"><span>ssh big1
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ... install strata, serve with --addr 0.0.0.0:8081 --api-key sk-...</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Per session</span>
-</span></span><span style="display:flex;"><span>strata serve --host 127.0.0.1 --port <span style="color:#ae81ff">3456</span> &amp;  <span style="color:#75715e"># or run as service</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Local replicate (or just use remote)</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ... same but --addr 127.0.0.1:3456</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Wire into Claude Code via CCR</span>
+</span></span><span style="display:flex;"><span>pipx install claude-code-router
+</span></span><span style="display:flex;"><span>ccr config  <span style="color:#75715e"># add Strata provider, set as default</span>
 </span></span><span style="display:flex;"><span>ccr start
 </span></span><span style="display:flex;"><span>claude --config-dir ~/.claude-code-router/profiles/default-claude-code/claude
 </span></span></code></pre></div><p>Zero cloud calls. Your code, your data, your hardware.</p>

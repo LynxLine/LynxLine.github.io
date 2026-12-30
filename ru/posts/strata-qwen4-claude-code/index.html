@@ -22,19 +22,19 @@
     
 
     
-    <title>Локальный запуск Qwen 2.5 через Strata и использование в Claude Code</title>
+    <title>Локальный запуск Qwen 4 через Strata и использование в Claude Code</title>
     <meta name="description" content="">
     <meta name="keywords" content='AI, LLM, Claude Code, Local Models, Strata'>
 
     <meta property="og:url" content="https://lynxline.com/ru/posts/strata-qwen4-claude-code/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Локальный запуск Qwen 2.5 через Strata и использование в Claude Code">
+    <meta property="og:title" content="Локальный запуск Qwen 4 через Strata и использование в Claude Code">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Локальный запуск Qwen 2.5 через Strata и использование в Claude Code">
+    <meta name="twitter:title" content="Локальный запуск Qwen 4 через Strata и использование в Claude Code">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ru/posts/strata-qwen4-claude-code/">
     <meta property="twitter:url" content="https://lynxline.com/ru/posts/strata-qwen4-claude-code/">
@@ -169,7 +169,7 @@
 <main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Локальный запуск Qwen 2.5 через Strata и использование в Claude Code</h1>
+        <h1>Локальный запуск Qwen 4 через Strata и использование в Claude Code</h1>
         <small role="doc-subtitle"></small>
         <p class="post-date">30.12.2026
         
@@ -204,7 +204,7 @@
 
     <div class="post-content">
         <p>
-            <p><a href="https://github.com/strata-ml/strata">Strata</a> — лёгкий движок для инференса, делающий запуск открытых моделей локально практичным. Я хотел запустить Qwen 2.5 на своей машине и подключить к Claude Code через CCR (Claude Code Router). Коротко о настройке.</p>
+            <p><a href="https://github.com/strata-ml/strata">Strata</a> — лёгкий движок для инференса, делающий запуск открытых моделей локально практичным. Я хотел запустить Qwen 4 на своей машине и подключить к Claude Code через CCR (Claude Code Router). Коротко о настройке — от теста на удалённом GPU-сервере до локального развёртывания.</p>
 <h2 id="почему-локально-почему-strata">Почему локально, почему Strata</h2>
 <p>Обычное облачное решение имеет три проблемы, которых я хотел избежать:</p>
 <ul>
@@ -213,73 +213,96 @@
 <li><strong>Стоимость за токен.</strong> Нулевая предельная стоимость — можно бросить 500k токенов на рефакторинг, не глядя на дашборд.</li>
 </ul>
 <p>Strata приглянулся: один бинарник, без Python-окружения, без Docker, без <code>requirements.txt</code>. При первом запуске скачивает и кэширует модели, поднимает OpenAI-совместимый эндпоинт и не мешает.</p>
-<h2 id="установка-strata">Установка Strata</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># macOS (Apple Silicon)</span>
-</span></span><span style="display:flex;"><span>brew install strata-ml/strata/strata
+<h2 id="шаг-1-тест-на-удалённом-gpu-сервере">Шаг 1: Тест на удалённом GPU-сервере</h2>
+<p>Перед коммитом к локальному железу я поднял Strata на удалённом боксе (<code>big1</code>) с мощным GPU, чтобы проверить качество модели и пропускную способность.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># На удалённом сервере (big1)</span>
+</span></span><span style="display:flex;"><span>ssh big1
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Linux: скачать бинарник с GitHub Releases</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Windows: scoop install strata (community) или через WSL</span>
-</span></span></code></pre></div><p>Проверка:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>strata version
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata 0.3.2 (или новее)</span>
-</span></span></code></pre></div><h2 id="скачивание-модели">Скачивание модели</h2>
-<p>Strata использует Ollama-совместимые имена моделей. Qwen 2.5 есть в нескольких размерах:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 7B — хороший баланс, работает на 16 GB unified memory</span>
-</span></span><span style="display:flex;"><span>strata pull qwen2.5:7b
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Установка Strata (сборка RustingStrata)</span>
+</span></span><span style="display:flex;"><span>curl -fsSL https://github.com/RustingStudio/RustingStrata/releases/download/v1.9.1/rustingstrata-linux-x86_64 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -o /usr/local/bin/strata <span style="color:#f92672">&amp;&amp;</span> chmod +x /usr/local/bin/strata
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Другие варианты</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:0.5b   # ~400 MB</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:1.5b   # ~1 GB</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:3b     # ~2 GB</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:14b    # ~9 GB</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:32b    # ~19 GB</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># strata pull qwen2.5:72b    # ~41 GB</span>
-</span></span></code></pre></div><p>Первый <code>pull</code> для 7B тянет 4–5 GB. Дальше используются кэшированные веса.</p>
-<h2 id="настройка-ccr">Настройка CCR</h2>
-<p>CCR (Claude Code Router) сидит между Claude Code и любым OpenAI-совместимым эндпоинтом. Strata по умолчанию выдаёт <code>http://127.0.0.1:3456/v1</code>.</p>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Запуск сервера с Qwen 4 35B-A3B MoE (квант IQ3_XXS, ~20 GB)</span>
+</span></span><span style="display:flex;"><span>strata serve <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --model /path/to/Qwen4-35B-A3B-UD-IQ3_XXS.gguf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --ple /path/to/Qwen4-35B-A3B-UD-IQ3_XXS-PLE.gguf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --pack /path/to/qwen4-35b-a3b-ud-iq3_xxs <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --addr 0.0.0.0:8081 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --api-key sk-strata-... <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --no-webui <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --gpu <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --kv int8 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --spec <span style="color:#ae81ff">2</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --max-context <span style="color:#ae81ff">262144</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --prefill <span style="color:#ae81ff">4096</span>
+</span></span></code></pre></div><p>С локальной машины тестируем эндпоинт:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Проверка здоровья</span>
+</span></span><span style="display:flex;"><span>curl -H <span style="color:#e6db74">&#34;Authorization: Bearer sk-strata-...&#34;</span> http://big1:8081/v1/models
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Тест комплишена</span>
+</span></span><span style="display:flex;"><span>curl -X POST http://big1:8081/v1/chat/completions <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#e6db74">&#34;Content-Type: application/json&#34;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#e6db74">&#34;Authorization: Bearer sk-strata-...&#34;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#e6db74">&#39;{&#34;model&#34;:&#34;qwen4-35b-a3b-ud-iq3_xxs&#34;,&#34;messages&#34;:[{&#34;role&#34;:&#34;user&#34;,&#34;content&#34;:&#34;Write a hello world in Rust&#34;}],&#34;max_tokens&#34;:100}&#39;</span>
+</span></span></code></pre></div><p>Это позволяет проверить:</p>
+<ul>
+<li>Модель корректно загружается</li>
+<li>Пропускная способность (tokens/sec) на целевом железе</li>
+<li>Качество ответов для задач по коду</li>
+<li>Работу с большим контекстом (262k контекстное окно)</li>
+</ul>
+<h2 id="шаг-2-переносим-локально">Шаг 2: Переносим локально</h2>
+<p>Удовлетворён удалённым тестом — повторяем локально:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># macOS (Apple Silicon) — качаем бинарник RustingStrata</span>
+</span></span><span style="display:flex;"><span>curl -fsSL https://github.com/RustingStudio/RustingStrata/releases/download/v1.9.1/rustingstrata-macos-arm64 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -o /usr/local/bin/strata <span style="color:#f92672">&amp;&amp;</span> chmod +x /usr/local/bin/strata
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Linux</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># curl -fsSL https://github.com/RustingStudio/RustingStrata/releases/download/v1.9.1/rustingstrata-linux-x86_64 \</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#   -o /usr/local/bin/strata &amp;&amp; chmod +x /usr/local/bin/strata</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Копируем/скачиваем веса модели, сервим локально</span>
+</span></span><span style="display:flex;"><span>strata serve <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --model /path/to/Qwen4-35B-A3B-UD-IQ3_XXS.gguf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --ple /path/to/Qwen4-35B-A3B-UD-IQ3_XXS-PLE.gguf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --pack /path/to/qwen4-35b-a3b-ud-iq3_xxs <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --addr 127.0.0.1:3456 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --fast-cpu  <span style="color:#75715e"># на Apple Silicon вместо --gpu</span>
+</span></span></code></pre></div><h2 id="шаг-3-подключаем-к-claude-code-через-ccr">Шаг 3: Подключаем к Claude Code (через CCR)</h2>
+<p>CCR (Claude Code Router) сидит между Claude Code и любым OpenAI-совместимым эндпоинтом. Strata выдаёт <code>http://127.0.0.1:3456/v1</code> (или удалённый <code>http://big1:8081/v1</code>).</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Установка CCR</span>
 </span></span><span style="display:flex;"><span>pipx install claude-code-router
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e"># Генерация начального конфига</span>
 </span></span><span style="display:flex;"><span>ccr config
-</span></span></code></pre></div><p>Создаётся <code>~/.claude-code-router/config.json</code>. Заменяем на:</p>
+</span></span></code></pre></div><p>Правим конфиг в <code>~/.claude-code-router/config.json</code> (или через веб-UI на <code>http://127.0.0.1:3458</code>):</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;providers&#34;</span>: [
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;strata&#34;</span>,
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;api_base_url&#34;</span>: <span style="color:#e6db74">&#34;http://127.0.0.1:3456/v1&#34;</span>,
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;api_key&#34;</span>: <span style="color:#e6db74">&#34;not-needed&#34;</span>,
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;models&#34;</span>: [<span style="color:#e6db74">&#34;qwen2.5:7b&#34;</span>]
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;api_base_url&#34;</span>: <span style="color:#e6db74">&#34;http://big1:8081/v1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;api_key&#34;</span>: <span style="color:#e6db74">&#34;sk-strata-...&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;models&#34;</span>: [<span style="color:#e6db74">&#34;qwen4-35b-a3b-ud-iq3_xxs&#34;</span>]
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>  ],
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;router&#34;</span>: {
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;default_provider&#34;</span>: <span style="color:#e6db74">&#34;strata&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;default_model&#34;</span>: <span style="color:#e6db74">&#34;qwen2.5:7b&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;default_model&#34;</span>: <span style="color:#e6db74">&#34;qwen4-35b-a3b-ud-iq3_xxs&#34;</span>
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>Важно:</p>
-<ul>
-<li><code>api_key</code> — любая строка, Strata её не проверяет</li>
-<li>Имя в <code>models</code> должно совпадать с тем, что качали через <code>strata pull</code></li>
-<li>CCR читает конфиг при старте</li>
-</ul>
-<p>Запуск CCR:</p>
+</span></span></code></pre></div><p>Запуск CCR:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ccr start
-</span></span></code></pre></div><p>По умолчанию на <code>http://127.0.0.1:3456</code> (тот же порт, что и Strata — CCR проксирует в Strata).</p>
-<h2 id="запуск-сервера-strata">Запуск сервера Strata</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>strata serve --host 127.0.0.1 --port <span style="color:#ae81ff">3456</span>
-</span></span></code></pre></div><p>Держим запущенным. В консоли видно логи запросов. Для продакшна — запускайте как launchd/service/systemd unit.</p>
-<h2 id="подключение-к-claude-code">Подключение к Claude Code</h2>
-<p>CCR создаёт профиль со своим <code>settings.json</code>. Направляем туда Claude Code:</p>
+</span></span></code></pre></div><p>CCR поднимает Anthropic-совместимый шлюз на <code>http://127.0.0.1:3456</code> и веб-UI на <code>http://127.0.0.1:3458</code>.</p>
+<p>Направляем туда Claude Code:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>claude --config-dir ~/.claude-code-router/profiles/default-claude-code/claude
-</span></span></code></pre></div><p>Всё. Теперь цепочка: <strong>Claude Code → CCR → Strata → Qwen 2.5</strong>.</p>
-<p>В статуслайне (если используете) будет имя модели от CCR — у меня <code>Nemotron 3 Ultra</code> — но реальный инференс идёт на Qwen 2.5.</p>
-<h2 id="что-работает-а-что-нет">Что работает, а что нет</h2>
+</span></span></code></pre></div><p>Всё. Теперь цепочка: <strong>Claude Code → CCR → Strata → Qwen 4 35B-A3B</strong>.</p>
+<h2 id="производительность">Производительность</h2>
+<p>На удалённом GPU модель выдаёт <strong>~36–37 токенов/сек</strong> (квант IQ3_XXS, int8 KV, спекулятивное декодирование с 2 черновиками) — достаточно для агентских циклов кодинга (многофайловые правки, генерация тестов, проходы рефакторинга). Проглатывает 262k контекст без проблем.</p>
 <table>
 	<thead>
 			<tr>
 					<th>Задача</th>
-					<th>Qwen 2.5 7B via Strata</th>
+					<th>Qwen 4 35B-A3B via Strata</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -301,18 +324,17 @@
 			</tr>
 			<tr>
 					<td>Стриминг ответов</td>
-					<td>❌ Пока не полностью</td>
+					<td>✅ Поддерживается</td>
 			</tr>
 	</tbody>
 </table>
-<p>Модель выдаёт <strong>35–40 токенов/сек</strong> на моём железе — достаточно для агентских циклов кодинга (многофайловые правки, генерация тестов, проходы рефакторинга). Проглатывает 100k+ контекст без проблем. Но это не Opus. «Мышление» иное — меньше инсайтов, больше уверенных ошибок на нечётких задачах.</p>
-<h2 id="разбор-латентности">Разбор латентности</h2>
+<p>Это не Opus. «Мышление» иное — меньше инсайтов, больше уверенных ошибок на нечётких задачах. Но за ноль рублей и полную приватность — вполне рабочий ежедневный драйвер.</p>
+<h2 id="разбор-латентности-удалённо">Разбор латентности (удалённо)</h2>
 <pre tabindex="0"><code>Claude Code → CCR:     ~5 ms  (лок. HTTP)
-CCR → Strata:          ~5 ms  (лок. HTTP)
-Strata инференс:       20–200 ms/token (зависит от контекста)
-Общий оверхед:         ~10 ms/запрос + инференс
-</code></pre><p>CCR добавляет один лишний хоп. Для большинства задач по коду — незаметно.</p>
-<h2 id="hooks-skills-mcp--всё-работает">Hooks, Skills, MCP — всё работает</h2>
+CCR → Strata (big1):   ~30–80 ms (LAN/VPN)
+Strata инференс:       25–30 ms/token
+Общий оверхед:         ~35–85 ms/запрос + инференс
+</code></pre><h2 id="hooks-skills-mcp--всё-работает">Hooks, Skills, MCP — всё работает</h2>
 <p>Так как CCR выдаёт стандартный Anthropic-совместимый интерфейс, всё настроенное продолжает работать:</p>
 <ul>
 <li><strong>Hooks</strong> (pre/post tool use, session start/stop)</li>
@@ -328,16 +350,18 @@ Strata инференс:       20–200 ms/token (зависит от конте
 <li>Задачи, где ошибка стоит дорого</li>
 <li>Всё, где помогают длинные «цепочки мышления» Opus</li>
 </ul>
-<p>Для остальных 80% — тесты, рефакторинг, мок-данные, изучение API, черновики доков — локальный Qwen 2.5 через Strata + CCR вполне рабочий ежедневный драйвер.</p>
+<p>Для остальных 80% — тесты, рефакторинг, мок-данные, изучение API, черновики доков — локальный Qwen 4 через Strata + CCR вполне рабочий ежедневный драйвер.</p>
 <h2 id="кратко">Кратко</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Разовая настройка</span>
-</span></span><span style="display:flex;"><span>brew install strata-ml/strata/strata
-</span></span><span style="display:flex;"><span>pipx install claude-code-router
-</span></span><span style="display:flex;"><span>strata pull qwen2.5:7b
-</span></span><span style="display:flex;"><span>ccr config  <span style="color:#75715e"># правьте ~/.claude-code-router/config.json</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Удалённый тест</span>
+</span></span><span style="display:flex;"><span>ssh big1
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ... install strata, serve с --addr 0.0.0.0:8081 --api-key sk-...</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Каждую сессию</span>
-</span></span><span style="display:flex;"><span>strata serve --host 127.0.0.1 --port <span style="color:#ae81ff">3456</span> &amp;  <span style="color:#75715e"># или как сервис</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Локально (или просто используем удалённый)</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ... то же, но --addr 127.0.0.1:3456</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Подключаем к Claude Code через CCR</span>
+</span></span><span style="display:flex;"><span>pipx install claude-code-router
+</span></span><span style="display:flex;"><span>ccr config  <span style="color:#75715e"># добавляем Strata провайдер, делаем default</span>
 </span></span><span style="display:flex;"><span>ccr start
 </span></span><span style="display:flex;"><span>claude --config-dir ~/.claude-code-router/profiles/default-claude-code/claude
 </span></span></code></pre></div><p>Нулевые облачные вызовы. Ваш код, ваши данные, ваше железо.</p>

@@ -14,11 +14,11 @@
 		
 			<atom:link href="https://lynxline.com/ko/tags/strata/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Strata로 Qwen 2.5 로컬 실행하고 Claude Code에서 사용하기</title>
+				<title>Strata로 Qwen 4 로컬 실행하고 Claude Code에서 사용하기</title>
 				<link>https://lynxline.com/ko/posts/strata-qwen4-claude-code/</link>
 				<pubDate>Wed, 30 Dec 2026 12:00:00 +0200</pubDate>
 				<guid>https://lynxline.com/ko/posts/strata-qwen4-claude-code/</guid>
-				<description>&lt;p&gt;&lt;a href=&#34;https://github.com/strata-ml/strata&#34;&gt;Strata&lt;/a&gt;는 오픈 웨이트 모델의 로컬 실행을 실용적으로 만드는 경량 추론 엔진입니다. 제 머신에서 Qwen 2.5를 실행하고 CCR(Claude Code Router)을 통해 Claude Code에서 사용해 보았습니다. 설정 과정을 간단히 정리합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;왜-로컬인가-왜-strata인가&#34;&gt;왜 로컬인가, 왜 Strata인가&lt;/h2&gt;&#xA;&lt;p&gt;일반적인 클라우드 설정에는 피하고 싶은 세 가지 문제가 있습니다:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;컨텍스트 제한.&lt;/strong&gt; 호스팅 API는 200k 토큰으로 제한됩니다. Strata에서 실행되는 로컬 모델에는 하드한 상한이 없으며, 제한은 오직 RAM뿐입니다.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;데이터가 머신을 떠남.&lt;/strong&gt; 모든 프롬프트, 첨부 파일, 도구 결과가 제공업체로 전송됩니다. 로컬 추론이면 아무 것도 나가지 않습니다.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;토큰당 비용.&lt;/strong&gt; 한계 비용이 제로이므로, 리팩토링 작업에 500k 토큰을 쏟아부어도 대시볼을 확인할 필요가 없습니다.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Strata를 선택한 이유: 단일 바이너리, Python 환경 불필요, Docker 불필요, &lt;code&gt;requirements.txt&lt;/code&gt; 지옥 없음. 최초 실행 시 모델을 자동으로 다운로드하고 캐시하며, OpenAI 호환 엔드포인트를 제공하고 나서 방해하지 않습니다.&lt;/p&gt;</description>
+				<description>&lt;p&gt;&lt;a href=&#34;https://github.com/strata-ml/strata&#34;&gt;Strata&lt;/a&gt;는 오픈 웨이트 모델의 로컬 실행을 실용적으로 만드는 경량 추론 엔진입니다. 제 하드웨어에서 Qwen 4를 실행하고 결국엔 Claude Code에서 사용해 보았습니다. 원격 GPU 서버에서의 테스트부터 시작해 로컬로 가져오는 과정을 정리합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;왜-로컬인가-왜-strata인가&#34;&gt;왜 로컬인가, 왜 Strata인가&lt;/h2&gt;&#xA;&lt;p&gt;일반적인 클라우드 설정에는 피하고 싶은 세 가지 문제가 있습니다:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;컨텍스트 제한.&lt;/strong&gt; 호스팅 API는 200k 토큰으로 제한됩니다. Strata에서 실행되는 로컬 모델에는 하드한 상한이 없으며, 제한은 오직 RAM뿐입니다.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;데이터가 머신을 떠남.&lt;/strong&gt; 모든 프롬프트, 첨부 파일, 도구 결과가 제공업체로 전송됩니다. 로컬 추론이면 아무 것도 나가지 않습니다.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;토큰당 비용.&lt;/strong&gt; 한계 비용이 제로이므로, 리팩토링 작업에 500k 토큰을 쏟아부어도 대시보드를 확인할 필요가 없습니다.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Strata를 선택한 이유: 단일 바이너리, Python 환경 불필요, Docker 불필요, &lt;code&gt;requirements.txt&lt;/code&gt; 지옥 없음. 최초 실행 시 모델을 자동으로 다운로드하고 캐시하며, OpenAI 호환 엔드포인트를 제공하고 나서 방해하지 않습니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

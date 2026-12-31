@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Lab 22, USB-клавиатура</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
+
+    <meta property="og:url" content="https://lynxline.com/ru/posts/lab-22-usb-keyboard/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lab 22, USB-клавиатура">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lab 22, USB-клавиатура">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/ru/posts/lab-22-usb-keyboard/">
+    <meta property="twitter:url" content="https://lynxline.com/ru/posts/lab-22-usb-keyboard/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/ru/posts/lab-22-usb-keyboard/" />
+
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/lab-22-usb-keyboard/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/lab-22-usb-keyboard/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/lab-22-usb-keyboard/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/lab-22-usb-keyboard/" />
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/lab-22-usb-keyboard/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/lab-22-usb-keyboard/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Услуги </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ru/posts/"><span data-feather='layers'></span> Записи </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ru/tags/"><span data-feather='tag'></span> Теги </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Контакты </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-22-usb-keyboard/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-22-usb-keyboard/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-22-usb-keyboard/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-22-usb-keyboard/" selected>
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-22-usb-keyboard/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Услуги </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ru/posts/"><span data-feather='layers'></span> Записи </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ru/tags/"><span data-feather='tag'></span> Теги </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Контакты </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-22-usb-keyboard/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-22-usb-keyboard/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-22-usb-keyboard/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-22-usb-keyboard/" selected>
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-22-usb-keyboard/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Lab 22, USB-клавиатура</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">26.12.2013
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/blog">Blog</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/inferno-os">Inferno OS</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/research">Research</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>В предыдущей лабораторной мы подобрались очень близко к рабочим USB-устройствам. В этой лаборатории попробуем заставить работать USB-клавиатуру:</p>
+<p><img src="/posts/lab-22-usb-keyboard/lab-22-1.jpg" alt="fig1"></p>
+<p>Сначала немного подготовки: так как нам нужна автоматическая загрузка драйверов, мы перезапишем существующий USB-код в репозитории Inferno нашими файлами, затрагивающими <strong>appl/cmd/usb</strong> и <strong>appl/lib/usb</strong>. Наш Usbd, который мы писали как отдельный Limbo-файл, разобьём на заголовок <strong>usb.m</strong>, библиотеку с API — <strong>usb.b</strong>, а логику, связанную с хабами, портами и загрузкой драйверов, оставим в <strong>usbd.b</strong>.</p>
+<p>В Limbo действительно круто, что мы можем динамически загрузить USB-драйвер и инициализировать его прямо с объектами usb Dev, а затем заспавнить поток драйвера:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#a6e22e">pp</span>.<span style="color:#a6e22e">dev</span>.<span style="color:#a6e22e">mod</span> = <span style="color:#a6e22e">load</span> <span style="color:#a6e22e">UsbDriver</span> <span style="color:#a6e22e">path</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">pp</span>.<span style="color:#a6e22e">dev</span>.<span style="color:#a6e22e">mod</span> <span style="color:#f92672">==</span> <span style="color:#66d9ef">nil</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>	<span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">fprint</span>(<span style="color:#a6e22e">stderr</span>, <span style="color:#e6db74">&#34;usbd: failed to load %s\n&#34;</span>, <span style="color:#a6e22e">path</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span><span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>	<span style="color:#a6e22e">rv</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">pp</span>.<span style="color:#a6e22e">dev</span>.<span style="color:#a6e22e">mod</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">init</span>(<span style="color:#a6e22e">usb</span>, <span style="color:#a6e22e">pp</span>.<span style="color:#a6e22e">dev</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>	<span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">rv</span> <span style="color:#f92672">==</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">11</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>		<span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">fprint</span>(<span style="color:#a6e22e">stderr</span>, <span style="color:#e6db74">&#34;usbd: %s: reenumerate\n&#34;</span>, <span style="color:#a6e22e">path</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>		<span style="color:#a6e22e">pp</span>.<span style="color:#a6e22e">dev</span>.<span style="color:#a6e22e">mod</span> = <span style="color:#66d9ef">nil</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>		<span style="color:#960050;background-color:#1e0010">#</span><span style="color:#a6e22e">reenumerate</span> = <span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>	<span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">rv</span> &lt; <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>		<span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">fprint</span>(<span style="color:#a6e22e">stderr</span>, <span style="color:#e6db74">&#34;usbd: %s:init failed\n&#34;</span>, <span style="color:#a6e22e">path</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>		<span style="color:#a6e22e">pp</span>.<span style="color:#a6e22e">dev</span>.<span style="color:#a6e22e">mod</span> = <span style="color:#66d9ef">nil</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>	<span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">verbose</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>		<span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">fprint</span>(<span style="color:#a6e22e">stderr</span>, <span style="color:#e6db74">&#34;%s running\n&#34;</span>, <span style="color:#a6e22e">path</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>}
+</span></span></code></pre></div><p><em>UsbDriver</em> определим так:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#a6e22e">UsbDriver</span>: <span style="color:#a6e22e">module</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>{
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>	<span style="color:#a6e22e">init</span>: <span style="color:#a6e22e">fn</span>(<span style="color:#a6e22e">usb</span>: <span style="color:#a6e22e">Usb</span>, <span style="color:#a6e22e">dev</span>: <span style="color:#a6e22e">ref</span> <span style="color:#a6e22e">Usb</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">Dev</span>): <span style="color:#66d9ef">int</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span>	<span style="color:#a6e22e">shutdown</span>: <span style="color:#a6e22e">fn</span>();
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>};
+</span></span></code></pre></div><p>Также добавим поле в <em>Dev</em> ADT:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>mod: UsbDriver;
+</span></span></code></pre></div><p>Код для автоматической загрузки драйверов показан выше. Он выбирает файл драйвера Dis на основе базы данных USB-драйверов: <strong>/lib/usbdb</strong>. Код, связанный с загрузкой базы данных и т.д., мы возьмём из старой Usb-инфраструктуры.</p>
+<p>Для поддержки клавиатуры я полез в интернет и неожиданно нашёл проект inferno-bls (<a href="https://github.com/Plan9-Archive/inferno-bls">https://github.com/Plan9-Archive/inferno-bls</a>), который, скорее всего, делал почти ту же работу по портированию Plan 9 Usbd в Inferno, но в ранней версии около 2010 года. Поскольку это выглядело совместимым, я попытался использовать оттуда драйвер клавиатуры, но безуспешно — он уходил в дедлок с репитером. Даже с отключенным репитером он почти работал, но через несколько секунд зависал без видимых причин. Поэтому я отказался от этого драйвера и перешёл к портированию Plan 9 драйвера для USB-клавиатуры. Портирование с C на Limbo прошло очень гладко со множеством упрощений.</p>
+<p>Разница в том, что <strong>usbkbd</strong> пишет скан-коды в <em>“#Ι/kbin”</em>, а в Plan 9 это обрабатывают <strong>devkbin, kbd</strong> — ядерные файл-серверы, которые конвертируют скан-коды в вызовы <em>kbdputc()</em>. Посмотрев на 9pi, увидел, что там используется <strong>kbd.c</strong> из порта <strong>omap</strong>, который предназначен, по их словам, для <em>simulated keyboard input for systems with none (except via uart or usb)</em>. Он идеально компилируется в Inferno.</p>
+<p>Собрав всё вместе, клавиатура заработала!</p>
+<p>(за исключением одной странной ошибки: нужно вставить пустой <em>fprint()</em> в stderr прямо перед записью скан-кода в devkbin — видимо, нужна какая-то синхронизация каналов? Может, разберусь позже, или просто перепишу kbin на Limbo, посмотрим)</p>
+<p>ФАЙЛЫ:</p>
+<ul>
+<li><a href="/posts/lab-22-usb-keyboard/usb.m">usb.m</a></li>
+<li><a href="/posts/lab-22-usb-keyboard/usb.b">usb.b</a></li>
+<li><a href="/posts/lab-22-usb-keyboard/usbd.b">usbd.b</a></li>
+<li><a href="/posts/lab-22-usb-keyboard/usbkbd.b">usbkbd.b</a></li>
+</ul>
+
+        </p>
+        
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

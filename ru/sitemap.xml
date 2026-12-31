@@ -1438,6 +1438,34 @@
                 href="https://lynxline.com/no/posts/lab-23-hard-disk-or-sd-card/"
                 />
   </url><url>
+    <loc>https://lynxline.com/ru/posts/lab-22-usb-keyboard/</loc>
+    <lastmod>2013-12-26T09:52:13+02:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://lynxline.com/posts/lab-22-usb-keyboard/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://lynxline.com/ja/posts/lab-22-usb-keyboard/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://lynxline.com/ko/posts/lab-22-usb-keyboard/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/posts/lab-22-usb-keyboard/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/lab-22-usb-keyboard/"
+                />
+  </url><url>
     <loc>https://lynxline.com/ru/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/</loc>
     <lastmod>2013-12-15T12:02:49+02:00</lastmod>
     <xhtml:link
@@ -1576,6 +1604,62 @@
                 rel="alternate"
                 hreflang="no"
                 href="https://lynxline.com/no/posts/lab-17-mmu-init/"
+                />
+  </url><url>
+    <loc>https://lynxline.com/ru/posts/lab-16/</loc>
+    <lastmod>2013-07-17T09:08:00+02:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://lynxline.com/posts/lab-16/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://lynxline.com/ja/posts/lab-16/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://lynxline.com/ko/posts/lab-16/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/posts/lab-16/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/lab-16/"
+                />
+  </url><url>
+    <loc>https://lynxline.com/ru/posts/lab-15-eve-hello-world-from-limbo/</loc>
+    <lastmod>2013-04-17T10:18:04+02:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://lynxline.com/posts/lab-15-eve-hello-world-from-limbo/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://lynxline.com/ja/posts/lab-15-eve-hello-world-from-limbo/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://lynxline.com/ko/posts/lab-15-eve-hello-world-from-limbo/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/posts/lab-15-eve-hello-world-from-limbo/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/lab-15-eve-hello-world-from-limbo/"
                 />
   </url><url>
     <loc>https://lynxline.com/ru/posts/lab-14-interrupts-part-3/</loc>

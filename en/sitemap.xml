@@ -1571,6 +1571,16 @@
                 hreflang="ko"
                 href="https://lynxline.com/ko/posts/lab-22-usb-keyboard/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/posts/lab-22-usb-keyboard/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/lab-22-usb-keyboard/"
+                />
   </url><url>
     <loc>https://lynxline.com/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/</loc>
     <lastmod>2013-12-15T12:02:49+02:00</lastmod>
@@ -1763,6 +1773,16 @@
                 hreflang="ko"
                 href="https://lynxline.com/ko/posts/lab-16/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/posts/lab-16/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/lab-16/"
+                />
   </url><url>
     <loc>https://lynxline.com/posts/qca-demo/</loc>
     <lastmod>2013-06-15T10:00:00+02:00</lastmod>
@@ -1783,6 +1803,16 @@
                 rel="alternate"
                 hreflang="ko"
                 href="https://lynxline.com/ko/posts/lab-15-eve-hello-world-from-limbo/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/posts/lab-15-eve-hello-world-from-limbo/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/lab-15-eve-hello-world-from-limbo/"
                 />
   </url><url>
     <loc>https://lynxline.com/posts/lab-14-interrupts-part-3/</loc>

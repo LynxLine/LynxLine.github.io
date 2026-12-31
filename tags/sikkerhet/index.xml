@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Sikkerhet on LynxLine</title>
+		<link>https://lynxline.com/tags/sikkerhet/</link>
+		<description>Recent content in Sikkerhet on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 11 Sep 2026 09:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/tags/sikkerhet/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Trygg sandboks for AI-agent: kjøring av kode via MCP</title>
+				<link>https://lynxline.com/posts/sandboxed-python-mcp.no/</link>
+				<pubDate>Fri, 11 Sep 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/posts/sandboxed-python-mcp.no/</guid>
+				<description>&lt;p&gt;LLM-agenter er overraskende gode til å &lt;em&gt;skrive&lt;/em&gt; kode, og overraskende dårlige til å &lt;em&gt;kjøre&lt;/em&gt; den. I det øyeblikket du lar modellen kjøre vilkårlig Python på samme maskin som dine SSH-nøkler, &lt;code&gt;.env&lt;/code&gt;-filer og produksjons-kubeconfig ligger, har du bygget en veldig høflig ekstern kodeutføringstjeneste. Likevel er kodeutførelse ett av de mest kraftige verktøyene man kan gi en agent: databehandling, raske numeriske sjekker, parsing av rare filformater, verifisering av egne hypoteser – alt dette fungerer radikalitet bedre når modellen kan faktisk kjøre det den skrev.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

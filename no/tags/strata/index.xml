@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Strata on LynxLine</title>
+		<link>https://lynxline.com/no/tags/strata/</link>
+		<description>Recent content in Strata on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>no</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/no/tags/strata/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Kjør Qwen 4 lokalt med Strata og bruk det i Claude Code</title>
+				<link>https://lynxline.com/no/posts/strata-qwen4-claude-code/</link>
+				<pubDate>Wed, 30 Dec 2026 12:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/strata-qwen4-claude-code/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://github.com/strata-ml/strata&#34;&gt;Strata&lt;/a&gt; er en lettvekts inferensmotor som gjør kjøring av åpne vektsmodeller lokalt praktisk. Jeg ville prøve Qwen 4 på mitt eget hardware og til slutt koble det til Claude Code. Her er oppsettet – start med en ekstern test på en GPU-server, deretter bringe det lokalt.&lt;/p&gt;&#xA;&lt;h2 id=&#34;hvorfor-lokal-hvorfor-strata&#34;&gt;Hvorfor lokal, hvorfor Strata&lt;/h2&gt;&#xA;&lt;p&gt;Den vanlige sky-baserte oppsettet har tre problemer jeg ville unngå:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Kontekstbegrensninger.&lt;/strong&gt; Hostede API-er kappes ved 200k tokens. Lokale modeller som kjører i Strata har ingen hard tak – grensen er din RAM.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Data forlater maskinen.&lt;/strong&gt; Hvert prompt, hver fil du vedlegger, hvert verktøyresultat går til leverandøren. Med lokal inferens forlater ingenting maskinen.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Kostnad per token.&lt;/strong&gt; Null marginalkostnad betyr at jeg kan kaste 500k tokens på en refactoring-oppgave uten å sjekke et dashboard.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Strata appellerte fordi det er en enkelt binærfil, ingen Python-miljø, ingen Docker, ingen &lt;code&gt;requirements.txt&lt;/code&gt;-helvete. Det laster ned og cacher modeller ved første kjøring, serverer et OpenAI-kompatibelt endepunkt, og holder seg deretter unna.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

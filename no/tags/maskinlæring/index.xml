@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Maskinlæring on LynxLine</title>
+		<link>https://lynxline.com/no/tags/maskinl%C3%A6ring/</link>
+		<description>Recent content in Maskinlæring on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>no</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 28 Sep 2026 09:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/no/tags/maskinl%C3%A6ring/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Fra spørsmål til tabellnavn: Prøver en liten beslutningsmodell der alle strekker seg etter LLM</title>
+				<link>https://lynxline.com/no/posts/laya-decision-model/</link>
+				<pubDate>Mon, 28 Sep 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/laya-decision-model/</guid>
+				<description>&lt;p&gt;Vi trengte å knytte et vilkårlig brukerspørsmål til ett av ca. 1000 databasetabellnavn – raskt og på eget hardware. Vi testet &lt;a href=&#34;https://github.com/NandhaKishorM/laya&#34;&gt;Laya&lt;/a&gt;, en open-source «System-1 beslutningsmodell», fra A til Å: zero-shot, med hybridsøk, og til slutt finjustert på syntetiske data. Her er hva som fungerte, hva som umerkelig feilet, og hva vi ville gjort annerledes.&lt;/p&gt;&#xA;&lt;h2 id=&#34;problemet&#34;&gt;Problemet&lt;/h2&gt;&#xA;&lt;p&gt;Vår dataplattform tilbyr ca. 1000 logiske tabeller. brukere stiller spørsmål som &lt;em&gt;«hva var de samlede daglige salgene per butikk i januar, per dag?»&lt;/em&gt;, og et sted før SQL-generering må noe avgjøre at dette spørsmålet gjelder &lt;code&gt;XQR7_DTV_AGG&lt;/code&gt;, og ikke en av de førti andre tabellene som også nevner butikker, dager eller summer. En stor LLM klarer dette bra, men vi ville at dette skulle være en billig lokal primitiv: kallbar på hver brukerreplikk, som legger til ti-tall millisekunder, ikke sekunder, og aldri sender skjemametadata til et eksternt API.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

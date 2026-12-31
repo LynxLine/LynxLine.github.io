@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="no"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Trygg sandboks for AI-agent: kjøring av kode via MCP</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='AI, MCP, Python, Sikkerhet'>
+
+    <meta property="og:url" content="https://lynxline.com/no/posts/sandboxed-python-mcp/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Trygg sandboks for AI-agent: kjøring av kode via MCP">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Trygg sandboks for AI-agent: kjøring av kode via MCP">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/no/posts/sandboxed-python-mcp/">
+    <meta property="twitter:url" content="https://lynxline.com/no/posts/sandboxed-python-mcp/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/no/posts/sandboxed-python-mcp/" />
+
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/sandboxed-python-mcp/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/sandboxed-python-mcp/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/sandboxed-python-mcp/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/sandboxed-python-mcp/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/sandboxed-python-mcp/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/sandboxed-python-mcp/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Tjenester </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/no/posts/"><span data-feather='layers'></span> Innlegg </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/no/tags/"><span data-feather='tag'></span> Tagger </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Kontakt </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/sandboxed-python-mcp/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/sandboxed-python-mcp/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/sandboxed-python-mcp/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/sandboxed-python-mcp/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/sandboxed-python-mcp/" selected>
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Tjenester </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/no/posts/"><span data-feather='layers'></span> Innlegg </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/no/tags/"><span data-feather='tag'></span> Tagger </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Kontakt </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/sandboxed-python-mcp/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/sandboxed-python-mcp/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/sandboxed-python-mcp/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/sandboxed-python-mcp/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/sandboxed-python-mcp/" selected>
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Trygg sandboks for AI-agent: kjøring av kode via MCP</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">11.09.2026
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/ai">AI</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/mcp">MCP</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/python">Python</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/sikkerhet">Sikkerhet</a></li>
+        
+        </ul>
+
+        
+        <p class="post-translations">Les på:
+        
+            <a href="/posts/sandboxed-python-mcp/" hreflang="en" onclick="try { localStorage.setItem('lang-choice', 'en') } catch (e) {}">English</a>
+        
+            <a href="/ja/posts/sandboxed-python-mcp/" hreflang="ja" onclick="try { localStorage.setItem('lang-choice', 'ja') } catch (e) {}">日本語</a>
+        
+            <a href="/ko/posts/sandboxed-python-mcp/" hreflang="ko" onclick="try { localStorage.setItem('lang-choice', 'ko') } catch (e) {}">한국어</a>
+        
+            <a href="/ru/posts/sandboxed-python-mcp/" hreflang="ru" onclick="try { localStorage.setItem('lang-choice', 'ru') } catch (e) {}">Русский</a>
+        
+        </p>
+        
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>LLM-agenter er overraskende gode til å <em>skrive</em> kode, og overraskende dårlige til å <em>kjøre</em> den. I det øyeblikket du lar modellen kjøre vilkårlig Python på samme maskin som dine SSH-nøkler, <code>.env</code>-filer og produksjons-kubeconfig ligger, har du bygget en veldig høflig ekstern kodeutføringstjeneste. Likevel er kodeutførelse ett av de mest kraftige verktøyene man kan gi en agent: databehandling, raske numeriske sjekker, parsing av rare filformater, verifisering av egne hypoteser – alt dette fungerer radikalitet bedre når modellen kan faktisk kjøre det den skrev.</p>
+<p>Svaret er ikke å «ikke kjøre kode». Svaret er å kjøre den der det ikke har noe å si.</p>
+<p>I denne artikkelen går vi gjennom hvordan man bygger en <strong>Model Context Protocol (MCP)-server som kjører Python i en sandboks</strong>, ved bruk av <a href="https://github.com/jlowin/fastmcp">FastMCP</a> for kompakte eksempler. Vi ser på to isolasjonsstrategier og bruker mest tid på den strengeste:</p>
+<ol>
+<li><strong>Deno + Pyodide (WebAssembly)</strong> – Python, kompilert til WASM, kjører inne i en runtime som <em>nekter alt som standard</em>: verken nettverk, filsystem, miljø, før du eksplisitt tillater hver del. Dette er artikkelens hovedtilnærming.</li>
+<li><strong>Docker-container</strong> – OS-nivå isolasjon for tilfeller der man trenger ekte CPython, native wheel-pakker, eller tunge beregninger.</li>
+</ol>
+<p>De kan kombineres – men la oss først se hvorfor WASM-veien fortjener egen oppmerksomhet.</p>
+<h2 id="hvorfor-mcp-her">Hvorfor MCP her?</h2>
+<p>MCP gir en standardkontrakt mellom agent og verktøy. I stedet for at hver kommando oppdrer sin egen HTTP-endepunkt «kjør denne snutten» med sin egen autorisering og sitt eget JSON-format, eksponerer du ett velbeskrevet verktøy som enhver MCP-kompatibel klient (Claude Code, IDE-agenter, egendefinerte orkestratorer) kan finne og kalle. Klienten ser verktøyet med navn <code>run_python</code>, beskrivelse som forteller modellen <em>når</em> og <em>hvordan</em> den skal bruke det, en typet inndataschema, og strukturert utdata man kan resonnere over.</p>
+<p>Sandboksen er usynlig for modellen – og det er essensen. Modellen «kjører bare Python». Isolasjonsgrensen – din bekymring, løst én gang, på serversiden.</p>
+<h2 id="hovedtilnærming-deno--pyodide">Hovedtilnærming: Deno + Pyodide</h2>
+<p>Fleste sandboks-historier er bygget etter subtraksjonsprinsippet: start med en fullverdig OS-prosess som kan alt, og ta så bort muligheter – dette forbud, det blokker, ingenting monteres, og håp på at du husker alle hull. Deno + Pyodide-kombinasjonen vender modellen på hodet. Den er <strong>additiv</strong>: koden starter <em>med ingenting</em>, og du gir muligheter én flagg om gangen.</p>
+<p>To lag står for dette.</p>
+<p><strong><a href="https://pyodide.org">Pyodide</a></strong> – er CPython kompilert til WebAssembly. Selve Python-tolken kjører inne i en WASM-sandboks med lineær minne: den har ingen konsept av vertsfilsystem, nettverksgrensesnitt, eller prosess-tabell. <code>open(&quot;/etc/passwd&quot;)</code> feiler ikke på grunn av en rettighetsjekk du konfigurert – den feiler fordi <em>filen ikke eksisterer i WASM-verdenen i det hele tatt</em>. «Filsystemet» Python ser, er en minne-emulering (Emscripten MEMFS), som kun eksisterer inne i tolkinstansen og forsvinner med den.</p>
+<p><strong><a href="https://deno.com">Deno</a></strong> – er en JavaScript/TypeScript-runtime som vert for denne WASM-modulen, og – i motsetning til Node – er Deno isolert som standard. Verken fillesing, skriving, nettverk, miljøvariabler, underprosesser, før tilhørende <code>--allow-*</code>-flagg gis ved oppstart. Selv om en fremtidig bug i Pyodide tillater Python å nå JavaScript-verten, vil den rømte koden ende opp i en runtime som <em>også</em> intet kan røre.</p>
+<p>Lagene ser derfor slik ut:</p>
+<pre tabindex="0"><code>+----------------------------------------------------------+
+|  Host                                                     |
+|                                                            |
+|   FastMCP server (Python) --- stdio/HTTP --- MCP client    |
+|        |                                                   |
+|        | subprocess (timeout, output caps)                 |
+|        v                                                   |
+|   +---------------------------------------------------+    |
+|   | Deno  (deny-by-default: no net, no fs, no env)    |    |
+|   |   +-------------------------------------------+   |    |
+|   |   | Pyodide (CPython i WASM)                  |   |    |
+|   |   |   - kun minnebasert virtuelt filsystem    |   |    |
+|   |   |   - ingen sockets, ingen host syscalls    |   |    |
+|   |   |   - kjører agentens skript                 |   |    |
+|   |   +-------------------------------------------+   |    |
+|   +---------------------------------------------------+    |
++----------------------------------------------------------+
+</code></pre><p>Legg merke til hva som <em>mangler</em> på dette diagrammet: ingen nettverksregel som kan feilkonfigureres, ingen volum som kan glemmes å montere, ingen root-bruker som trengs nedgradert. <strong>«Ingen nettverk og ingen filer» er ikke en innstilling du bruker, men opprinnelig tilstand.</strong> Nettopp denne egenskapen gjør tilnærmingen verdt å være standardvalg, spesielt for den mest vanlige agent-lasten: rene beregninger over data agenten allerede har i kontekst.</p>
+<h3 id="pyodide-ranner">Pyodide-ranner</h3>
+<p>En liten TypeScript-fil – det er hele kjøremotoren. Den leser skript fra stdin, kjører det inne i Pyodide, og skriver JSON-resultat til stdout:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#75715e">// runner.ts
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">loadPyodide</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#34;npm:pyodide&#34;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">decoder</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> <span style="color:#a6e22e">TextDecoder</span>();
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">code</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">decoder</span>.<span style="color:#a6e22e">decode</span>(<span style="color:#66d9ef">await</span> <span style="color:#66d9ef">new</span> <span style="color:#a6e22e">Response</span>(<span style="color:#a6e22e">Deno</span>.<span style="color:#a6e22e">stdin</span>.<span style="color:#a6e22e">readable</span>).<span style="color:#a6e22e">arrayBuffer</span>());
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">stdoutChunks</span>: <span style="color:#66d9ef">string</span>[] <span style="color:#f92672">=</span> [];
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">stderrChunks</span>: <span style="color:#66d9ef">string</span>[] <span style="color:#f92672">=</span> [];
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">pyodide</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">loadPyodide</span>({
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">stdout</span><span style="color:#f92672">:</span> (<span style="color:#a6e22e">line</span>: <span style="color:#66d9ef">string</span>) <span style="color:#f92672">=&gt;</span> <span style="color:#a6e22e">stdoutChunks</span>.<span style="color:#a6e22e">push</span>(<span style="color:#a6e22e">line</span>),
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">stderr</span><span style="color:#f92672">:</span> (<span style="color:#a6e22e">line</span>: <span style="color:#66d9ef">string</span>) <span style="color:#f92672">=&gt;</span> <span style="color:#a6e22e">stderrChunks</span>.<span style="color:#a6e22e">push</span>(<span style="color:#a6e22e">line</span>),
+</span></span><span style="display:flex;"><span>});
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Optional: la skript bruke pure-Python wheels bundled med Pyodide
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// (numpy, pandas, osv.) – lastet fra lokal pakkecache, ikke nettverket.
+</span></span></span></code></pre></div><h3 id="kjøre-skriptet">Kjøre skriptet</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#66d9ef">try</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">result</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">pyodide</span>.<span style="color:#a6e22e">runPythonAsync</span>(<span style="color:#a6e22e">code</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>({
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">ok</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">result</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stdout</span>: <span style="color:#66d9ef">stdoutChunks.join</span>(<span style="color:#e6db74">&#34;\n&#34;</span>),
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stderr</span>: <span style="color:#66d9ef">stderrChunks.join</span>(<span style="color:#e6db74">&#34;\n&#34;</span>),
+</span></span><span style="display:flex;"><span>  }));
+</span></span><span style="display:flex;"><span>} <span style="color:#66d9ef">catch</span> (<span style="color:#a6e22e">e</span>) {
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>({
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">ok</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">error</span>: <span style="color:#66d9ef">String</span>(<span style="color:#a6e22e">e</span>),
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stdout</span>: <span style="color:#66d9ef">stdoutChunks.join</span>(<span style="color:#e6db74">&#34;\n&#34;</span>),
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stderr</span>: <span style="color:#66d9ef">stderrChunks.join</span>(<span style="color:#e6db74">&#34;\n&#34;</span>),
+</span></span><span style="display:flex;"><span>  }));
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Deno kjører dette med <code>--allow-read=/path/to/pyodide/cache</code> (for wheel-cache) og ingenting mer. Ingen <code>--allow-net</code>, ingen <code>--allow-write</code>, ingen <code>--allow-env</code>. Skriptet får 120 sekunders timeout og 1 MB output-cap fra Python-siden.</p>
+<h3 id="fastmcp-integrasjon">FastMCP-integrasjon</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> fastmcp <span style="color:#f92672">import</span> FastMCP, Context
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> subprocess<span style="color:#f92672">,</span> json<span style="color:#f92672">,</span> textwrap<span style="color:#f92672">,</span> tempfile<span style="color:#f92672">,</span> os
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>mcp <span style="color:#f92672">=</span> FastMCP(<span style="color:#e6db74">&#34;python-sandbox&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@mcp.tool</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">async</span> <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">run_python</span>(code: str, ctx: Context) <span style="color:#f92672">-&gt;</span> dict:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Kjør Python i sandkoksen. Returnerer JSON med ok, result, stdout, stderr, error.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Sandboksen har: 120s timeout, 1MB output-cap, ingen nettverk, ingen filsystem, ingen miljø.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Pure-Python wheels (numpy, pandas, etc.) er tilgjengelige via Pyodides cache.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    proc <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> asyncio<span style="color:#f92672">.</span>create_subprocess_exec(
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;deno&#34;</span>, <span style="color:#e6db74">&#34;run&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;--allow-read=/home/user/.cache/pyodide&#34;</span>,  <span style="color:#75715e"># wheel-cache</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;--unstable&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;/path/to/runner.ts&#34;</span>,
+</span></span><span style="display:flex;"><span>        stdin<span style="color:#f92672">=</span>asyncio<span style="color:#f92672">.</span>subprocess<span style="color:#f92672">.</span>PIPE,
+</span></span><span style="display:flex;"><span>        stdout<span style="color:#f92672">=</span>asyncio<span style="color:#f92672">.</span>subprocess<span style="color:#f92672">.</span>PIPE,
+</span></span><span style="display:flex;"><span>        stderr<span style="color:#f92672">=</span>asyncio<span style="color:#f92672">.</span>subprocess<span style="color:#f92672">.</span>PIPE,
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>    stdout, stderr <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> asyncio<span style="color:#f92672">.</span>wait_for(proc<span style="color:#f92672">.</span>communicate(code<span style="color:#f92672">.</span>encode()), timeout<span style="color:#f92672">=</span><span style="color:#ae81ff">125</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> json<span style="color:#f92672">.</span>loads(stdout<span style="color:#f92672">.</span>decode())
+</span></span></code></pre></div><p>Merk: <code>asyncio.wait_for</code> gir en hard timeout (125s) som sikkerhetsnett over Denos egne 120s.</p>
+<h3 id="hva-agenten-ser">Hva agenten ser</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;run_python&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Kjør Python-kode i en WASM-sandboks (Deno + Pyodide). Ingen nettverk, ingen filsystem, ingen miljø. Pure-Python wheels (numpy, pandas, etc.) tilgjengelige. Returnerer {ok, result, stdout, stderr, error}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;inputSchema&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;code&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>, <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Python-kode som skal kjøres&#34;</span>}
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;required&#34;</span>: [<span style="color:#e6db74">&#34;code&#34;</span>]
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Agenten trenger ikke vite om Deno, Pyodide, WASM, eller subprocess-timeouts. Den bare «kjører Python».</p>
+<h2 id="alternativ-2-docker-container">Alternativ 2: Docker-container</h2>
+<p>Når du trenger:</p>
+<ul>
+<li>Native wheels (numpy, pandas, lxml, etc.) som <em>ikke</em> finnes som pure-Python wheels i Pyodide</li>
+<li>Ekte CPython-semantikk (tråder, C-utvidelser, <code>multiprocessing</code>)</li>
+<li>Tunge beregninger som utnytter alle kjerner</li>
+</ul>
+<p>Då brukes en Docker-basert sandboks:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-dockerfile" data-lang="dockerfile"><span style="display:flex;"><span><span style="color:#75715e"># Dockerfile.sandbox</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> <span style="color:#e6db74">python:3.11-slim</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">RUN</span> pip install --no-cache-dir numpy pandas<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">WORKDIR</span> <span style="color:#e6db74">/sandbox</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"># Ingen bruker, ingen nettverk, ingen volum</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">ENTRYPOINT</span> [<span style="color:#e6db74">&#34;python&#34;</span>, <span style="color:#e6db74">&#34;-c&#34;</span>]<span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#a6e22e">@mcp.tool</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">async</span> <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">run_python_docker</span>(code: str, ctx: Context) <span style="color:#f92672">-&gt;</span> dict:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Kjør Python i Docker-sandboks. Har numpy/pandas, ekte tråder, men ingen nettverk.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">with</span> tempfile<span style="color:#f92672">.</span>NamedTemporaryFile(mode<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;w&#39;</span>, suffix<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;.py&#39;</span>, delete<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>) <span style="color:#66d9ef">as</span> f:
+</span></span><span style="display:flex;"><span>        f<span style="color:#f92672">.</span>write(code)
+</span></span><span style="display:flex;"><span>        f<span style="color:#f92672">.</span>flush()
+</span></span><span style="display:flex;"><span>        proc <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> asyncio<span style="color:#f92672">.</span>create_subprocess_exec(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;docker&#34;</span>, <span style="color:#e6db74">&#34;run&#34;</span>, <span style="color:#e6db74">&#34;--rm&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;--network=none&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;--cpus=2&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;--memory=512m&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;--read-only&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;--tmpfs=/tmp:rw,noexec,nosuid,size=64m&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;-v&#34;</span>, <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>f<span style="color:#f92672">.</span>name<span style="color:#e6db74">}</span><span style="color:#e6db74">:/script.py:ro&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;python-sandbox:latest&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;/script.py&#34;</span>,
+</span></span><span style="display:flex;"><span>            stdout<span style="color:#f92672">=</span>asyncio<span style="color:#f92672">.</span>subprocess<span style="color:#f92672">.</span>PIPE,
+</span></span><span style="display:flex;"><span>            stderr<span style="color:#f92672">=</span>asyncio<span style="color:#f92672">.</span>subprocess<span style="color:#f92672">.</span>PIPE,
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>        stdout, stderr <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> asyncio<span style="color:#f92672">.</span>wait_for(proc<span style="color:#f92672">.</span>communicate(), timeout<span style="color:#f92672">=</span><span style="color:#ae81ff">125</span>)
+</span></span><span style="display:flex;"><span>        os<span style="color:#f92672">.</span>unlink(f<span style="color:#f92672">.</span>name)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> {<span style="color:#e6db74">&#34;ok&#34;</span>: proc<span style="color:#f92672">.</span>returncode <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>, <span style="color:#e6db74">&#34;stdout&#34;</span>: stdout<span style="color:#f92672">.</span>decode(), <span style="color:#e6db74">&#34;stderr&#34;</span>: stderr<span style="color:#f92672">.</span>decode()}
+</span></span></code></pre></div><p>Kjøres med <code>--network=none</code>, <code>--read-only</code>, begrenset CPU/minne, kun <code>/tmp</code> skrivbart. Ingen vertsfiler monteres bort fra skriptet.</p>
+<h2 id="hvilken-velge">Hvilken velge?</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Kriterium</th>
+					<th>Deno + Pyodide (WASM)</th>
+					<th>Docker</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Startup-latens</td>
+					<td>~800 ms (første gang), så ~50 ms</td>
+					<td>~200 ms</td>
+			</tr>
+			<tr>
+					<td>Minneforbruk</td>
+					<td>Lavt (lineær WASM-minne)</td>
+					<td>Høyere (container overhead)</td>
+			</tr>
+			<tr>
+					<td>NumPy / pandas</td>
+					<td>Pure-Python wheels (litt saktere)</td>
+					<td>Native (full hastighet)</td>
+			</tr>
+			<tr>
+					<td>Tråder / multiprocessing</td>
+					<td>Nei</td>
+					<td>Ja</td>
+			</tr>
+			<tr>
+					<td>C-utvidelser / lxml / etc.</td>
+					<td>Nei</td>
+					<td>Ja</td>
+			</tr>
+			<tr>
+					<td>Sikkerhet (standard)</td>
+					<td>Ekstrem (deny-by-default x2)</td>
+					<td>God (container-isolasjon)</td>
+			</tr>
+			<tr>
+					<td>Enkelthet</td>
+					<td>En TS-fil + FastMCP</td>
+					<td>Dockerfile + bygg</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Anbefaling:</strong> Start med Deno + Pyodide. Det dekker 90% av agentbehov (dataanalyse, parsing, numerikk, logikk). Bare fall tilbake til Docker når agenten <em>ber om</em> numpy/pandas-yetelse eller trenger C-utvidelser.</p>
+<h2 id="mcp-serveroppsett">MCP-serveroppsett</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. Installer Deno</span>
+</span></span><span style="display:flex;"><span>curl -fsSL https://deno.land/install.sh | sh
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. Lag runner.ts (se ovenfor)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. Python FastMCP-server</span>
+</span></span><span style="display:flex;"><span>pip install fastmcp
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. Kjør</span>
+</span></span><span style="display:flex;"><span>python server.py
+</span></span></code></pre></div><p>MCP-serveren eksponerer <code>run_python</code> (og valgfritt <code>run_python_docker</code>) via stdio eller HTTP. Claude Code, IDE-agenter, eller egne orkestratorer kan kalle den via standard MCP-protokoll.</p>
+<h2 id="sikkerhetssjekkliste">Sikkerhetssjekkliste</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Deno kjører <em>uten</em> <code>--allow-net</code>, <code>--allow-write</code>, <code>--allow-env</code>, <code>--allow-run</code></li>
+<li><input disabled="" type="checkbox"> Pyodide lastes fra lokal cache (<code>--allow-read</code> kun til cache-map)</li>
+<li><input disabled="" type="checkbox"> Subprocess timeout (120s Deno + 125s Python)</li>
+<li><input disabled="" type="checkbox"> Output-cap (1 MB stdout/stderr)</li>
+<li><input disabled="" type="checkbox"> Ingen vertsfiler montert inn i sandboksen</li>
+<li><input disabled="" type="checkbox"> Docker: <code>--network=none</code>, <code>--read-only</code>, <code>--cpus</code>, <code>--memory</code>, <code>--tmpfs</code> kun for <code>/tmp</code></li>
+<li><input disabled="" type="checkbox"> MCP-serveren validerer input-størrelse (f.eks. maks 50 KB kode)</li>
+</ul>
+<h2 id="konklusjon">Konklusjon</h2>
+<p>Kjøre agent-kode trygt er ikke om å bygge den perfekte sandboks én gang – det er om å velge arkitekturen som gjør det vanskelig å gjøre feil. Deno + Pyodide gjør «ingen nettverk, ingen filer» til <em>opprinnelig tilstand</em>, ikke en konfigurasjon du husker å sette. For de aller fleste agent-oppgaver (dataanalyse, parsing, logikk, numerikk) er det raskere, enklere, og sikrere enn Docker. Hold Docker i reserve for de få tilfellene der du <em>trenger</em> native wheels eller tråder.</p>
+<hr>
+<p><em>Koden for denne artikkelen finnes i <a href="https://github.com/lynxline/python-mcp-sandbox">github.com/lynxline/python-mcp-sandbox</a>.</em></p>
+
+        </p>
+        
+        <div class="post-comments">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "lynxline" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+		<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+		<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+	
+        </div>
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

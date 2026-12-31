@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Verktøy on LynxLine</title>
+		<link>https://lynxline.com/no/tags/verkt%C3%B8y/</link>
+		<description>Recent content in Verktøy on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>no</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 02 Sep 2026 12:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/no/tags/verkt%C3%B8y/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>i-have-adhd-funksjonen for Claude Code</title>
+				<link>https://lynxline.com/no/posts/i-have-adhd-claude-skill/</link>
+				<pubDate>Wed, 02 Sep 2026 12:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/i-have-adhd-claude-skill/</guid>
+				<description>&lt;p&gt;Hver AI-assistent har samme tics: tre avsnitt med halsrensing før den forteller deg det du faktisk spurte om. &amp;ldquo;La meg se på det&amp;hellip; Jeg bør også nevne&amp;hellip; her er et sammendrag av hva jeg fant&amp;hellip;&amp;rdquo; Når svaret dukker opp, har du mistet tråden.&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/ayghri/i-have-adhd&#34;&gt;ayghri/i-have-adhd&lt;/a&gt; er en Claude Code-funksjon som bare slår av den atferden. Når den er aktiv omskriver den hvordan modellen snakker:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Svar eller neste handling kommer først, alltid&lt;/li&gt;&#xA;&lt;li&gt;Flere-trinns arbeid blir nummerert, ett avgrenset skritt per steg&lt;/li&gt;&#xA;&lt;li&gt;Ingen forord, ingen oppsummering, ingen avsluttende sammendrag&lt;/li&gt;&#xA;&lt;li&gt;Fremdrift bæres over turer i stedet for å nullstilles hver gang&lt;/li&gt;&#xA;&lt;li&gt;Tidsestimater er konkrete, ikke &amp;ldquo;snart&amp;rdquo; eller &amp;ldquo;om litt&amp;rdquo;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Den ble bygget for ADHD-tilgjengelighet, men har fått tusentall installasjoner fra folk som bare vil ha verktøy som ikke gjemmer ledetråden. Det viser seg at de fleste av oss har samme terskel for å vade gjennom fyllingsstoff.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

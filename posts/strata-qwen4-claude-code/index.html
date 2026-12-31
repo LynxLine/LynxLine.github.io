@@ -52,6 +52,8 @@
     
     <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/strata-qwen4-claude-code/" />
     
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/strata-qwen4-claude-code/" />
+    
     
     <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/strata-qwen4-claude-code/" />
     
@@ -89,6 +91,17 @@
                 if (choice === "en") return;
                 var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
                 if (choice === "ru" || new RegExp("^" + "ru" + "\\b", "i").test(lang)) location.replace("/ru/posts/strata-qwen4-claude-code/");
+            } catch (e) {}
+        })();
+    </script>
+    
+    <script>
+        (function () {
+            try {
+                var choice = localStorage.getItem("lang-choice");
+                if (choice === "en") return;
+                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+                if (choice === "no" || new RegExp("^" + "no" + "\\b", "i").test(lang)) location.replace("/no/posts/strata-qwen4-claude-code/");
             } catch (e) {}
         })();
     </script>
@@ -176,6 +189,10 @@
         Русский
       </option>
     
+      <option value="/no/posts/strata-qwen4-claude-code/" >
+        Norsk
+      </option>
+    
   </select>
 </div>
 
@@ -242,6 +259,10 @@
         Русский
       </option>
     
+      <option value="/no/posts/strata-qwen4-claude-code/" >
+        Norsk
+      </option>
+    
   </select>
 </div>
                 </li>
@@ -286,6 +307,8 @@
             <a href="/ko/posts/strata-qwen4-claude-code/" hreflang="ko" onclick="try { localStorage.setItem('lang-choice', 'ko') } catch (e) {}">한국어</a>
         
             <a href="/ru/posts/strata-qwen4-claude-code/" hreflang="ru" onclick="try { localStorage.setItem('lang-choice', 'ru') } catch (e) {}">Русский</a>
+        
+            <a href="/no/posts/strata-qwen4-claude-code/" hreflang="no" onclick="try { localStorage.setItem('lang-choice', 'no') } catch (e) {}">Norsk</a>
         
         </p>
         

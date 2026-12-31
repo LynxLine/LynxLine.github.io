@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Inferno OS on LynxLine</title>
+		<link>https://lynxline.com/no/tags/inferno-os/</link>
+		<description>Recent content in Inferno OS on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>no</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 03 Sep 2026 09:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/no/tags/inferno-os/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>llm9p: LLM over 9P-protokollen</title>
+				<link>https://lynxline.com/no/posts/llm9p/</link>
+				<pubDate>Thu, 03 Sep 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/llm9p/</guid>
+				<description>&lt;p&gt;Åre etter at denne bloggen dediserte en hel serie labøvelser til porting av Inferno OS til Raspberry Pi, har noen brukt den samme «alt er en fil»-filosofien på språklige modeller. &lt;a href=&#34;https://github.com/NERVsystems/llm9p&#34;&gt;llm9p&lt;/a&gt; fremstiller LLM som et 9P-filsystem: du skriver prompt til &lt;code&gt;ask&lt;/code&gt;, leser svar tilbake. Modellen, temperatur og systemprompt – også bare filer, og dialoogtilstanden holdes til nullstilling.&lt;/p&gt;&#xA;&lt;p&gt;I sann Plan 9-ånd er det hvordan dette monteres: via 9pfuse fra plan9port, gjennom Linux-kjernemodulen 9P, eller – best av alt – via Infernode, som vert Inferno OS. Ingen SDK, ingen API-klient – bare filer og pipes.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

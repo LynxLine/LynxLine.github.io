@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>MCP on LynxLine</title>
+		<link>https://lynxline.com/no/tags/mcp/</link>
+		<description>Recent content in MCP on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>no</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 05 Oct 2026 09:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/no/tags/mcp/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Send referanser, ikke rader: Dataartefakter for agentberegninger over MCP</title>
+				<link>https://lynxline.com/no/posts/agent-data-artifacts-mcp/</link>
+				<pubDate>Mon, 05 Oct 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/agent-data-artifacts-mcp/</guid>
+				<description>&lt;p&gt;I &lt;a href=&#34;https://lynxline.com/posts/sandboxed-python-mcp/&#34;&gt;forrige artikkel&lt;/a&gt; ga vi en AI-agent et trygt sted å kjøre Python. Det svarte på &lt;em&gt;hvor&lt;/em&gt; agent-skrevet kode kjører. Denne oppfølgeren svarer på et spørsmål som viser seg å være like viktig: &lt;strong&gt;hva data trenger modellen egentlig å se?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;Ofte er svaret mye mindre enn vi gir den.&lt;/p&gt;&#xA;&lt;h2 id=&#34;det-naive-mønsteret&#34;&gt;Det naive mønsteret&lt;/h2&gt;&#xA;&lt;p&gt;Den åpenbare måten å koble en agent til et forretningssystem på går som følger:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;Et verktøy spør systemet og returnerer resultatmengden som JSON.&lt;/li&gt;&#xA;&lt;li&gt;Radene havner i modellens kontekst.&lt;/li&gt;&#xA;&lt;li&gt;Modellen leser dem og svarer: &amp;ldquo;de fem øverste er&amp;hellip;&amp;rdquo;, &amp;ldquo;gjennomsnittet er&amp;hellip;&amp;rdquo;.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;Dette fungerer i demoer med tjue rader. Med sanne data bryter det på tre måter:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Trygg sandboks for AI-agent: kjøring av kode via MCP</title>
+				<link>https://lynxline.com/no/posts/sandboxed-python-mcp/</link>
+				<pubDate>Fri, 11 Sep 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/sandboxed-python-mcp/</guid>
+				<description>&lt;p&gt;LLM-agenter er overraskende gode til å &lt;em&gt;skrive&lt;/em&gt; kode, og overraskende dårlige til å &lt;em&gt;kjøre&lt;/em&gt; den. I det øyeblikket du lar modellen kjøre vilkårlig Python på samme maskin som dine SSH-nøkler, &lt;code&gt;.env&lt;/code&gt;-filer og produksjons-kubeconfig ligger, har du bygget en veldig høflig ekstern kodeutføringstjeneste. Likevel er kodeutførelse ett av de mest kraftige verktøyene man kan gi en agent: databehandling, raske numeriske sjekker, parsing av rare filformater, verifisering av egne hypoteser – alt dette fungerer radikalitet bedre når modellen kan faktisk kjøre det den skrev.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

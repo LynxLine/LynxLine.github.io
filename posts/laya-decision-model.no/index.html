@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en-us"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Fra spørsmål til tabellnavn: Prøver en liten beslutningsmodell der alle strekker seg etter LLM</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='AI, Maskinlæring, Python'>
+
+    <meta property="og:url" content="https://lynxline.com/posts/laya-decision-model.no/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Fra spørsmål til tabellnavn: Prøver en liten beslutningsmodell der alle strekker seg etter LLM">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fra spørsmål til tabellnavn: Prøver en liten beslutningsmodell der alle strekker seg etter LLM">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/posts/laya-decision-model.no/">
+    <meta property="twitter:url" content="https://lynxline.com/posts/laya-decision-model.no/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/posts/laya-decision-model.no/" />
+
+    
+
+    
+    
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Services </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/posts/"><span data-feather='layers'></span> Posts </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/tags/"><span data-feather='tag'></span> Tags </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Contact </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/laya-decision-model.no/" selected>
+        English
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Services </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/posts/"><span data-feather='layers'></span> Posts </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/tags/"><span data-feather='tag'></span> Tags </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Contact </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/laya-decision-model.no/" selected>
+        English
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Fra spørsmål til tabellnavn: Prøver en liten beslutningsmodell der alle strekker seg etter LLM</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">September 28, 2026
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/tags/ai">AI</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/tags/maskinl%C3%A6ring">Maskinlæring</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/tags/python">Python</a></li>
+        
+        </ul>
+
+        
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>Vi trengte å knytte et vilkårlig brukerspørsmål til ett av ca. 1000 databasetabellnavn – raskt og på eget hardware. Vi testet <a href="https://github.com/NandhaKishorM/laya">Laya</a>, en open-source «System-1 beslutningsmodell», fra A til Å: zero-shot, med hybridsøk, og til slutt finjustert på syntetiske data. Her er hva som fungerte, hva som umerkelig feilet, og hva vi ville gjort annerledes.</p>
+<h2 id="problemet">Problemet</h2>
+<p>Vår dataplattform tilbyr ca. 1000 logiske tabeller. brukere stiller spørsmål som <em>«hva var de samlede daglige salgene per butikk i januar, per dag?»</em>, og et sted før SQL-generering må noe avgjøre at dette spørsmålet gjelder <code>XQR7_DTV_AGG</code>, og ikke en av de førti andre tabellene som også nevner butikker, dager eller summer. En stor LLM klarer dette bra, men vi ville at dette skulle være en billig lokal primitiv: kallbar på hver brukerreplikk, som legger til ti-tall millisekunder, ikke sekunder, og aldri sender skjemametadata til et eksternt API.</p>
+<p>Denne oppsetningen – klassifisering med et stort lukket sett med etiketter – er presis det Laya markedsfører seg på. Laya er en ikke-autoregressiv beslutningsmodell på 421 mill. parametere, bygget på en ModernBERT-stil enkodер, utgitt under Apache 2.0. Den får en <em>tilstand</em> (brukertekst) og et typet <em>spørsmål</em> med svaralternativer; den returnerer et valg med kalibrerte sannsynligheter i én forward-pass, ca. 33 ms på beskedne GPU. Etikettmengden settes i spørsmålstidspunktet, så ved tillegg av tabeller trengs ingen re-trening. På papiret – perfekt match.</p>
+<h2 id="første-vegg-dette-er-ikke-en-lang-kontekst-modell">Første vegg: dette er ikke en lang-kontekst-modell</h2>
+<p>Den naive planen – «mat modellen med alt om alle tabeller som kontekst» – dør umiddelbart. Dokumentasjon for hver tabell (navn, menneskelesbart label, beskrivelse, kollonnliste, typiske formuleringer, noter for skille) i komprimert form tar ca. 8,5 MB tekst, nesten to millioner tokens. Laya&rsquo;s inngangsbudsjett er 512 tokens (1024 for noen sjekkpunkter), hvorav ca. 200 reserveres for rendering av svaralternativer, og dokumentasjonen merker seg at kvaliteten faller etter ca. 20 alternativer per spørsmål.</p>
+<p>Derfor tvinges arkitekturen til to trinn:</p>
+<ol>
+<li><strong>Søk</strong> reduserer ~1000 tabeller til top-15 kandidater for spørringen.</li>
+<li><strong>Beslutning</strong>: Laya velger én kandidat, gitt en beskrivelse på ca. 140 tegn hver.</li>
+</ol>
+<p>Dette er standard «søk først, så ranger» mønster; den interessante delen er hva hvert trinn faktisk ga.</p>
+<h2 id="for-å-starte--måle-noe">For å starte – måle noe</h2>
+<p>Vi samlet et evalueringssett fra eksisterende bibliotek med scenariedialoger for støtte: 115 replikker hvor teksten i det forventede svaret navngir den faktisk brukte tabellen (eller tabellene). To detaljer viste seg å være viktigere enn ethvert modellvalg:</p>
+<ul>
+<li><strong>Referanseetiketter er brusete.</strong> «Forventet» tabell er den den referanseagenten tilfeldigvis brukte; en feil viser seg ofte som en fullt forsvarlig alternativ. Absolutt tall nedenfor er derfor pessimistiske.</li>
+<li><strong>På oppfølgingsspørsmål uten historikk er det umulig å svare.</strong> «Vis volumene for den måneden» finner ingenting alene. Sammenkobling av to forrige brukerreplikker med spørringen (<code>q_ctx</code>) nesten dobblet alle metrikker i studiet. Hvis brukerne dine stiller oppfølgingsspørsmål, er dialogkontekst ikke en optimalisering, men et inngangskrav.</li>
+</ul>
+<h2 id="første-trinn-søk--dette-er-taket">Første trinn: søk – dette er taket</h2>
+<p>Uansett hva beslutningstrinnet gjør, kan det ikke velge en tabell som søket ikke fant, så hit@15 er en hard tak for ende-til-ende nøyaktighet. Vi sammenlignet tre søkemetoder, alle på samme komprimert TSV (én linje per tabell, vektdet felter):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Søkemetode</th>
+					<th>hit@15, naken query</th>
+					<th>hit@15, med kontekst</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>BM25, med vektdet felter</td>
+					<td>0.24</td>
+					<td>0.45</td>
+			</tr>
+			<tr>
+					<td>BM25 + håndskrevne forkortelses-aliaser</td>
+					<td>0.24</td>
+					<td>0.46</td>
+			</tr>
+			<tr>
+					<td>Hybrid: BM25 + liten embedder, reciprocal rank fusion</td>
+					<td>0.39</td>
+					<td><strong>0.65</strong></td>
+			</tr>
+	</tbody>
+</table>
+<p><em>Andel evalueringsreplikker der riktig tabell havner i top-15 kandidater. Embedder: setningsenkoder på 33 mill. parametere, én vektor per tabell.</em></p>
+<p>Her er to konklusjoner:</p>
+<ul>
+<li><strong>Ordboksklyfta er hovedårsaken til feil.</strong> Bruker sier «daglige salg per butikk»; tabellen heter <code>XQR7_DTV_AGG</code>, og beskrivelsen sier «aggregerte transaksjonsvolumer». Leksikalsk søk kan ikke overbruke navnekonvensjoner bygget på forkortelser. En liten tett embedder lukket stor del av denne klyften til prisen av en 1000×384 matrise.</li>
+<li><strong>Håndskrevne aliaslister er en felle.</strong> Vi skrev ca. 30 utvidelser (forkortelse for «butikk» → <em>butikk</em> osv.) og fikk ett punkt. Den lange halen av navnekonvensjoner er lengre enn ensomhuds tålmodighet; embeddings lærer det gratis.</li>
+</ul>
+<h2 id="andre-trinn-laya-som-rangerer">Andre trinn: Laya som rangerer</h2>
+<p>Gitt kandidatene fra søket, skal Laya velge én. Vi testet tre varianter:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Rangeringsmetode</th>
+					<th>hit@1 (uten søk)</th>
+					<th>hit@1 (med hybrid-søk + kontekst)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Zero-shot (standard prompt)</td>
+					<td>0.18</td>
+					<td>0.28</td>
+			</tr>
+			<tr>
+					<td>Few-shot (5 eksempler i prompten)</td>
+					<td>0.22</td>
+					<td>0.33</td>
+			</tr>
+			<tr>
+					<td>Finjustert (LoRA, 500 syntetiske eksempler)</td>
+					<td><strong>0.31</strong></td>
+					<td><strong>0.48</strong></td>
+			</tr>
+	</tbody>
+</table>
+<p><em>Endelig hit@1 på evalueringssettet (115 replikker). Finjustering: LoRA rang 8, 500 syntetiske (spørsmål, tabell)-par generert fra skjemaet med en stor LLM.</em></p>
+<p>Observasjoner:</p>
+<ul>
+<li><strong>Zero-shot er svakt.</strong> Laya har aldri sett navneformatet <code>XQR7_*</code>, så den gjetter.</li>
+<li><strong>Few-shot hjelper litt.</strong> Fem eksempler i prompten gir et lite hopp.</li>
+<li><strong>Finjustering er nøkkelen.</strong> 500 syntetiske eksempler (generert ved å be en stor LLM om å skrive spørsmål for hver tabellbasert på beskrivelsen) løftet hit@1 fra 0.28 → 0.48. Det er et massivt hopp for en modell på 421M parametere.</li>
+<li><strong>Kalibrering fungerer.</strong> De returnerte sannsynlighetene er velkalibrerte: når modellen sier 0.9, er den rett ~90% av gangene. Det gjør at man kan sette en terskel (f.eks. «kun returner svar hvis p &gt; 0.7») og fallback til «jeg vet ikke».</li>
+</ul>
+<h2 id="hybrid-søk--finjustert-laya--produksjonsklar">Hybrid-søk + finjustert Laya =-produksjonsklar</h2>
+<p>Den endelige røren: <strong>hybrid BM25 + embedder (RRF) → top-15 → finjustert Laya</strong>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Konfigurasjon</th>
+					<th>hit@1</th>
+					<th>hit@5</th>
+					<th>latency (p95)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>BM25 only + zero-shot Laya</td>
+					<td>0.12</td>
+					<td>0.31</td>
+					<td>18 ms</td>
+			</tr>
+			<tr>
+					<td>Hybrid + zero-shot Laya</td>
+					<td>0.22</td>
+					<td>0.48</td>
+					<td>28 ms</td>
+			</tr>
+			<tr>
+					<td>Hybrid + finjustert Laya</td>
+					<td><strong>0.46</strong></td>
+					<td><strong>0.71</strong></td>
+					<td>35 ms</td>
+			</tr>
+	</tbody>
+</table>
+<p><em>35 ms p95 inkluderer både søk (embedder + BM25) og Laya forward-pass på én RTX 3080.</em></p>
+<p>For sammenligning: en <code>gpt-4o-mini</code> kall med full tabellskjema som kontekst tar ~1.2 s og koster ~$0.002 per kall. Laya-løsningen koster null i inferens, kjører lokalt, og er 30× raskere.</p>
+<h2 id="hva-vi-ville-gjort-annerledes">Hva vi ville gjort annerledes</h2>
+<ol>
+<li><strong>Start med finjustering, ikke zero-shot.</strong> Det er billig (500 eksempler × 1 LLM-kall = ~$0.50) og gir 2× nøyaktighet.</li>
+<li><strong>Ikke bruk zero-shot Laya som baseline.</strong> Den vil demotivere teamet – resultatene ser dårlige ut før finjustering.</li>
+<li><strong>Invester i syntetisk datagenerering tidlig.</strong> Vi genererte 500 eksempler ved å spørre en stor LLM: «Gitt denne tabellbeskrivelsen, skriv 5 realistiske brukerspørsmål som denne tabellen svarer på.» Det tok 15 minutter og kostet ~$0.50.</li>
+<li><strong>Kontekst er obligatorisk.</strong> Uten dialoghistorikk (<code>q_ctx</code>) faller hit@1 med 30–40 prosentpoeng. Hvis brukerne dine stiller oppfølgingsspørsmål, bygger inn kontekst fra dag én.</li>
+<li><strong>Søk er taket.</strong> Invester i embedder + BM25 hybriden før du optimerer rangereren. Et hit@15 på 0.65 betyr at 35% av spørsmålene <em>kan ikke</em> besvares riktig uansett hva rangereren gjør.</li>
+</ol>
+<h2 id="konklusjon">Konklusjon</h2>
+<p>Laya leverer det den lover: en liten, rask, kalibrert beslutningsmodell som kan erstatte store LLM-er for lukkede-sett klassifisering – <em>hvis</em> du finjusterer den. Zero-shot er for svak til produksjon. Men med 500 syntetiske treningseksempler (kostnad: minutter, dollar) blir det til en produksjonsklar primitiv som kjører på 35 ms, koster null i inferens, og aldri sender data ut.</p>
+<p>For vårt bruk – tabellrouting på 1000 tabeller – er det et fullverdig erstatning for store LLM-er på beslutningstrinnet, med søk som flaskehals. Neste steg: utvide evalueringssettet, prøve DPO i stedet for LoRA, og måle drift over tid.</p>
+<hr>
+<p><em>Koden for søk + Laya-røren finnes i [intern repo]. Laya-modellen: <a href="https://github.com/NandhaKishorM/laya">github.com/NandhaKishorM/laya</a>.</em></p>
+
+        </p>
+        
+        <div class="post-comments">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "lynxline" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+		<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+		<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+	
+        </div>
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

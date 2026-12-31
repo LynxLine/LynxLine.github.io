@@ -24,6 +24,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/ai/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/ai/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/claude-code/</loc>
     <lastmod>2026-12-30T12:00:00+02:00</lastmod>
@@ -47,6 +52,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/claude-code/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/claude-code/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/llm/</loc>
     <lastmod>2026-12-30T12:00:00+02:00</lastmod>
@@ -69,6 +79,11 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/llm/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/llm/"
                 />
   </url><url>
     <loc>https://lynxline.com/tags/local-models/</loc>
@@ -116,6 +131,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/"
+                />
   </url><url>
     <loc>https://lynxline.com/posts/</loc>
     <lastmod>2026-12-30T12:00:00+02:00</lastmod>
@@ -138,6 +158,11 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://lynxline.com/ru/posts/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/"
                 />
   </url><url>
     <loc>https://lynxline.com/posts/strata-qwen4-claude-code/</loc>
@@ -162,6 +187,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/posts/strata-qwen4-claude-code/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/strata-qwen4-claude-code/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/strata/</loc>
     <lastmod>2026-12-30T12:00:00+02:00</lastmod>
@@ -185,6 +215,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/strata/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/strata/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/</loc>
     <lastmod>2026-12-30T12:00:00+02:00</lastmod>
@@ -207,6 +242,11 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/"
                 />
   </url><url>
     <loc>https://lynxline.com/tags/bitmessage/</loc>
@@ -236,6 +276,11 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/mcp/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/mcp/"
                 />
   </url><url>
     <loc>https://lynxline.com/tags/qt/</loc>
@@ -292,6 +337,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/python/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/python/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/rag/</loc>
     <lastmod>2026-11-22T09:00:00+02:00</lastmod>
@@ -337,6 +387,11 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/data/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/data/"
                 />
   </url><url>
     <loc>https://lynxline.com/posts/agent-recall-mcp/</loc>
@@ -384,6 +439,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/posts/agent-data-artifacts-mcp/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/agent-data-artifacts-mcp/"
+                />
   </url><url>
     <loc>https://lynxline.com/posts/laya-decision-model/</loc>
     <lastmod>2026-09-28T09:00:00+02:00</lastmod>
@@ -406,6 +466,11 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://lynxline.com/ru/posts/laya-decision-model/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/laya-decision-model/"
                 />
   </url><url>
     <loc>https://lynxline.com/tags/machine-learning/</loc>
@@ -459,6 +524,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/posts/sandboxed-python-mcp/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/sandboxed-python-mcp/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/security/</loc>
     <lastmod>2026-09-11T09:00:00+02:00</lastmod>
@@ -505,6 +575,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/claude/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/claude/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/inferno-os/</loc>
     <lastmod>2026-09-03T09:00:00+02:00</lastmod>
@@ -527,6 +602,11 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/inferno-os/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/inferno-os/"
                 />
   </url><url>
     <loc>https://lynxline.com/posts/llm9p/</loc>
@@ -551,6 +631,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/posts/llm9p/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/llm9p/"
+                />
   </url><url>
     <loc>https://lynxline.com/posts/i-have-adhd-claude-skill/</loc>
     <lastmod>2026-09-02T12:00:00+02:00</lastmod>
@@ -573,6 +658,11 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://lynxline.com/ru/posts/i-have-adhd-claude-skill/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/i-have-adhd-claude-skill/"
                 />
   </url><url>
     <loc>https://lynxline.com/tags/tools/</loc>
@@ -1014,6 +1104,11 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://lynxline.com/ru/categories/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/categories/"
                 />
   </url>
 </urlset>

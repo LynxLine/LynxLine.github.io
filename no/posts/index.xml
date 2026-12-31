@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Posts on LynxLine</title>
+		<link>https://lynxline.com/no/posts/</link>
+		<description>Recent content in Posts on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>no</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/no/posts/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Kjør Qwen 4 lokalt med Strata og bruk det i Claude Code</title>
+				<link>https://lynxline.com/no/posts/strata-qwen4-claude-code/</link>
+				<pubDate>Wed, 30 Dec 2026 12:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/strata-qwen4-claude-code/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://github.com/strata-ml/strata&#34;&gt;Strata&lt;/a&gt; er en lettvekts inferensmotor som gjør kjøring av åpne vektsmodeller lokalt praktisk. Jeg ville prøve Qwen 4 på mitt eget hardware og til slutt koble det til Claude Code. Her er oppsettet – start med en ekstern test på en GPU-server, deretter bringe det lokalt.&lt;/p&gt;&#xA;&lt;h2 id=&#34;hvorfor-lokal-hvorfor-strata&#34;&gt;Hvorfor lokal, hvorfor Strata&lt;/h2&gt;&#xA;&lt;p&gt;Den vanlige sky-baserte oppsettet har tre problemer jeg ville unngå:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Kontekstbegrensninger.&lt;/strong&gt; Hostede API-er kappes ved 200k tokens. Lokale modeller som kjører i Strata har ingen hard tak – grensen er din RAM.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Data forlater maskinen.&lt;/strong&gt; Hvert prompt, hver fil du vedlegger, hvert verktøyresultat går til leverandøren. Med lokal inferens forlater ingenting maskinen.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Kostnad per token.&lt;/strong&gt; Null marginalkostnad betyr at jeg kan kaste 500k tokens på en refactoring-oppgave uten å sjekke et dashboard.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Strata appellerte fordi det er en enkelt binærfil, ingen Python-miljø, ingen Docker, ingen &lt;code&gt;requirements.txt&lt;/code&gt;-helvete. Det laster ned og cacher modeller ved første kjøring, serverer et OpenAI-kompatibelt endepunkt, og holder seg deretter unna.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Send referanser, ikke rader: Dataartefakter for agentberegninger over MCP</title>
+				<link>https://lynxline.com/no/posts/agent-data-artifacts-mcp/</link>
+				<pubDate>Mon, 05 Oct 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/agent-data-artifacts-mcp/</guid>
+				<description>&lt;p&gt;I &lt;a href=&#34;https://lynxline.com/posts/sandboxed-python-mcp/&#34;&gt;forrige artikkel&lt;/a&gt; ga vi en AI-agent et trygt sted å kjøre Python. Det svarte på &lt;em&gt;hvor&lt;/em&gt; agent-skrevet kode kjører. Denne oppfølgeren svarer på et spørsmål som viser seg å være like viktig: &lt;strong&gt;hva data trenger modellen egentlig å se?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;Ofte er svaret mye mindre enn vi gir den.&lt;/p&gt;&#xA;&lt;h2 id=&#34;det-naive-mønsteret&#34;&gt;Det naive mønsteret&lt;/h2&gt;&#xA;&lt;p&gt;Den åpenbare måten å koble en agent til et forretningssystem på går som følger:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;Et verktøy spør systemet og returnerer resultatmengden som JSON.&lt;/li&gt;&#xA;&lt;li&gt;Radene havner i modellens kontekst.&lt;/li&gt;&#xA;&lt;li&gt;Modellen leser dem og svarer: &amp;ldquo;de fem øverste er&amp;hellip;&amp;rdquo;, &amp;ldquo;gjennomsnittet er&amp;hellip;&amp;rdquo;.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;Dette fungerer i demoer med tjue rader. Med sanne data bryter det på tre måter:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Fra spørsmål til tabellnavn: Prøver en liten beslutningsmodell der alle strekker seg etter LLM</title>
+				<link>https://lynxline.com/no/posts/laya-decision-model/</link>
+				<pubDate>Mon, 28 Sep 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/laya-decision-model/</guid>
+				<description>&lt;p&gt;Vi trengte å knytte et vilkårlig brukerspørsmål til ett av ca. 1000 databasetabellnavn – raskt og på eget hardware. Vi testet &lt;a href=&#34;https://github.com/NandhaKishorM/laya&#34;&gt;Laya&lt;/a&gt;, en open-source «System-1 beslutningsmodell», fra A til Å: zero-shot, med hybridsøk, og til slutt finjustert på syntetiske data. Her er hva som fungerte, hva som umerkelig feilet, og hva vi ville gjort annerledes.&lt;/p&gt;&#xA;&lt;h2 id=&#34;problemet&#34;&gt;Problemet&lt;/h2&gt;&#xA;&lt;p&gt;Vår dataplattform tilbyr ca. 1000 logiske tabeller. brukere stiller spørsmål som &lt;em&gt;«hva var de samlede daglige salgene per butikk i januar, per dag?»&lt;/em&gt;, og et sted før SQL-generering må noe avgjøre at dette spørsmålet gjelder &lt;code&gt;XQR7_DTV_AGG&lt;/code&gt;, og ikke en av de førti andre tabellene som også nevner butikker, dager eller summer. En stor LLM klarer dette bra, men vi ville at dette skulle være en billig lokal primitiv: kallbar på hver brukerreplikk, som legger til ti-tall millisekunder, ikke sekunder, og aldri sender skjemametadata til et eksternt API.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Trygg sandboks for AI-agent: kjøring av kode via MCP</title>
+				<link>https://lynxline.com/no/posts/sandboxed-python-mcp/</link>
+				<pubDate>Fri, 11 Sep 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/sandboxed-python-mcp/</guid>
+				<description>&lt;p&gt;LLM-agenter er overraskende gode til å &lt;em&gt;skrive&lt;/em&gt; kode, og overraskende dårlige til å &lt;em&gt;kjøre&lt;/em&gt; den. I det øyeblikket du lar modellen kjøre vilkårlig Python på samme maskin som dine SSH-nøkler, &lt;code&gt;.env&lt;/code&gt;-filer og produksjons-kubeconfig ligger, har du bygget en veldig høflig ekstern kodeutføringstjeneste. Likevel er kodeutførelse ett av de mest kraftige verktøyene man kan gi en agent: databehandling, raske numeriske sjekker, parsing av rare filformater, verifisering av egne hypoteser – alt dette fungerer radikalitet bedre når modellen kan faktisk kjøre det den skrev.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>llm9p: LLM over 9P-protokollen</title>
+				<link>https://lynxline.com/no/posts/llm9p/</link>
+				<pubDate>Thu, 03 Sep 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/llm9p/</guid>
+				<description>&lt;p&gt;Åre etter at denne bloggen dediserte en hel serie labøvelser til porting av Inferno OS til Raspberry Pi, har noen brukt den samme «alt er en fil»-filosofien på språklige modeller. &lt;a href=&#34;https://github.com/NERVsystems/llm9p&#34;&gt;llm9p&lt;/a&gt; fremstiller LLM som et 9P-filsystem: du skriver prompt til &lt;code&gt;ask&lt;/code&gt;, leser svar tilbake. Modellen, temperatur og systemprompt – også bare filer, og dialoogtilstanden holdes til nullstilling.&lt;/p&gt;&#xA;&lt;p&gt;I sann Plan 9-ånd er det hvordan dette monteres: via 9pfuse fra plan9port, gjennom Linux-kjernemodulen 9P, eller – best av alt – via Infernode, som vert Inferno OS. Ingen SDK, ingen API-klient – bare filer og pipes.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>i-have-adhd-funksjonen for Claude Code</title>
+				<link>https://lynxline.com/no/posts/i-have-adhd-claude-skill/</link>
+				<pubDate>Wed, 02 Sep 2026 12:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/i-have-adhd-claude-skill/</guid>
+				<description>&lt;p&gt;Hver AI-assistent har samme tics: tre avsnitt med halsrensing før den forteller deg det du faktisk spurte om. &amp;ldquo;La meg se på det&amp;hellip; Jeg bør også nevne&amp;hellip; her er et sammendrag av hva jeg fant&amp;hellip;&amp;rdquo; Når svaret dukker opp, har du mistet tråden.&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/ayghri/i-have-adhd&#34;&gt;ayghri/i-have-adhd&lt;/a&gt; er en Claude Code-funksjon som bare slår av den atferden. Når den er aktiv omskriver den hvordan modellen snakker:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Svar eller neste handling kommer først, alltid&lt;/li&gt;&#xA;&lt;li&gt;Flere-trinns arbeid blir nummerert, ett avgrenset skritt per steg&lt;/li&gt;&#xA;&lt;li&gt;Ingen forord, ingen oppsummering, ingen avsluttende sammendrag&lt;/li&gt;&#xA;&lt;li&gt;Fremdrift bæres over turer i stedet for å nullstilles hver gang&lt;/li&gt;&#xA;&lt;li&gt;Tidsestimater er konkrete, ikke &amp;ldquo;snart&amp;rdquo; eller &amp;ldquo;om litt&amp;rdquo;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Den ble bygget for ADHD-tilgjengelighet, men har fått tusentall installasjoner fra folk som bare vil ha verktøy som ikke gjemmer ledetråden. Det viser seg at de fleste av oss har samme terskel for å vade gjennom fyllingsstoff.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

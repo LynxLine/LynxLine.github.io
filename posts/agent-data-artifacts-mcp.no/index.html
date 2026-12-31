@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en-us"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Send referanser, ikke rader: Dataartefakter for agentberegninger over MCP</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='AI, MCP, Python, Data'>
+
+    <meta property="og:url" content="https://lynxline.com/posts/agent-data-artifacts-mcp.no/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Send referanser, ikke rader: Dataartefakter for agentberegninger over MCP">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Send referanser, ikke rader: Dataartefakter for agentberegninger over MCP">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/posts/agent-data-artifacts-mcp.no/">
+    <meta property="twitter:url" content="https://lynxline.com/posts/agent-data-artifacts-mcp.no/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/posts/agent-data-artifacts-mcp.no/" />
+
+    
+
+    
+    
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Services </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/posts/"><span data-feather='layers'></span> Posts </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/tags/"><span data-feather='tag'></span> Tags </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Contact </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/agent-data-artifacts-mcp.no/" selected>
+        English
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Services </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/posts/"><span data-feather='layers'></span> Posts </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/tags/"><span data-feather='tag'></span> Tags </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Contact </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/agent-data-artifacts-mcp.no/" selected>
+        English
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Send referanser, ikke rader: Dataartefakter for agentberegninger over MCP</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">October 5, 2026
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/tags/ai">AI</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/tags/mcp">MCP</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/tags/python">Python</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/tags/data">Data</a></li>
+        
+        </ul>
+
+        
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>I <a href="https://lynxline.com/posts/sandboxed-python-mcp/">forrige artikkel</a> ga vi en AI-agent et trygt sted å kjøre Python. Det svarte på <em>hvor</em> agent-skrevet kode kjører. Denne oppfølgeren svarer på et spørsmål som viser seg å være like viktig: <strong>hva data trenger modellen egentlig å se?</strong></p>
+<p>Ofte er svaret mye mindre enn vi gir den.</p>
+<h2 id="det-naive-mønsteret">Det naive mønsteret</h2>
+<p>Den åpenbare måten å koble en agent til et forretningssystem på går som følger:</p>
+<ol>
+<li>Et verktøy spør systemet og returnerer resultatmengden som JSON.</li>
+<li>Radene havner i modellens kontekst.</li>
+<li>Modellen leser dem og svarer: &ldquo;de fem øverste er&hellip;&rdquo;, &ldquo;gjennomsnittet er&hellip;&rdquo;.</li>
+</ol>
+<p>Dette fungerer i demoer med tjue rader. Med sanne data bryter det på tre måter:</p>
+<ul>
+<li><strong>Sikkerhet.</strong> Hver rad verktøyet returnerer er nå en del av transkripsjonen. Transkripsjoner blir lagret, logget, avspilt i senere turer, sendt til modell-leverandøren, plukket opp av telemetri og iblant holdt for evaluering. Data som aldri trengte å forlate ditt system er nå kopiert til alle disse stedene.</li>
+<li><strong>Kostnad og kapasitet.</strong> En rad med ti felter er omtrent 40 til 60 tokens. Fem tusen rader er noen hundre tusen tokens: det meste eller hele kontekstvinduet, betalt for på hver tur som bærer det.</li>
+<li><strong>Riktighet.</strong> LLMs beregner ikke. De estimerer. Be en modell summere 5000 tall eller rangere grupper etter kvartalsvis endring og du får et selvsikert svar som er nærme men feil. Samme analyse er tre linjer pandas og kommer ut nøyaktig.</li>
+</ul>
+<p>Så modellen ender opp med å gjøre det den er verst til (aritmetikk over bulkdata) ved å bruke ressursen den har minst av (kontekst), og spreer dataen rundt mens den gjør det.</p>
+<h2 id="mønsteret-data-blir-liggende-modellen-får-en-håndtak">Mønsteret: data blir liggende, modellen får en håndtak</h2>
+<p>Snur det om. Verktøy som produserer data <strong>returnerer ikke dataene</strong>. De lagrer det server-side som et <strong>artefakt</strong> og returnerer en referanse pluss bare nok beskrivelse for at modellen kan skrive kode mot det:</p>
+<pre tabindex="0"><code>+--------------------------- MCP server ----------------------------+
+|                                                                   |
+|  fetch_*  ---&gt; [ artefakt-lager ] &lt;---&gt; run_python (sandbox)      |
+|                   ^        ^                 |                    |
+|                   |        +---- outputs ----+                    |
+|                   +---- render_chart / export                     |
+|                                                                   |
++------------------------------|------------------------------------+
+                               | kun: dataRef, skjema, radtall,
+                               |       liten prøve, små resultater
+                               v
+                       +---------------+
+                       |  LLM / agent  |
+                       +---------------+
+</code></pre><p>Modellens jobb endres fra &ldquo;les data og svar&rdquo; til &ldquo;forstå dataens <em>form</em> og skriv koden som svarer&rdquo;. Den er god til den jobben.</p>
+<p>Tre typer verktøy bruker lagret:</p>
+<ul>
+<li><strong>Produsenter</strong> (<code>fetch_*</code>) kjører spørringen under anroperens tillatelser, lagrer resultatet og returnerer en beskrivelse.</li>
+<li><strong>Beregningsverktøyet</strong> (<code>run_python</code>) tar referanser som innganger. De dukker opp inne i sandkassen som DataFrames. Enhver DataFrames skriptet lagrer blir <em>nye</em> artefakter, og kun en liten JSON-verdi går tilbake til modellen.</li>
+<li><strong>Forbrukere</strong> (<code>render_chart</code>, <code>export_csv</code>) tar en referanse og gjør den om til noe en mennesker ser på. Radene går fra lageret til brukerens skjerm uten å passere gjennom modellen.</li>
+</ul>
+<h2 id="en-minimal-implementasjon">En minimal implementasjon</h2>
+<p>Eksemplene bruker FastMCP og pandas, som i forrige artikkel. De er bevisst små.</p>
+<h3 id="lagret">Lagret</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> secrets
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> time
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> dataclasses <span style="color:#f92672">import</span> dataclass, field
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> pandas <span style="color:#66d9ef">as</span> pd
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@dataclass</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Artifact</span>:
+</span></span><span style="display:flex;"><span>    owner: str
+</span></span><span style="display:flex;"><span>    df: pd<span style="color:#f92672">.</span>DataFrame
+</span></span><span style="display:flex;"><span>    created: float <span style="color:#f92672">=</span> field(default_factory<span style="color:#f92672">=</span>time<span style="color:#f92672">.</span>monotonic)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ArtifactStore</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__init__</span>(self, ttl_seconds: int <span style="color:#f92672">=</span> <span style="color:#ae81ff">24</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">3600</span>, max_bytes: int <span style="color:#f92672">=</span> <span style="color:#ae81ff">50_000_000</span>):
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>_items: dict[str, Artifact] <span style="color:#f92672">=</span> {}
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>_ttl <span style="color:#f92672">=</span> ttl_seconds
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>_max_bytes <span style="color:#f92672">=</span> max_bytes
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">put</span>(self, owner: str, df: pd<span style="color:#f92672">.</span>DataFrame) <span style="color:#f92672">-&gt;</span> str:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> df<span style="color:#f92672">.</span>memory_usage(deep<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)<span style="color:#f92672">.</span>sum() <span style="color:#f92672">&gt;</span> self<span style="color:#f92672">.</span>_max_bytes:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">ValueError</span>(<span style="color:#e6db74">&#34;artefakt overskrider størrelsesgrense - begrens spørringen&#34;</span>)
+</span></span><span style="display:flex;"><span>        ref <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;data_&#34;</span> <span style="color:#f92672">+</span> secrets<span style="color:#f92672">.</span>token_urlsafe(<span style="color:#ae81ff">12</span>)
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>_items[ref] <span style="color:#f92672">=</span> Artifact(owner, df)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> ref
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get</span>(self, owner: str, ref: str) <span style="color:#f92672">-&gt;</span> pd<span style="color:#f92672">.</span>DataFrame:
+</span></span><span style="display:flex;"><span>        now <span style="color:#f92672">=</span> time<span style="color:#f92672">.</span>monotonic()
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>_items <span style="color:#f92672">=</span> {k: a <span style="color:#66d9ef">for</span> k, a <span style="color:#f92672">in</span> self<span style="color:#f92672">.</span>_items<span style="color:#f92672">.</span>items() <span style="color:#66d9ef">if</span> now <span style="color:#f92672">-</span> a<span style="color:#f92672">.</span>created <span style="color:#f92672">&lt;</span> self<span style="color:#f92672">.</span>_ttl}
+</span></span><span style="display:flex;"><span>        artifact <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>_items<span style="color:#f92672">.</span>get(ref)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> artifact <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span> <span style="color:#f92672">or</span> artifact<span style="color:#f92672">.</span>owner <span style="color:#f92672">!=</span> owner:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">KeyError</span>(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;ukjent eller utløpt dataRef </span><span style="color:#e6db74">{</span>ref<span style="color:#e6db74">}</span><span style="color:#e6db74"> - hent dataene på nytt&#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> artifact<span style="color:#f92672">.</span>df
+</span></span></code></pre></div><p>To detaljer betyr noe her. Referanser er <strong>tilfeldige, ikke sekvensielle</strong>, og hver lesing <strong>sjekker eieren</strong>. En referanse dukker opp i andres transkripsjon er nytteløs for dem. Feilmeldingen forteller også agenten hvordan den kan gjenopprette.</p>
+<h3 id="beskriv-ikke-dump">Beskriv, ikke dump</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> json
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">describe</span>(ref: str, df: pd<span style="color:#f92672">.</span>DataFrame, sample_rows: int <span style="color:#f92672">=</span> <span style="color:#ae81ff">5</span>) <span style="color:#f92672">-&gt;</span> dict:
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dataRef&#34;</span>: ref,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;rows&#34;</span>: len(df),
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;columns&#34;</span>: {c: str(t) <span style="color:#66d9ef">for</span> c, t <span style="color:#f92672">in</span> df<span style="color:#f92672">.</span>dtypes<span style="color:#f92672">.</span>items()},
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;nulls&#34;</span>: {c: int(n) <span style="color:#66d9ef">for</span> c, n <span style="color:#f92672">in</span> df<span style="color:#f92672">.</span>isna()<span style="color:#f92672">.</span>sum()<span style="color:#f92672">.</span>items() <span style="color:#66d9ef">if</span> n},
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;sample&#34;</span>: json<span style="color:#f92672">.</span>loads(df<span style="color:#f92672">.</span>head(sample_rows)<span style="color:#f92672">.</span>to_json(orient<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;records&#34;</span>, date_format<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;iso&#34;</span>)),
+</span></span><span style="display:flex;"><span>    }
+</span></span></code></pre></div><p>Kolonnenavn, typer, null-tellinger og en håndfull rader er det en person trenger for å skrive en <code>groupby</code>. Modellen trenger det samme.</p>
+<h3 id="produsent--og-beregningsverktøy">Produsent- og beregningsverktøy</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> fastmcp <span style="color:#f92672">import</span> FastMCP, Context
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>mcp <span style="color:#f92672">=</span> FastMCP(<span style="color:#e6db74">&#34;data-sandbox&#34;</span>)
+</span></span><span style="display:flex;"><span>store <span style="color:#f92672">=</span> ArtifactStore()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">owner_of</span>(ctx: Context) <span style="color:#f92672">-&gt;</span> str:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">...</span>  <span style="color:#75715e"># løs den autentiserte anroperen fra ditt auth-lag</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@mcp.tool</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">async</span> <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">fetch_sales</span>(since: str, ctx: Context) <span style="color:#f92672">-&gt;</span> dict:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Last inn salg siden en dato i et server-side artefakt.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Returnerer en dataRef med skjema og liten prøve, IKKE radene.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Analyser dataene med run_python.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    df <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> query_sales(since<span style="color:#f92672">=</span>since)  <span style="color:#75715e"># ditt referansesystem, under anroperens tillatelser</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> describe(store<span style="color:#f92672">.</span>put(owner_of(ctx), df), df)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@mcp.tool</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">async</span> <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">run_python</span>(code: str, inputs: dict[str, str], ctx: Context) <span style="color:#f92672">-&gt;</span> dict:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Kjør Python i sandkassen. `inputs` mapper variabelnavn til dataRefs;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    hver ankommer som en pandas DataFrame. Lagre DataFrames i `outputs[name]`
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    for å beholde dem som nye artefakter. Tildel en LITEN JSON-verdi til `result`.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    owner <span style="color:#f92672">=</span> owner_of(ctx)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">with</span> tempfile<span style="color:#f92672">.</span>TemporaryDirectory() <span style="color:#66d9ef">as</span> run:
+</span></span><span style="display:flex;"><span>        in_dir, out_dir <span style="color:#f92672">=</span> Path(run, <span style="color:#e6db74">&#34;in&#34;</span>), Path(run, <span style="color:#e6db74">&#34;out&#34;</span>)
+</span></span><span style="display:flex;"><span>        in_dir<span style="color:#f92672">.</span>mkdir()
+</span></span><span style="display:flex;"><span>        out_dir<span style="color:#f92672">.</span>mkdir()
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> name, ref <span style="color:#f92672">in</span> inputs<span style="color:#f92672">.</span>items():
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> name<span style="color:#f92672">.</span>isidentifier():
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">ValueError</span>(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;input name </span><span style="color:#e6db74">{</span>name<span style="color:#e6db74">!r}</span><span style="color:#e6db74"> must be a Python identifier&#34;</span>)
+</span></span><span style="display:flex;"><span>            store<span style="color:#f92672">.</span>get(owner, ref)<span style="color:#f92672">.</span>to_parquet(in_dir <span style="color:#f92672">/</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>name<span style="color:#e6db74">}</span><span style="color:#e6db74">.parquet&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        res <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> execute_sandboxed(code, in_dir, out_dir)  <span style="color:#75715e"># sandkassen fra del en</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        new <span style="color:#f92672">=</span> {p<span style="color:#f92672">.</span>stem: pd<span style="color:#f92672">.</span>read_parquet(p) <span style="color:#66d9ef">for</span> p <span style="color:#f92672">in</span> out_dir<span style="color:#f92672">.</span>glob(<span style="color:#e6db74">&#34;*.parquet&#34;</span>)}
+</span></span><span style="display:flex;"><span>        outputs <span style="color:#f92672">=</span> {name: describe(store<span style="color:#f92672">.</span>put(owner, df), df, sample_rows<span style="color:#f92672">=</span><span style="color:#ae81ff">3</span>) <span style="color:#66d9ef">for</span> name, df <span style="color:#f92672">in</span> new<span style="color:#f92672">.</span>items()}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> {<span style="color:#e6db74">&#34;ok&#34;</span>: res<span style="color:#f92672">.</span>ok, <span style="color:#e6db74">&#34;result&#34;</span>: cap_json(res<span style="color:#f92672">.</span>result), <span style="color:#e6db74">&#34;stdout&#34;</span>: truncate(res<span style="color:#f92672">.</span>stdout),
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;error&#34;</span>: res<span style="color:#f92672">.</span>error, <span style="color:#e6db74">&#34;outputs&#34;</span>: outputs}
+</span></span></code></pre></div><p>Inne i sandkassen laster en kort prelude hver <code>in/*.parquet</code> inn i en global variabel og oppretter en tom <code>outputs</code> dict. En epilog skriver <code>outputs</code> til <code>out/</code> og serialiserer <code>result</code>. Sandkassen har fortsatt ingen nettverk og kan bare se sin egen kjørekatalog, så dataene kan ikke lekke ut via skriptet enten. (Hvis din runtime ikke har <code>pyarrow</code>, fungerer CSV også. Du taper bare kolonnetyper.)</p>
+<h2 id="hvordan-transkripsjonen-ser-ut">Hvordan transkripsjonen ser ut</h2>
+<pre tabindex="0"><code>user:  Hvilke fem produktlinjer tapte mest inntekter kvartal over kvartal?
+
+agent -&gt; fetch_sales(since=&#34;2025-01-01&#34;)
+      &lt;- {dataRef: &#34;data_x7Kq...&#34;, rows: 48210, columns: {...}, sample: [5 rows]}
+
+agent -&gt; run_python(inputs={&#34;sales&#34;: &#34;data_x7Kq...&#34;}, code=&#34;&#34;&#34;
+           q = sales.assign(q=sales.date.dt.to_period(&#34;Q&#34;))
+           pivot = q.pivot_table(index=&#34;line&#34;, columns=&#34;q&#34;, values=&#34;revenue&#34;, aggfunc=&#34;sum&#34;)
+           delta = (pivot.iloc[:, -1] - pivot.iloc[:, -2]).sort_values()
+           outputs[&#34;qoq&#34;] = delta.rename(&#34;delta&#34;).reset_index()
+           result = delta.head(5).round(2).to_dict()
+         &#34;&#34;&#34;)
+      &lt;- {result: {&#34;Line A&#34;: -182340.5, ...}, outputs: {&#34;qoq&#34;: {dataRef: &#34;data_Pm2...&#34;, rows: 312}}}
+
+agent: De fem største tapene var ...
+
+... flere turer senere ...
+
+user:  Lag diagram over alle.
+agent -&gt; render_chart(dataRef=&#34;data_Pm2...&#34;, x=&#34;line&#34;, y=&#34;delta&#34;, kind=&#34;bar&#34;)
+</code></pre><p>48 210 rader var involvert. Omtrent to kilobyte nådde transkripsjonen. Svaret er nøyaktig fordi pandas beregnet det, ikke modellen.</p>
+<h2 id="artefakter-over-steg-og-turer">Artefakter over steg og turer</h2>
+<p>Fordi en referanse er en kort streng, flyter den gjennom samtalen som enhver annen verdi:</p>
+<ul>
+<li><strong>Kjede sammen verktøykall.</strong> Én <code>run_python</code>-kalls <code>outputs</code> blir neste kalls <code>inputs</code>. En flertrinns analyse (rydd, join, aggreger, rank) er en kjede av referanser. Mellomtabeller passerer aldri gjennom konteksten.</li>
+<li><strong>Senere turer.</strong> Referansen fra tur 2 er fortsatt i transkripsjonen på tur 9. &ldquo;Del nå det ned etter region&rdquo; gjenbruker det lagrede artefakket. Ingenting hentes på nytt og dataene limes ikke inn på nytt.</li>
+<li><strong>Utløp er en del av designet.</strong> TTL holder lagret begrenset. En utløpt referanse returnerer en feil som forteller agenten å hente på nytt, så en gammel håndtak feiler rent i stedet for å stille returnere gamle data.</li>
+</ul>
+<p>Si til agenten om dette i instruksjonene: <em>aldri be om rå rader for å svare på et spørsmål; hent inn i et artefakt, beregn med run_python, og diagrammer etter dataRef.</em></p>
+<h2 id="regler-som-holder">Regler som holder</h2>
+<ul>
+<li><strong>Returner dataens form, ikke innholdet.</strong> Skjema, radtelling, null-tellinger og noen prøverader. Gjør prøvestørrelse konfigurerbar, og sett den til null for sensitive datasett.</li>
+<li><strong>Hold alt som går tilbake til modellen lite, og tving det.</strong> Kapp størrelsen på <code>result</code> og trunker <code>stdout</code>. Ellers sender et <code>print(df)</code> hele tabellen tilbake til modellen.</li>
+<li><strong>Hver referanse tilhører én eier.</strong> Bruk tilfeldige ID-er og sjekk eier på hver lesing. En referanse er ikke en evne.</li>
+<li><strong>Produsenter beholder kildesystemets regler.</strong> Artefaktet inneholder nøyaktig det anroperen tillot å hente: samme autorisasjon, samme radbegrensninger.</li>
+<li><strong>Begrens lagret.</strong> Byte-tak per artefakt, en TTL, og eier-spesifikke oppslag. Det holder arbeidsdata en stund. Det er ikke et datalager.</li>
+<li><strong>La hvert visningsoverflate ta referanser.</strong> Diagrammer, tabeller og eksport leser fra lagret, så &ldquo;vis meg&rdquo;-steget trykker ikke rader gjennom modellen enten.</li>
+</ul>
+<h2 id="de-ærlige-avveiningene">De ærlige avveiningene</h2>
+<p>Denne tilnærmingen <strong>reduserer</strong> eksponering. Den <strong>eliminerer</strong> den ikke. Prøverader og aggreger er fortsatt data. En gruppe på én er en enkel post, og en bestemt prompt kan fortsatt be agenten skrive ut rader innenfor utdata-taket. Behandl resultat-taket og prøvestørrelse som policy-innstillinger, og behold kildesystemets autorisasjon som den ekte grensen.</p>
+<p>Modellen kan heller ikke se dataene direkte lenger. En fem-raders prøve kan være misvisende: oddverdier, blandete enheter, en kolonne som er 90% null. Et billig <code>describe_data(dataRef)</code>-verktøy som returnerer sammendragsstatistikk på forespørsel løser mesteparten av det uten å hente inn dumpen.</p>
+<h2 id="oppsummering">Oppsummering</h2>
+<p>Sandkassen fra del en gjorde kjøring av agentkode trygg. Dataartefakter gjør det verdt å kjøre. Modellen planlegger og skriver kode, Python gjør aritmetikken, og dataene blir i ditt system. Transkripsjonen ender opp med å holde spørsmålet, koden og svaret: en reproduserbar opptegnelse av analysen som inneholder ingen av dataene den kjørte på.</p>
+
+        </p>
+        
+        <div class="post-comments">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "lynxline" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+		<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+		<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+	
+        </div>
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

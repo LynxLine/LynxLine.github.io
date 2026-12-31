@@ -22,19 +22,19 @@
     
 
     
-    <title>Lab 1, Compiler</title>
+    <title>Lab 1, Kompilator</title>
     <meta name="description" content="">
     <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/no/posts/lab-1-compiler/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Lab 1, Compiler">
+    <meta property="og:title" content="Lab 1, Kompilator">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Lab 1, Compiler">
+    <meta name="twitter:title" content="Lab 1, Kompilator">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/no/posts/lab-1-compiler/">
     <meta property="twitter:url" content="https://lynxline.com/no/posts/lab-1-compiler/">
@@ -233,7 +233,7 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Lab 1, Compiler</h1>
+        <h1>Lab 1, Kompilator</h1>
         <small role="doc-subtitle"></small>
         <p class="post-date">16.11.2012
         
@@ -254,8 +254,37 @@
 
     <div class="post-content">
         <p>
-            <p>La oss starte med verktøyene vi trenger for å bygge OS-en for ARM. Først kloner vi det offisielle Inferno OS-repositoriet</p>
-
+            <p>La oss starte med verktøyene vi trenger for å bygge OS-en for ARM. Først kloner vi offisielt Inferno OS-repositoriet:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#75715e"># git clone https://github.com/inferno-os/inferno-os</span>
+</span></span></code></pre></div><p>Hva trenger vi videre? ARM cross-compiler, linker, osv. La oss kompilere Inferno med Mac som host (vi er på Mac nå, så vi får en hosted Inferno for Mac som resultat):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#75715e"># cd inferno-os/</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#75715e"># INF_ROOT=`pwd` perl -i -pe &#39;s/^ROOT=.*/ROOT=$ENV{INF_ROOT}/m&#39; mkconfig</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span><span style="color:#75715e"># perl -i -pe &#39;s/^SYSHOST=.*/SYSHOST=MacOSX/m&#39; mkconfig</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span><span style="color:#75715e"># perl -i -pe &#39;s/^OBJTYPE=.*/OBJTYPE=386/m&#39; mkconfig</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span><span style="color:#75715e"># sh makemk.sh</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span><span style="color:#75715e"># PATH=`pwd`/MacOSX/386/bin:$PATH mk nuke</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span><span style="color:#75715e"># PATH=`pwd`/MacOSX/386/bin:$PATH mk install</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>… vent litt …
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span><span style="color:#75715e"># ls MacOSX/386/bin/</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>0a         2l         8l         iar        ksize      ms2        tc
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>0c         5a         acid       idea       kstrip     ndate      va
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>0l         5c         asm        inm        limbo      qa         vc
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>0l         5c         asm        inm        limbo      qa         vc
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>1a         5coff      c2l        iyacc      md5sum     qc         vl
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>1c         5cv        data2c     ka         mk         ql
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>1l         5l         data2s     kc         mk.save    sqz
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>2a         8a         emu        kl         mkext      srclist
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>2c         8c         ftl        kprof      mkppcimage styxtest
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span><span style="color:#75715e">#</span>
+</span></span></code></pre></div><p>Bra! Nå har vi alle nødvendige kryssplattform-verktøy for å bygge Inferno OS for ARM. 5c er C-kompilatoren, 5a er ARM-assembleren, 5l er ARM-linkeren. La oss sjekke hvilken ARM-assembler som genereres:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#75715e"># export PATH=`pwd`/MacOSX/386/bin:$PATH </span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span><span style="color:#75715e"># echo &#34;int main() { return 123; }&#34; &gt;tmp.c &amp;&amp; 5c -S tmp.c &amp;&amp; rm tmp.c</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>	TEXT	main+0<span style="color:#f92672">(</span>SB<span style="color:#f92672">)</span>,0,$0
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span>	MOVW	$123,R0
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>	RET	,
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span>	RET	,
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7</span><span>	END	,
+</span></span></code></pre></div>
         </p>
         
         

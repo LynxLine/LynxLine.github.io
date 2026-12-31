@@ -35,6 +35,13 @@
 				<description>&lt;p&gt;ARM向けにOSをビルドするために必要なツールから始めましょう。まず、公式のInferno OSリポジトリをクローンします&lt;/p&gt;</description>
 			</item>
 			<item>
+				<title>Lab 3, R-Pi起動プロセス</title>
+				<link>https://lynxline.com/ja/posts/lab-3-r-pi-booting-process/</link>
+				<pubDate>Fri, 16 Nov 2012 21:18:41 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/lab-3-r-pi-booting-process/</guid>
+				<description>&lt;p&gt;Raspberry PiでのInferno OSの起動プロセスについて。GPUファームウェアの読み込みからARMカーネルの起動まで、各段階を解説します。&lt;/p&gt;</description>
+			</item>
+			<item>
 				<title>Porting Inferno OS to Raspberry Pi</title>
 				<link>https://lynxline.com/ja/posts/porting-inferno-os-to-raspberry-pi/</link>
 				<pubDate>Fri, 16 Nov 2012 12:00:00 +0200</pubDate>

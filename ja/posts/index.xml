@@ -70,11 +70,130 @@
 				<description>&lt;p&gt;AI アシスタントには共通の癖があります。聞いたことに答える前に、三段落ぶんの前置きが入るのです。「調べてみますね……ついでに触れておくと……見つかった内容をまとめると……」。肝心の答えが出てくる頃には、何を聞いたのか忘れています。&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/ayghri/i-have-adhd&#34;&gt;ayghri/i-have-adhd&lt;/a&gt; は、この振る舞いをオフにする Claude Code のスキルです。有効にすると、モデルの話し方がこう変わります。&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;答え、または次にやることが必ず最初に来る&lt;/li&gt;&#xA;&lt;li&gt;複数ステップの作業は番号付きで、1 ステップにつき 1 つの具体的な行動&lt;/li&gt;&#xA;&lt;li&gt;前置き、振り返り、締めのまとめはなし&lt;/li&gt;&#xA;&lt;li&gt;進捗はターンをまたいで引き継がれ、毎回リセットされない&lt;/li&gt;&#xA;&lt;li&gt;所要時間は「すぐに」「まもなく」ではなく具体的に示す&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;もともとは ADHD のアクセシビリティ向けに作られたものですが、要点を埋もれさせないツールが欲しいだけの人たちにも広まり、インストール数は数千に達しています。結局、冗長な文章を読み進められる我慢の限界は、誰でも似たようなものなのでしょう。&lt;/p&gt;&#xA;&lt;p&gt;インストールはコマンド 2 つです。&lt;/p&gt;&#xA;&lt;pre&gt;&lt;code&gt;claude plugin marketplace add ayghri/i-have-adhd&#xA;claude plugin install i-have-adhd@i-have-adhd&#xA;&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;p&gt;あとはセッションごとに一度 &lt;code&gt;/i-have-adhd&lt;/code&gt; を実行すれば、その会話の間ずっと有効になります。&lt;/p&gt;</description>
 			</item>
 			<item>
+				<title>dossrvの問題</title>
+				<link>https://lynxline.com/ja/posts/problem-with-dossrv/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/problem-with-dossrv/</guid>
+				<description>&lt;p&gt;dossrv（DOSファイルシステムサーバー）に関する既知の問題について。ファイル名の大文字小文字の扱い、長いファイル名のサポート、フラッシュメモリでの書き込み性能などの課題があります。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno Raspberry Pi イメージ Alpha リリース1</title>
+				<link>https://lynxline.com/ja/posts/inferno-raspberry-pi-image-alpha-release1/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-raspberry-pi-image-alpha-release1/</guid>
+				<description>&lt;p&gt;Raspberry Pi向けInferno OSの最初のAlphaイメージをリリースします。Google CodeからGitHubへの移行に伴い、&lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;こちら&lt;/a&gt;で利用可能になりました。&lt;/p&gt;&#xA;&lt;p&gt;このAlphaリリースには以下が含まれます：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Raspberry Pi Model B/B+向けのブート可能なSDカードイメージ&lt;/li&gt;&#xA;&lt;li&gt;ネイティブARMポート（ホスト型ではありません）&lt;/li&gt;&#xA;&lt;li&gt;基本的なドライバ（フレームバッファ、SDカード、UART、USB）&lt;/li&gt;&#xA;&lt;li&gt;Limboアプリケーション開発環境&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;既知の問題：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;ネットワークドライバはまだ実装されていません&lt;/li&gt;&#xA;&lt;li&gt;USBキーボード/マウスのサポートは実験的です&lt;/li&gt;&#xA;&lt;li&gt;オーディオは未サポート&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;インストール手順と既知の問題の完全なリストはGitHubリポジトリをご覧ください。フィードバックとパッチを歓迎します！&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno RPI 0.3 リリース</title>
+				<link>https://lynxline.com/ja/posts/inferno-rpi-0-3-release/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-rpi-0-3-release/</guid>
+				<description>&lt;p&gt;Inferno Raspberry Pi 0.3をリリースします。主な変更点：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;ネットワークスタックの初期実装（smc91xドライバ）&lt;/li&gt;&#xA;&lt;li&gt;USBホストコントローラサポートの改善&lt;/li&gt;&#xA;&lt;li&gt;SDカードドライバの安定性向上&lt;/li&gt;&#xA;&lt;li&gt;Limboコンパイラのバグ修正&lt;/li&gt;&#xA;&lt;li&gt;カーネルのメモリ管理改善&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;詳細とダウンロードは&lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;で。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno RPI 0.4 リリース</title>
+				<link>https://lynxline.com/ja/posts/inferno-rpi-0-4-release/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-rpi-0-4-release/</guid>
+				<description>&lt;p&gt;Inferno Raspberry Pi 0.4をリリースします。主な変更点：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;USBキーボード/マウスドライバの追加&lt;/li&gt;&#xA;&lt;li&gt;フレームバッファコンソールの改善&lt;/li&gt;&#xA;&lt;li&gt;タイマー割り込み処理の修正&lt;/li&gt;&#xA;&lt;li&gt;ファイルシステム（KFS）の安定性向上&lt;/li&gt;&#xA;&lt;li&gt;新しいLimboライブラリの追加&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;詳細とダウンロードは&lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;で。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno RPI 0.5 リリース</title>
+				<link>https://lynxline.com/ja/posts/inferno-rpi-0-5-release/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-rpi-0-5-release/</guid>
+				<description>&lt;p&gt;Inferno Raspberry Pi 0.5をリリースします。主な変更点：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;イーサネットドライバ（smsc951x）の追加&lt;/li&gt;&#xA;&lt;li&gt;USBマスストレージドライバの追加&lt;/li&gt;&#xA;&lt;li&gt;GPIOドライバの初期実装&lt;/li&gt;&#xA;&lt;li&gt;起動時間の大幅な短縮&lt;/li&gt;&#xA;&lt;li&gt;メモリ使用量の最適化&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;詳細とダウンロードは&lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;で。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno RPI 0.6 リリース</title>
+				<link>https://lynxline.com/ja/posts/inferno-rpi-0-6-release/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-rpi-0-6-release/</guid>
+				<description>&lt;p&gt;Inferno Raspberry Pi 0.6をリリースします。主な変更点：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;WiFiドライバ（brcmfmac）の初期サポート&lt;/li&gt;&#xA;&lt;li&gt;オーディオドライバ（BCM2835）の初期実装&lt;/li&gt;&#xA;&lt;li&gt;起動スクリプトシステムの改善&lt;/li&gt;&#xA;&lt;li&gt;カーネルパニック時のデバッグ情報出力&lt;/li&gt;&#xA;&lt;li&gt;Limboランタイムのパフォーマンス向上&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;詳細とダウンロードは&lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;で。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno-Rpi DOSパーティションからの起動</title>
+				<link>https://lynxline.com/ja/posts/inferno-rpi-boot-from-dos-partition/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-rpi-boot-from-dos-partition/</guid>
+				<description>&lt;p&gt;Inferno Raspberry PiをDOSパーティションから起動できるようになりました。これにより、NOOBSや他のマルチブートローダーとの共存が可能になります。&lt;/p&gt;&#xA;&lt;p&gt;変更点：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;MBRパーティションテーブルのサポート&lt;/li&gt;&#xA;&lt;li&gt;DOS/FAT32パーティションからの起動サポート&lt;/li&gt;&#xA;&lt;li&gt;config.txtによる起動パラメータ設定&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;詳細とダウンロードは&lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;で。&lt;/p&gt;</description>
+			</item>
+			<item>
 				<title>Inferno-Rpi: プロジェクト移転</title>
 				<link>https://lynxline.com/ja/posts/inferno-rpi-project-moved/</link>
 				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
 				<guid>https://lynxline.com/ja/posts/inferno-rpi-project-moved/</guid>
 				<description>&lt;p&gt;Google Code の閉鎖により、プロジェクトは以下に移転しました： &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno-RPIラボに関する小さなニュース</title>
+				<link>https://lynxline.com/ja/posts/small-news-about-inferno-rpi-labs/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/small-news-about-inferno-rpi-labs/</guid>
+				<description>&lt;p&gt;Inferno-RPIラボプロジェクトに関する小さな更新です。最近の変更と今後の予定についてお知らせします。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>JIT無効</title>
+				<link>https://lynxline.com/ja/posts/jit-is-off/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/jit-is-off/</guid>
+				<description>&lt;p&gt;JITコンパイラを無効にした場合のInferno OSの動作について。JITを無効にすると、起動時間が長くなりますが、デバッグが容易になり、メモリ使用量が減少します。開発時にはJIT無効が推奨されます。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>JIT有効</title>
+				<link>https://lynxline.com/ja/posts/jit-is-on/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/jit-is-on/</guid>
+				<description>&lt;p&gt;JITコンパイラを有効にした場合のInferno OSの動作について。JITを有効にすると、実行速度が大幅に向上しますが、メモリ使用量が増加し、デバッグが困難になります。本番環境ではJIT有効が推奨されます。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>ユーザーインターフェースについて考える</title>
+				<link>https://lynxline.com/ja/posts/thinking-about-user-interfaces/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/thinking-about-user-interfaces/</guid>
+				<description>&lt;p&gt;ユーザーインターフェースの設計について考える。Inferno OSのStyxプロトコルとファイルシステムベースのUIアプローチから学べること。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>ユーザーインターフェースについて考える その2</title>
+				<link>https://lynxline.com/ja/posts/thinking-about-user-interfaces-part-2/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/thinking-about-user-interfaces-part-2/</guid>
+				<description>&lt;p&gt;ユーザーインターフェースの設計について考えるシリーズ第2弾。声認識とジェスチャー操作の統合について考えます。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>ユーザーインターフェースについて考える その3</title>
+				<link>https://lynxline.com/ja/posts/thinking-about-user-interfaces-part-3/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/thinking-about-user-interfaces-part-3/</guid>
+				<description>&lt;p&gt;ユーザーインターフェースの設計について考えるシリーズ第3弾。AR/VRインターフェースの可能性について考えます。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>パフォーマンスループ 2</title>
+				<link>https://lynxline.com/ja/posts/performance-loop-2/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/performance-loop-2/</guid>
+				<description>&lt;p&gt;パフォーマンス測定ループの第2弾。前回の測定結果を受けて、JITコンパイラの有無による性能差を詳細に測定しました。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>パフォーマンスループ 3</title>
+				<link>https://lynxline.com/ja/posts/performance-loop-3/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/performance-loop-3/</guid>
+				<description>&lt;p&gt;パフォーマンス測定ループの第3弾。メモリ割り当てパターンとGCの影響を測定しました。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>パフォーマンスループ 4: 解決策</title>
+				<link>https://lynxline.com/ja/posts/performance-loop-4-solution/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/performance-loop-4-solution/</guid>
+				<description>&lt;p&gt;パフォーマンス測定ループ第4弾：解決策編。前回までの測定で判明したボトルネックに対する解決策を実装し、その効果を検証しました。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>間違ったメモリプールサイズ: 愚かなミス</title>
+				<link>https://lynxline.com/ja/posts/wrong-size-of-memory-pools-dumb/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/wrong-size-of-memory-pools-dumb/</guid>
+				<description>&lt;p&gt;メモリプールのサイズを間違えて設定してしまった愚かなミスについて。設定ファイルの単位（KB vs バイト）を間違えると、メモリ不足やカーネルパニックの原因になります。設定値の単位を必ず確認しましょう。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Labs: Porting Inferno OS to Raspberry Pi</title>
@@ -96,6 +215,13 @@
 				<pubDate>Fri, 16 Nov 2012 21:18:41 +0200</pubDate>
 				<guid>https://lynxline.com/ja/posts/lab-1-compiler/</guid>
 				<description>&lt;p&gt;ARM向けにOSをビルドするために必要なツールから始めましょう。まず、公式のInferno OSリポジトリをクローンします&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 3, R-Pi起動プロセス</title>
+				<link>https://lynxline.com/ja/posts/lab-3-r-pi-booting-process/</link>
+				<pubDate>Fri, 16 Nov 2012 21:18:41 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/lab-3-r-pi-booting-process/</guid>
+				<description>&lt;p&gt;Raspberry PiでのInferno OSの起動プロセスについて。GPUファームウェアの読み込みからARMカーネルの起動まで、各段階を解説します。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Porting Inferno OS to Raspberry Pi</title>

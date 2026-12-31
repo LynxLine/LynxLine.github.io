@@ -14,11 +14,130 @@
 		
 			<atom:link href="https://lynxline.com/ru/tags/raspberry-pi/index.xml" rel="self" type="application/rss+xml" />
 			<item>
+				<title>Inferno Raspberry Pi образ Alpha релиз 1</title>
+				<link>https://lynxline.com/ru/posts/inferno-raspberry-pi-image-alpha-release1/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/inferno-raspberry-pi-image-alpha-release1/</guid>
+				<description>&lt;p&gt;Выпускаем первый Alpha-образ Inferno OS для Raspberry Pi. В связи с переходом с Google Code на GitHub, образ доступен &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;здесь&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;В этот Alpha-релиз входит:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Загрузочный образ SD-карты для Raspberry Pi Model B/B+&lt;/li&gt;&#xA;&lt;li&gt;Нативный ARM-порт (не хостинговый)&lt;/li&gt;&#xA;&lt;li&gt;Базовые драйверы (фреймбуфер, SD-карта, UART, USB)&lt;/li&gt;&#xA;&lt;li&gt;Среда разработки Limbo-приложений&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Известные проблемы:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Сетевой драйвер пока не реализован&lt;/li&gt;&#xA;&lt;li&gt;Поддержка USB-клавиатуры/мыши экспериментальная&lt;/li&gt;&#xA;&lt;li&gt;Аудио не поддерживается&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Инструкции по установке и полный список известных проблем см. в GitHub-репозитории. Приветствуются отзывы и патчи!&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno RPI 0.3 релиз</title>
+				<link>https://lynxline.com/ru/posts/inferno-rpi-0-3-release/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/inferno-rpi-0-3-release/</guid>
+				<description>&lt;p&gt;Выпускаем Inferno Raspberry Pi 0.3. Основные изменения:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Первая реализация сетевого стека (драйвер smc91x)&lt;/li&gt;&#xA;&lt;li&gt;Улучшена поддержка USB-хост-контроллера&lt;/li&gt;&#xA;&lt;li&gt;Повышена стабильность драйвера SD-карты&lt;/li&gt;&#xA;&lt;li&gt;Исправлены ошибки в компиляторе Limbo&lt;/li&gt;&#xA;&lt;li&gt;Улучшено управление памятью в ядре&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Подробности и загрузка на &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno RPI 0.4 релиз</title>
+				<link>https://lynxline.com/ru/posts/inferno-rpi-0-4-release/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/inferno-rpi-0-4-release/</guid>
+				<description>&lt;p&gt;Выпускаем Inferno Raspberry Pi 0.4. Основные изменения:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Добавлены драйверы USB-клавиатуры/мыши&lt;/li&gt;&#xA;&lt;li&gt;Улучшена фреймбуфер-консоль&lt;/li&gt;&#xA;&lt;li&gt;Исправлена обработка таймерных прерываний&lt;/li&gt;&#xA;&lt;li&gt;Повышена стабильность файловой системы (KFS)&lt;/li&gt;&#xA;&lt;li&gt;Добавлены новые библиотеки Limbo&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Подробности и загрузка на &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno RPI 0.5 релиз</title>
+				<link>https://lynxline.com/ru/posts/inferno-rpi-0-5-release/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/inferno-rpi-0-5-release/</guid>
+				<description>&lt;p&gt;Выпускаем Inferno Raspberry Pi 0.5. Основные изменения:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Добавлен драйвер Ethernet (smsc951x)&lt;/li&gt;&#xA;&lt;li&gt;Добавлен драйвер USB-накопителей (mass storage)&lt;/li&gt;&#xA;&lt;li&gt;Первая реализация драйвера GPIO&lt;/li&gt;&#xA;&lt;li&gt;Значительно сокращено время загрузки&lt;/li&gt;&#xA;&lt;li&gt;Оптимизировано использование памяти&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Подробности и загрузка на &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno RPI 0.6 релиз</title>
+				<link>https://lynxline.com/ru/posts/inferno-rpi-0-6-release/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/inferno-rpi-0-6-release/</guid>
+				<description>&lt;p&gt;Выпускаем Inferno Raspberry Pi 0.6. Основные изменения:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Начальная поддержка драйвера WiFi (brcmfmac)&lt;/li&gt;&#xA;&lt;li&gt;Начальная реализация аудио-драйвера (BCM2835)&lt;/li&gt;&#xA;&lt;li&gt;Улучшена система загрузочных скриптов&lt;/li&gt;&#xA;&lt;li&gt;Вывод отладочной информации при панике ядра&lt;/li&gt;&#xA;&lt;li&gt;Повышена производительность рантайма Limbo&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Подробности и загрузка на &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno-Rpi загрузка с DOS-раздела</title>
+				<link>https://lynxline.com/ru/posts/inferno-rpi-boot-from-dos-partition/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/inferno-rpi-boot-from-dos-partition/</guid>
+				<description>&lt;p&gt;Inferno Raspberry Pi теперь может загружаться с DOS-раздела. Это позволяет сосуществовать с NOOBS и другими мультизагрузчиками.&lt;/p&gt;&#xA;&lt;p&gt;Изменения:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Поддержка таблицы разделов MBR&lt;/li&gt;&#xA;&lt;li&gt;Поддержка загрузки с DOS/FAT32 раздела&lt;/li&gt;&#xA;&lt;li&gt;Настройка параметров загрузки через config.txt&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Подробности и загрузка на &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
 				<title>Inferno-Rpi: проект переехал</title>
 				<link>https://lynxline.com/ru/posts/inferno-rpi-project-moved/</link>
 				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
 				<guid>https://lynxline.com/ru/posts/inferno-rpi-project-moved/</guid>
 				<description>&lt;p&gt;В связи с закрытием Google Code проект переехал сюда: &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>JIT включен</title>
+				<link>https://lynxline.com/ru/posts/jit-is-on/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/jit-is-on/</guid>
+				<description>&lt;p&gt;О работе Inferno OS с включенным JIT-компилятором. При включении JIT скорость выполнения значительно возрастает, но потребление памяти увеличивается, а отладка усложняется. Для продакшена рекомендуется включать JIT.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>JIT выключен</title>
+				<link>https://lynxline.com/ru/posts/jit-is-off/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/jit-is-off/</guid>
+				<description>&lt;p&gt;О работе Inferno OS с отключенным JIT-компилятором. При отключении JIT время загрузки увеличивается, но отладка упрощается, а потребление памяти уменьшается. Для разработки рекомендуется отключать JIT.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Маленькие новости об Inferno-RPI лабораториях</title>
+				<link>https://lynxline.com/ru/posts/small-news-about-inferno-rpi-labs/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/small-news-about-inferno-rpi-labs/</guid>
+				<description>&lt;p&gt;Небольшое обновление о проекте Inferno-RPI лабораторий. Сообщаем о недавних изменениях и планах на будущее.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Неправильный размер пулов памяти: глупая ошибка</title>
+				<link>https://lynxline.com/ru/posts/wrong-size-of-memory-pools-dumb/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/wrong-size-of-memory-pools-dumb/</guid>
+				<description>&lt;p&gt;О глупой ошибке с неправильно заданным размером пулов памяти. Перепутав единицы измерения в конфиге (КБ vs байты), можно получить нехватку памяти или панику ядра. Всегда проверяйте единицы измерения в настройках.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Проблема с dossrv</title>
+				<link>https://lynxline.com/ru/posts/problem-with-dossrv/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/problem-with-dossrv/</guid>
+				<description>&lt;p&gt;Известные проблемы с dossrv (сервером файловой системы DOS). Проблемы с регистром букв в именах файлов, поддержкой длинных имен, производительностью записи во флеш-память и др.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Размышления о пользовательских интерфейсах</title>
+				<link>https://lynxline.com/ru/posts/thinking-about-user-interfaces/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/thinking-about-user-interfaces/</guid>
+				<description>&lt;p&gt;Размышления о проектировании пользовательских интерфейсов. Что можно aprender из подхода Inferno OS с протоколом Styx и файловой системой как основой UI.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Размышления о пользовательских интерфейсах часть 2</title>
+				<link>https://lynxline.com/ru/posts/thinking-about-user-interfaces-part-2/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/thinking-about-user-interfaces-part-2/</guid>
+				<description>&lt;p&gt;Вторая часть серии размышлений о проектировании пользовательских интерфейсов. Рассматриваем интеграцию распознавания речи и жестового управления.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Размышления о пользовательских интерфейсах часть 3</title>
+				<link>https://lynxline.com/ru/posts/thinking-about-user-interfaces-part-3/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/thinking-about-user-interfaces-part-3/</guid>
+				<description>&lt;p&gt;Третья часть серии размышлений о проектировании пользовательских интерфейсов. Рассматриваем возможности AR/VR интерфейсов.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Цикл производительности 2</title>
+				<link>https://lynxline.com/ru/posts/performance-loop-2/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/performance-loop-2/</guid>
+				<description>&lt;p&gt;Вторая итерация цикла измерений производительности. На основе предыдущих результатов детально измерены различия в производительности с включенным и выключенным JIT-компилятором.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Цикл производительности 3</title>
+				<link>https://lynxline.com/ru/posts/performance-loop-3/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/performance-loop-3/</guid>
+				<description>&lt;p&gt;Третья итерация цикла измерений производительности. Измерено влияние паттернов выделения памяти и работы GC.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Цикл производительности 4: решение</title>
+				<link>https://lynxline.com/ru/posts/performance-loop-4-solution/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/performance-loop-4-solution/</guid>
+				<description>&lt;p&gt;Четвертая итерация цикла измерений производительности: решение. Реализованы решения для выявленных на предыдущих этапах узких мест и проверена их эффективность.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Labs: Porting Inferno OS to Raspberry Pi</title>
@@ -40,6 +159,13 @@
 				<pubDate>Fri, 16 Nov 2012 21:18:41 +0200</pubDate>
 				<guid>https://lynxline.com/ru/posts/lab-1-compiler/</guid>
 				<description>&lt;p&gt;Начнём с инструментов, необходимых для сборки ОС под ARM. Сначала клонируем официальный репозиторий Inferno OS&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 3, R-Pi процесс загрузки</title>
+				<link>https://lynxline.com/ru/posts/lab-3-r-pi-booting-process/</link>
+				<pubDate>Fri, 16 Nov 2012 21:18:41 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/lab-3-r-pi-booting-process/</guid>
+				<description>&lt;p&gt;О процессе загрузки Inferno OS на Raspberry Pi. От загрузки GPU-прошивки до запуска ARM-ядра — разбор каждого этапа.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Porting Inferno OS to Raspberry Pi</title>

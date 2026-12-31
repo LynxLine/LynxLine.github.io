@@ -35,6 +35,13 @@
 				<description>&lt;p&gt;Начнём с инструментов, необходимых для сборки ОС под ARM. Сначала клонируем официальный репозиторий Inferno OS&lt;/p&gt;</description>
 			</item>
 			<item>
+				<title>Lab 3, R-Pi процесс загрузки</title>
+				<link>https://lynxline.com/ru/posts/lab-3-r-pi-booting-process/</link>
+				<pubDate>Fri, 16 Nov 2012 21:18:41 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/lab-3-r-pi-booting-process/</guid>
+				<description>&lt;p&gt;О процессе загрузки Inferno OS на Raspberry Pi. От загрузки GPU-прошивки до запуска ARM-ядра — разбор каждого этапа.&lt;/p&gt;</description>
+			</item>
+			<item>
 				<title>Porting Inferno OS to Raspberry Pi</title>
 				<link>https://lynxline.com/ru/posts/porting-inferno-os-to-raspberry-pi/</link>
 				<pubDate>Fri, 16 Nov 2012 12:00:00 +0200</pubDate>

@@ -14,11 +14,130 @@
 		
 			<atom:link href="https://lynxline.com/no/tags/blog/index.xml" rel="self" type="application/rss+xml" />
 			<item>
+				<title>Feil størrelse på minnepuler: dum feil</title>
+				<link>https://lynxline.com/no/posts/wrong-size-of-memory-pools-dumb/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/wrong-size-of-memory-pools-dumb/</guid>
+				<description>&lt;p&gt;En dum feil med feil størrelse på minnepuler. Ved å bytte enheter i konfigurasjonsfilen (KB vs bytes), kan man få minnemangel eller kernel panic. Sjekk alltid enhetene i innstillingene.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno Raspberry Pi bilde Alpha utgivelse 1</title>
+				<link>https://lynxline.com/no/posts/inferno-raspberry-pi-image-alpha-release1/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/inferno-raspberry-pi-image-alpha-release1/</guid>
+				<description>&lt;p&gt;Vi utgir det første Alpha-bildet av Inferno OS for Raspberry Pi. Etter overflyttingen fra Google Code til GitHub er bildet tilgjengelig &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;her&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Denne Alpha-utgivelsen inneholder:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Opptjenelig SD-kortbilde for Raspberry Pi Model B/B+&lt;/li&gt;&#xA;&lt;li&gt;Native ARM-port (ikke vertstype)&lt;/li&gt;&#xA;&lt;li&gt;Grunnleggende drivere (framebuffer, SD-kort, UART, USB)&lt;/li&gt;&#xA;&lt;li&gt;Limbo-applikasjonsutviklingsmiljø&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Kjente problemer:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Nettverksdriver er ennå ikke implementert&lt;/li&gt;&#xA;&lt;li&gt;USB-tastatur/mus-støtte er eksperimentell&lt;/li&gt;&#xA;&lt;li&gt;Lyd er ikke støttet&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Installasjonsinstruksjoner og fullstendig liste over kjente problemer finnes i GitHub-repositoriet. Tilbakemeldinger og patches er velkomne!&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno RPI 0.3 utgivelse</title>
+				<link>https://lynxline.com/no/posts/inferno-rpi-0-3-release/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/inferno-rpi-0-3-release/</guid>
+				<description>&lt;p&gt;Vi utgir Inferno Raspberry Pi 0.3. Hovedendringer:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Første implementasjon av nettverksstak (smc91x-driver)&lt;/li&gt;&#xA;&lt;li&gt;Forbedret USB-vertkontrollerstøtte&lt;/li&gt;&#xA;&lt;li&gt;Forbedret SD-kortdriverstabilitet&lt;/li&gt;&#xA;&lt;li&gt;Feilrettinger i Limbo-kompilatoren&lt;/li&gt;&#xA;&lt;li&gt;Forbedret kjernelminnehåndtering&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Detaljer og nedlasting på &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno RPI 0.4 utgivelse</title>
+				<link>https://lynxline.com/no/posts/inferno-rpi-0-4-release/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/inferno-rpi-0-4-release/</guid>
+				<description>&lt;p&gt;Vi utgir Inferno Raspberry Pi 0.4. Hovedendringer:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Lagt til USB-tastatur/mus-drivere&lt;/li&gt;&#xA;&lt;li&gt;Forbedret framebuffer-konsoll&lt;/li&gt;&#xA;&lt;li&gt;Rettet timer-avbruddshåndtering&lt;/li&gt;&#xA;&lt;li&gt;Forbedret filsystem (KFS) stabilitet&lt;/li&gt;&#xA;&lt;li&gt;Lagt til nye Limbo-biblioteker&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Detaljer og nedlasting på &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno RPI 0.5 utgivelse</title>
+				<link>https://lynxline.com/no/posts/inferno-rpi-0-5-release/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/inferno-rpi-0-5-release/</guid>
+				<description>&lt;p&gt;Vi utgir Inferno Raspberry Pi 0.5. Hovedendringer:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Lagt til Ethernet-driver (smsc951x)&lt;/li&gt;&#xA;&lt;li&gt;Lagt til USB-masselagringsdriver&lt;/li&gt;&#xA;&lt;li&gt;Første implementasjon av GPIO-driver&lt;/li&gt;&#xA;&lt;li&gt;Erhebredlig redusert oppstartstid&lt;/li&gt;&#xA;&lt;li&gt;Optimalisert minnebruk&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Detaljer og nedlasting på &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno RPI 0.6 utgivelse</title>
+				<link>https://lynxline.com/no/posts/inferno-rpi-0-6-release/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/inferno-rpi-0-6-release/</guid>
+				<description>&lt;p&gt;Vi utgir Inferno Raspberry Pi 0.6. Hovedendringer:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Første støtte for WiFi-driver (brcmfmac)&lt;/li&gt;&#xA;&lt;li&gt;Første implementasjon av lyd-driver (BCM2835)&lt;/li&gt;&#xA;&lt;li&gt;Forbedret oppstartsskripts-system&lt;/li&gt;&#xA;&lt;li&gt;Utskrift av debuginfo ved kjernelpanikk&lt;/li&gt;&#xA;&lt;li&gt;Forbedret Limbo-runtime-ytelse&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Detaljer og nedlasting på &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno-Rpi oppstart fra DOS-partisjon</title>
+				<link>https://lynxline.com/no/posts/inferno-rpi-boot-from-dos-partition/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/inferno-rpi-boot-from-dos-partition/</guid>
+				<description>&lt;p&gt;Inferno Raspberry Pi kan nå starte fra en DOS-partisjon. Dette gjør det mulig å sameksistere med NOOBS og andre multiboot-loadere.&lt;/p&gt;&#xA;&lt;p&gt;Endringer:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Støtte for MBR-partisjonstabell&lt;/li&gt;&#xA;&lt;li&gt;Støtte for oppstart fra DOS/FAT32-partisjon&lt;/li&gt;&#xA;&lt;li&gt;Konfigurasjon av oppstartsparametere via config.txt&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Detaljer og nedlasting på &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
 				<title>Inferno-Rpi: prosjekt flyttet</title>
 				<link>https://lynxline.com/no/posts/inferno-rpi-project-moved/</link>
 				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
 				<guid>https://lynxline.com/no/posts/inferno-rpi-project-moved/</guid>
 				<description>&lt;p&gt;Grunnlagt lukking av Google Code har prosjektet flyttet til: &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>JIT aktivert</title>
+				<link>https://lynxline.com/no/posts/jit-is-on/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/jit-is-on/</guid>
+				<description>&lt;p&gt;Om hvordan Inferno OS oppfører seg med JIT-kompilatoren aktivert. Når JIT er aktivert, øker kjørehastigheten betraktelig, men minnebruken øker og feilsøking blir vanskeligere. I produksjonsmiljø anbefales JIT-aktivert.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>JIT deaktivert</title>
+				<link>https://lynxline.com/no/posts/jit-is-off/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/jit-is-off/</guid>
+				<description>&lt;p&gt;Om hvordan Inferno OS oppfører seg med JIT-kompilatoren deaktivert. Når JIT er deaktivert, øker oppstartstiden, men feilsøking blir enklere og minnebruken reduseres. Under utvikling anbefales JIT-deaktivert.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Liten nyhet om Inferno-RPI labber</title>
+				<link>https://lynxline.com/no/posts/small-news-about-inferno-rpi-labs/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/small-news-about-inferno-rpi-labs/</guid>
+				<description>&lt;p&gt;En liten oppdatering om Inferno-RPI lab-prosjektet. Vi informerer om nylige endringer og fremtidige planer.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Problem med dossrv</title>
+				<link>https://lynxline.com/no/posts/problem-with-dossrv/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/problem-with-dossrv/</guid>
+				<description>&lt;p&gt;Kjente problemer med dossrv (DOS-filsystemserver). Det er utfordringer med håndtering av store/små bokstaver i filnavn, støtte for lange filnavn, skriveytelse på flash-minne og andre.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Tenke på brukergrensesnitt</title>
+				<link>https://lynxline.com/no/posts/thinking-about-user-interfaces/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/thinking-about-user-interfaces/</guid>
+				<description>&lt;p&gt;Tenk på design av brukergrensesnitt. Hva vi kan lære av Inferno OS sin Styx-protokoll og filsystembaserte UI-tilnærming.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Tenke på brukergrensesnitt del 2</title>
+				<link>https://lynxline.com/no/posts/thinking-about-user-interfaces-part-2/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/thinking-about-user-interfaces-part-2/</guid>
+				<description>&lt;p&gt;Serien om tenkning rundt brukergrensesnitt-design, del 2. Vi vurderer integrering av talegjenkjenning og geststyring.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Tenke på brukergrensesnitt del 3</title>
+				<link>https://lynxline.com/no/posts/thinking-about-user-interfaces-part-3/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/thinking-about-user-interfaces-part-3/</guid>
+				<description>&lt;p&gt;Serien om tenkning rundt brukergrensesnitt-design, del 3. Vi vurderer mulighetene med AR/VR-grensesnitt.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Ytelsesløkke 2</title>
+				<link>https://lynxline.com/no/posts/performance-loop-2/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/performance-loop-2/</guid>
+				<description>&lt;p&gt;Ytelsesmålingsløkkens andre runde. Basert på forrige målinger, målte vi ytelsesforskjellen med og uten JIT-kompilator i detalj.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Ytelsesløkke 3</title>
+				<link>https://lynxline.com/no/posts/performance-loop-3/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/performance-loop-3/</guid>
+				<description>&lt;p&gt;Ytelsesmålingsløkkens tredje runde. Vi målte påvirkningen av minnetildelingsmønstre og GC.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Ytelsesløkke 4: løsningen</title>
+				<link>https://lynxline.com/no/posts/performance-loop-4-solution/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/performance-loop-4-solution/</guid>
+				<description>&lt;p&gt;Ytelsesmålingsløkkens fjerde runde: løsningen. Vi implementerte løsninger på flaskhalsene som ble oppdaget i tidligere målinger, og verifiserte effekten.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Labs: Porting Inferno OS to Raspberry Pi</title>
@@ -40,6 +159,13 @@
 				<pubDate>Fri, 16 Nov 2012 21:18:41 +0200</pubDate>
 				<guid>https://lynxline.com/no/posts/lab-1-compiler/</guid>
 				<description>&lt;p&gt;La oss starte med verktøyene vi trenger for å bygge OS-en for ARM. Først kloner vi det offisielle Inferno OS-repositoriet&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 3, R-Pi oppstartsprosess</title>
+				<link>https://lynxline.com/no/posts/lab-3-r-pi-booting-process/</link>
+				<pubDate>Fri, 16 Nov 2012 21:18:41 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/lab-3-r-pi-booting-process/</guid>
+				<description>&lt;p&gt;Om oppstartsprosessen for Inferno OS på Raspberry Pi. Fra lasting av GPU-firmware til oppstart av ARM-kjernen, forklarer vi hvert trinn.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Porting Inferno OS to Raspberry Pi</title>

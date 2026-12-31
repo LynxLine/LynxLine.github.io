@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="no"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Lab 25, nettverk, del 2</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
+
+    <meta property="og:url" content="https://lynxline.com/no/posts/lab-25-network-part-2/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lab 25, nettverk, del 2">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lab 25, nettverk, del 2">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/no/posts/lab-25-network-part-2/">
+    <meta property="twitter:url" content="https://lynxline.com/no/posts/lab-25-network-part-2/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/no/posts/lab-25-network-part-2/" />
+
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/lab-25-network-part-2/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/lab-25-network-part-2/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/lab-25-network-part-2/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/lab-25-network-part-2/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/lab-25-network-part-2/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/lab-25-network-part-2/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Tjenester </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/no/posts/"><span data-feather='layers'></span> Innlegg </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/no/tags/"><span data-feather='tag'></span> Tagger </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Kontakt </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-25-network-part-2/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-25-network-part-2/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-25-network-part-2/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-25-network-part-2/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-25-network-part-2/" selected>
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Tjenester </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/no/posts/"><span data-feather='layers'></span> Innlegg </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/no/tags/"><span data-feather='tag'></span> Tagger </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Kontakt </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-25-network-part-2/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-25-network-part-2/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-25-network-part-2/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-25-network-part-2/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-25-network-part-2/" selected>
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Lab 25, nettverk, del 2</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">23.02.2014
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/blog">Blog</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/inferno-os">Inferno OS</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/research">Research</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>Etter Lab 24 da vi la ut layoutet, studerte jeg alvorlig måtene å implementere ethernet-driveren på. Og jeg oppdaget at de to implementasjonsmåtene jeg så i forrige lab egentlig konvergerer. Ved å sammenligne med implementasjonen av ethernet-driver i C (<strong>ether.c</strong>, <strong>smsc.c</strong>) er det nok å få koden til å fungere opp til kall av <em>kernelproxy()</em> som bare videresender kontroll til <strong>etherusb.c</strong> — send en &ldquo;bind&rdquo;-kommando til kontrollfilen og videresend som argumenter usb end point-filer for inndata og utdata-strømmer.</p>
+<p>Hvis så, så trenger jeg ikke implementere filserver-støtten for &ldquo;ether&rdquo;-enhet i Limbo, siden <strong>etherusb.c</strong> som vi allerede har klart, tar seg av det (selvfølgelig kom jeg frem til denne enkle løsningen først etter at jeg hadde portet enda mer C-kode til Limbo).</p>
+<p>Jeg tok deler fra Plan 9 <strong>ether.c</strong> og <strong>smsc.c</strong> og begynte å omsette til Limbo, som ikke var så komplisert. Faktisk slå jeg dem sammen i én fil <strong>ethersmsc.b</strong>.</p>
+<p>Da jeg prøvde å starte Raspberry med denne nye ethernet-driveren, oppdaget jeg at MAC-adressen var kun nuller. Merkverdig, men ved å spørre eksperter og sjekke info, ja det er korrekt: eeprom i ethernet-chippet på Raspberry har ikke MAC-adressen der inne. Den ligger i VideoCore-chippet og kan leses via MailBox-grensesnittet.</p>
+<p>Kommunikasjon med VideoCore er allerede implementert i <strong>vcore.c</strong> som vi har fra 9pi-prosjektet. Men mitt forsøk på å hente MAC viste noe veldig rar ting — det funket ikke i det hele tatt. Kanal 1 av mailbox-grensesnittet — Framebuffer — fungerer perfekt, men kanal 8 — henting av egenskaper fra chipen — fungerer ikke i det hele tatt.</p>
+<p>Nesten to dager med debugging, ulike forsøk, mens jeg innså at jeg sannsynligvis har veldig gammel firmware. Ups. Da jeg prøvde å hente nye firmware-filer (<a href="https://github.com/raspberrypi/firmware/tree/master/boot">https://github.com/raspberrypi/firmware/tree/master/boot</a>) traff jeg et annet problem: U-Boot sluttet å fungere!</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>** Unable to use mmc 0:1 for fatload **
+</span></span></code></pre></div><p>Min U-Boot var fra en venn av min og fra 2012 (altså gammel). Neste steg var å kompilere U-Boot selv. Versjonen fra repositoriet kompilerte ikke av en eller annen grunn, så jeg prøvde release 2013-10.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span># emerge --ask crossdev
+</span></span><span style="display:flex;"><span># crossdev -S -v -t armv6j-hardfloat-linux-gnueabi
+</span></span><span style="display:flex;"><span># cd u-boot
+</span></span><span style="display:flex;"><span># make ARCH=arm CROSS_COMPILE=armv6j-hardfloat-linux-gnueabi- rpi_b_config
+</span></span><span style="display:flex;"><span># make ARCH=arm CROSS_COMPILE=armv6j-hardfloat-linux-gnueabi-
+</span></span></code></pre></div><p>Ferdig!
+Men resultatet var en elf-fil, og jeg trengte en image-fil. For dette spesielt verktøy:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span># emerge sys-boot/raspberrypi-mkimage
+</span></span></code></pre></div><p>Neste forsøk på boot fungerte heller ikke. Aha, jeg må prosessere <strong>u-boot.bin</strong> og ikke bare <strong>u-boot</strong>-filen:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span># imagetool-uncompressed.py u-boot.bin /mnt/SD/u-boot.bin
+</span></span></code></pre></div><p>Endelig! Det boota! Men vent:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>## Executing script at 00000000
+</span></span><span style="display:flex;"><span>Unknown command &#39;usb&#39; - try &#39;help&#39;
+</span></span></code></pre></div><p>Hvorfor? Etter søk fant jeg ut at like now har de ikke integrert Usb-koder for raspberry i U-Boot :(
+Jeg må gå tilbake. Ganske ny, men med Usb er repositoriet <a href="https://github.com/gonzoua/u-boot-pi">https://github.com/gonzoua/u-boot-pi</a>. Også fra 2012 men jeg har håp.</p>
+<p>Igjen, kompileringssyklus og jeg fikk endelig U-Boot med Usb og ny firmware!</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>In:    serial
+</span></span><span style="display:flex;"><span>Out:   lcd
+</span></span><span style="display:flex;"><span>Err:   lcd
+</span></span><span style="display:flex;"><span>mbox: Timeout waiting for response
+</span></span><span style="display:flex;"><span>bcm2835: Could not set USB power state
+</span></span><span style="display:flex;"><span>Net:   Net Initialization Skipped
+</span></span><span style="display:flex;"><span>No ethernet found.
+</span></span><span style="display:flex;"><span>Hit any key to stop autoboot:  0 
+</span></span><span style="display:flex;"><span>reading uEnv.txt
+</span></span><span style="display:flex;"><span>** Unable to read file uEnv.txt **
+</span></span><span style="display:flex;"><span>reading boot.scr
+</span></span><span style="display:flex;"><span>247 bytes read in 8516 ms (0 Bytes/s)
+</span></span><span style="display:flex;"><span>Running bootscript from mmc0 ...
+</span></span><span style="display:flex;"><span>## Executing script at 00200000
+</span></span><span style="display:flex;"><span>(Re)start USB...
+</span></span><span style="display:flex;"><span>USB0:   Core Release: 2.80a
+</span></span><span style="display:flex;"><span>scanning bus 0 for devices... Error condition at line 653:  XACTERR
+</span></span><span style="display:flex;"><span>Error condition at line 653:  XACTERR
+</span></span><span style="display:flex;"><span>Error condition at line 653:  XACTERR
+</span></span><span style="display:flex;"><span>USB device descriptor short read (expected 18, got 0)
+</span></span><span style="display:flex;"><span>4 USB Device(s) found
+</span></span><span style="display:flex;"><span>       scanning usb for storage devices... 0 Storage Device(s) found
+</span></span><span style="display:flex;"><span>       scanning usb for ethernet devices... 1 Ethernet Device(s) found
+</span></span><span style="display:flex;"><span>Waiting for Ethernet connection... done.
+</span></span><span style="display:flex;"><span>BOOTP broadcast 1
+</span></span><span style="display:flex;"><span>*** Unhandled DHCP Option in OFFER/ACK: 95
+</span></span><span style="display:flex;"><span>*** Unhandled DHCP Option in OFFER/ACK: 95
+</span></span><span style="display:flex;"><span>DHCP client bound to address 10.0.55.107
+</span></span><span style="display:flex;"><span>Waiting for Ethernet connection... done.
+</span></span><span style="display:flex;"><span>Using sms0 device
+</span></span><span style="display:flex;"><span>TFTP from server 10.0.55.110; our IP address is 10.0.55.107
+</span></span><span style="display:flex;"><span>Filename &#39;irpi&#39;.
+</span></span><span style="display:flex;"><span>Load address: 0x7fe0
+</span></span></code></pre></div><p>Og et forsøk på å hente lagret MAC-adresse med MailBox fra VideoCore og suksess!</p>
+<p><strong>mac: b827ebd9eafd</strong></p>
+<p>For å sende det fra kjernen til USB-driveren lager vi bare en miljøvariabel i <em>main.c</em> funksjonen <em>init0()</em>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#a6e22e">snprint</span>(buf, <span style="color:#66d9ef">sizeof</span>(buf), <span style="color:#e6db74">&#34;%s&#34;</span>, <span style="color:#a6e22e">getethermac</span>());
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ksetenv</span>(<span style="color:#e6db74">&#34;ethermac&#34;</span>, buf, <span style="color:#ae81ff">0</span>);
+</span></span></code></pre></div><p>Også binder vi &ldquo;/env&rdquo; som vi ennå ikke hadde gjort i <strong>rpiinit.b</strong>.
+Tester og ser at MAC vises i ifc:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>; cd /net/ether0
+</span></span><span style="display:flex;"><span>; ls
+</span></span><span style="display:flex;"><span>addr
+</span></span><span style="display:flex;"><span>clone
+</span></span><span style="display:flex;"><span>ifstats
+</span></span><span style="display:flex;"><span>stats
+</span></span><span style="display:flex;"><span>; cat addr
+</span></span><span style="display:flex;"><span>b827ebd9eafdx; cat stats
+</span></span><span style="display:flex;"><span>in: 470
+</span></span><span style="display:flex;"><span>link: 0
+</span></span><span style="display:flex;"><span>out: 6
+</span></span><span style="display:flex;"><span>crc errs: 0
+</span></span><span style="display:flex;"><span>overflows: 0
+</span></span><span style="display:flex;"><span>soft overflows: 0
+</span></span><span style="display:flex;"><span>framing errs: 0
+</span></span><span style="display:flex;"><span>buffer errs: 0
+</span></span><span style="display:flex;"><span>output errs: 0
+</span></span><span style="display:flex;"><span>prom: 0
+</span></span><span style="display:flex;"><span>mbps: 100
+</span></span><span style="display:flex;"><span>addr: b827ebd9eaf
+</span></span></code></pre></div><p>Nå skal vi få IP via DHCP. For nå legger vi bare koden i driveren:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#75715e">// default initialization:</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// let&#39;s get ip with dhcp</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">confether</span>() {
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">fd</span>: <span style="color:#a6e22e">ref</span> <span style="color:#a6e22e">Sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">FD</span>;
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">ethername</span> <span style="color:#f92672">:=</span> <span style="color:#e6db74">&#34;ether0&#34;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">fd</span> = <span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">open</span>(<span style="color:#e6db74">&#34;/net/ipifc/clone&#34;</span>, <span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">OWRITE</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span>(<span style="color:#a6e22e">fd</span> <span style="color:#f92672">==</span> <span style="color:#66d9ef">nil</span>) {
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;print(<span style="color:#e6db74">&#34;init: open /net/ipifc/clone: %r\n&#34;</span>);
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">return</span>;
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span>(<span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">fprint</span>(<span style="color:#a6e22e">fd</span>, <span style="color:#e6db74">&#34;bind ether %s&#34;</span>, <span style="color:#a6e22e">ethername</span>) &lt; <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;print(<span style="color:#e6db74">&#34;could not bind ether0 interface: %r\n&#34;</span>);
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">return</span>;
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">fd</span> = <span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">open</span>(<span style="color:#e6db74">&#34;/net/ipifc/0/ctl&#34;</span>, <span style="color:#a6e22e">Sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">OWRITE</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span>(<span style="color:#a6e22e">fd</span> <span style="color:#f92672">==</span> <span style="color:#66d9ef">nil</span>){
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;print(<span style="color:#e6db74">&#34;init: can&#39;t reopen /net/ipifc/0/ctl: %r\n&#34;</span>);
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">return</span>;
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">dhcpclient</span> = <span style="color:#a6e22e">load</span> <span style="color:#a6e22e">Dhcpclient</span> <span style="color:#a6e22e">Dhcpclient</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">PATH</span>;
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span>(<span style="color:#a6e22e">dhcpclient</span> <span style="color:#f92672">==</span> <span style="color:#66d9ef">nil</span>){
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;print(<span style="color:#e6db74">&#34;can&#39;t load dhcpclient: %r\n&#34;</span>);
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">return</span>;
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">dhcpclient</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">init</span>();
+</span></span><span style="display:flex;"><span>	(<span style="color:#66d9ef">nil</span>, <span style="color:#66d9ef">nil</span>, <span style="color:#a6e22e">err</span>) <span style="color:#f92672">:=</span> <span style="color:#a6e22e">dhcpclient</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">dhcp</span>(<span style="color:#e6db74">&#34;/net&#34;</span>, <span style="color:#a6e22e">fd</span>, <span style="color:#e6db74">&#34;/net/ether0/addr&#34;</span>, <span style="color:#66d9ef">nil</span>, <span style="color:#66d9ef">nil</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span>(<span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span>){
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;print(<span style="color:#e6db74">&#34;dhcp: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>);
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">return</span>;
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Gjenomstart en gang til, og:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>; cd /net/ipifc/0
+</span></span><span style="display:flex;"><span>; ls
+</span></span><span style="display:flex;"><span>ctl
+</span></span><span style="display:flex;"><span>data
+</span></span><span style="display:flex;"><span>err
+</span></span><span style="display:flex;"><span>listen
+</span></span><span style="display:flex;"><span>local
+</span></span><span style="display:flex;"><span>remote
+</span></span><span style="display:flex;"><span>snoop
+</span></span><span style="display:flex;"><span>status
+</span></span><span style="display:flex;"><span>; cat local
+</span></span><span style="display:flex;"><span>10.0.55.105 -&gt; 255.255.255.255 10.0.0.0 10.255.255.255 10.0.55.0 10.0.55.255 10.0.55.105
+</span></span><span style="display:flex;"><span>;
+</span></span></code></pre></div><p>Gratulerer! Prøver å ping fra begge sider:</p>
+<p>Linux:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span># ping 10.0.55.105
+</span></span><span style="display:flex;"><span>PING 10.0.55.105 (10.0.55.105) 56(84) bytes of data.
+</span></span><span style="display:flex;"><span>64 bytes from 10.0.55.105: icmp_seq=1 ttl=255 time=0.843 ms
+</span></span><span style="display:flex;"><span>64 bytes from 10.0.55.105: icmp_seq=2 ttl=255 time=0.419 ms
+</span></span><span style="display:flex;"><span>64 bytes from 10.0.55.105: icmp_seq=3 ttl=255 time=0.389 ms
+</span></span><span style="display:flex;"><span>64 bytes from 10.0.55.105: icmp_seq=4 ttl=255 time=0.407 ms
+</span></span></code></pre></div><p>Raspberry:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>; ip/ping -n 4 10.0.55.110
+</span></span><span style="display:flex;"><span>sending 4 64 byte messages 1000 ms apart
+</span></span><span style="display:flex;"><span>0: rtt 20000 µs, avg rtt 20000 µs, ttl = 64
+</span></span><span style="display:flex;"><span>1: rtt 20000 µs, avg rtt 20000 µs, ttl = 64
+</span></span><span style="display:flex;"><span>2: rtt 20000 µs, avg rtt 20000 µs, ttl = 64
+</span></span><span style="display:flex;"><span>3: rtt 10000 µs, avg rtt 17500 µs, ttl = 64
+</span></span><span style="display:flex;"><span>;
+</span></span></code></pre></div><p>FILER:</p>
+<ul>
+<li><a href="rpi-lab25.zip">rpi-lab25.zip</a></li>
+</ul>
+
+        </p>
+        
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Lab 26, плавающая точка</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
+
+    <meta property="og:url" content="https://lynxline.com/ru/posts/lab-26-floating-point/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lab 26, плавающая точка">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lab 26, плавающая точка">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/ru/posts/lab-26-floating-point/">
+    <meta property="twitter:url" content="https://lynxline.com/ru/posts/lab-26-floating-point/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/ru/posts/lab-26-floating-point/" />
+
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/lab-26-floating-point/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/lab-26-floating-point/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/lab-26-floating-point/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/lab-26-floating-point/" />
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/lab-26-floating-point/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/lab-26-floating-point/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Услуги </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ru/posts/"><span data-feather='layers'></span> Записи </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ru/tags/"><span data-feather='tag'></span> Теги </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Контакты </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-26-floating-point/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-26-floating-point/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-26-floating-point/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-26-floating-point/" selected>
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-26-floating-point/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Услуги </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ru/posts/"><span data-feather='layers'></span> Записи </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ru/tags/"><span data-feather='tag'></span> Теги </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Контакты </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-26-floating-point/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-26-floating-point/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-26-floating-point/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-26-floating-point/" selected>
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-26-floating-point/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Lab 26, плавающая точка</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">01.03.2014
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/blog">Blog</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/inferno-os">Inferno OS</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/research">Research</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>В Lab 19 мы столкнулись с проблемой: ядро выбрасывает исключение <em>&ldquo;Undefined instruction&rdquo;</em> и останавливается. Это происходит при запуске ARM JIT-кода, сгенерированного Dis. Пришло время разобраться. В Lab 19 я просто добавил исходники из 9pi для обработки исключений с плавающей точкой, но закомментировал настоящий вызов <em>fpemu()</em> — поэтому вызов <em>fpiarm()</em> лишь сдвигал PC, обходя место с неправильной инструкцией.</p>
+<p>Посмотрев <strong>/libinterp/comp-arm.c</strong>, видно, что Dis JIT для ARM сейчас не генерирует ARM-код для логики с плавающей точкой. Эти блоки кода имеют <em>if(0) {…}</em> и просто содержат псевдокод, который должен сгенерировать исключение и быть интерпретированным в <strong>trap.c</strong> — программная эмуляция операций с плавающей точкой.</p>
+<p>Первая попытка использовать исходники из проекта 9pi была ошибочной: они не обрабатывают псевдокод Dis — поэтому и не сработало. Теперь другая попытка: используем исходники от ipaq1110/sa1110 — в них есть программная эмуляция плавающей точки.</p>
+<p>Копируем <strong>fpi.h</strong> и <strong>fpiarm.c</strong> из <strong>sa1110/</strong>. Добавляем <strong>fpi.$O</strong>, <strong>fpimem.$O</strong>, <strong>fpi.h</strong> в <strong>mkfile</strong>. Убираем из rpi в секции port <em>fpi</em> и <em>fpimem</em>. Также нужен флаг <strong>&quot;-f&quot;</strong> для линкера — загрузчик <strong>5l</strong> сейчас поддерживает <em>vfp2</em>, используемый в CPU Raspberry Pi.</p>
+<p>Всё. Просто добавим немного кода с плавающей точкой в <strong>rpiinit.b</strong> для теста:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#a6e22e">x</span> <span style="color:#f92672">:=</span> <span style="color:#ae81ff">10.25</span>;
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">y</span> <span style="color:#f92672">:=</span> <span style="color:#ae81ff">734.</span>;
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;print(<span style="color:#e6db74">&#34;\n\nfloat point div %f/%f=%f\n\n&#34;</span>, <span style="color:#a6e22e">x</span>,<span style="color:#a6e22e">y</span>,<span style="color:#a6e22e">x</span><span style="color:#f92672">/</span><span style="color:#a6e22e">y</span>);
+</span></span></code></pre></div><p>Компилируем, запускаем, смотрим результат:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>...
+</span></span><span style="display:flex;"><span>Starting init0()
+</span></span><span style="display:flex;"><span>Initial Dis: &#34;/osinit.dis&#34;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>float point div 10.250000/734.000000=0.013965
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>Успех! Тестирование dis-приложений (ls и т.д.) — всё работает нормально.</p>
+<p>P.S. Идеально было бы, чтобы Dis JIT генерировал vfp2 ARM-инструкции для быстрых вычислений с плавающей точкой. Я связался с Charles Forsyth, и он подтвердил, что поддержка vfp2 реализована в 5l, но не в Dis, хотя добавить её в Dis не составило бы большого труда — будем ждать, когда он это реализует!</p>
+
+        </p>
+        
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

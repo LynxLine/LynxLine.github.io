@@ -154,6 +154,69 @@
 				<description>&lt;p&gt;&lt;img src=&#34;https://lynxline.com/posts/labs-portintg-inferno-os-to-raspberry-pi/img-1.png&#34; alt=&#34;fig1&#34;&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
+				<title>Lab 26, плавающая точка</title>
+				<link>https://lynxline.com/ru/posts/lab-26-floating-point/</link>
+				<pubDate>Sat, 01 Mar 2014 10:06:09 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/lab-26-floating-point/</guid>
+				<description>&lt;p&gt;В Lab 19 мы столкнулись с проблемой: ядро выбрасывает исключение &lt;em&gt;&amp;ldquo;Undefined instruction&amp;rdquo;&lt;/em&gt; и останавливается. Это происходит при запуске ARM JIT-кода, сгенерированного Dis. Пришло время разобраться. В Lab 19 я просто добавил исходники из 9pi для обработки исключений с плавающей точкой, но закомментировал настоящий вызов &lt;em&gt;fpemu()&lt;/em&gt; — поэтому вызов &lt;em&gt;fpiarm()&lt;/em&gt; лишь сдвигал PC, обходя место с неправильной инструкцией.&lt;/p&gt;&#xA;&lt;p&gt;Посмотрев &lt;strong&gt;/libinterp/comp-arm.c&lt;/strong&gt;, видно, что Dis JIT для ARM сейчас не генерирует ARM-код для логики с плавающей точкой. Эти блоки кода имеют &lt;em&gt;if(0) {…}&lt;/em&gt; и просто содержат псевдокод, который должен сгенерировать исключение и быть интерпретированным в &lt;strong&gt;trap.c&lt;/strong&gt; — программная эмуляция операций с плавающей точкой.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 25, сеть, часть 2</title>
+				<link>https://lynxline.com/ru/posts/lab-25-network-part-2/</link>
+				<pubDate>Sun, 23 Feb 2014 12:23:17 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/lab-25-network-part-2/</guid>
+				<description>&lt;p&gt;После Lab 24, когда мы подготовили структуру, я серьёзно изучил способы реализации ethernet-драйвера. И обнаружил, что два варианта реализации, которые я видел в предыдущей лабе, на самом деле сходятся. Сравнивая с реализацией ethernet-драйвера на C (&lt;strong&gt;ether.c&lt;/strong&gt;, &lt;strong&gt;smsc.c&lt;/strong&gt;), достаточно довести код до вызова &lt;em&gt;kernelproxy()&lt;/em&gt;, который просто передаёт управление &lt;strong&gt;etherusb.c&lt;/strong&gt; — отправить команду &amp;ldquo;bind&amp;rdquo; в управляющий файл и передать в качестве аргументов usb end point файлы для входного и выходного потоков данных.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 24, сеть, часть 1</title>
+				<link>https://lynxline.com/ru/posts/lab-24-network-part-1/</link>
+				<pubDate>Sun, 09 Feb 2014 09:15:24 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/lab-24-network-part-1/</guid>
+				<description>&lt;p&gt;Эта лаба будет короткой: мы добавим все сетевые модули, необходимые для сетевой конфигурации, и составим дорожную карту создания Raspberry Pi ethernet-драйвера.&lt;/p&gt;&#xA;&lt;p&gt;Сначала посмотрим на другие порты и на Inferno, чтобы узнать, что нужно для компиляции с поддержкой сети.&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;В секцию dev нужно добавить:&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-diff&#34; data-lang=&#34;diff&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       ip  ip ipv6 ipaux iproute arp netlog ptclbsum iprouter plan9 nullmedium pktmedium netaux&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       ether netif netaux&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ol start=&#34;2&#34;&gt;&#xA;&lt;li&gt;Добавить секцию ip:&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-diff&#34; data-lang=&#34;diff&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+ip&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       il&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       tcp&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       udp&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       ipifc&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       icmp&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       icmp6&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ol start=&#34;3&#34;&gt;&#xA;&lt;li&gt;В секцию mod добавить:&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-diff&#34; data-lang=&#34;diff&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       crypt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       ipints&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Затем добавим &lt;em&gt;etherusb.c&lt;/em&gt; из проекта 9pi (согласно 9pi: он берёт на себя задачу копирования пакетов между USB-пайпом и очередями ввода-вывода ядерного ether, экономя накладные расходы на выполнение этого в пользовательском режиме в драйвере usb/ether). Пока оставим, чтобы компиляция прошла полностью.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 23, жёсткий диск или SD-карта</title>
+				<link>https://lynxline.com/ru/posts/lab-23-hard-disk-or-sd-card/</link>
+				<pubDate>Thu, 02 Jan 2014 09:01:28 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/lab-23-hard-disk-or-sd-card/</guid>
+				<description>&lt;p&gt;До этой лабораторной единственным способом передать информацию на нашу Raspberry Pi машину был TFTP, который скачивал ядро с машины разработчика (использовался Mac). Поскольку в ядро также включена корневая файловая система, мы можем встроить туда несколько файлов и получить минимальную файловую систему только для чтения, которая позволяет запускать dis-файлы и делать тесты, например, эксперименты с поддержкой USB.&lt;/p&gt;&#xA;&lt;p&gt;Конечно, не было никакого способа что-то сделать и сохранить результат на носителе, так как его не было. В этой лабораторной мы пытаемся создать раздел, чтобы иметь возможность сохранять файлы.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 21, портирование usbd, исправление allocb, видим USB в действии</title>
+				<link>https://lynxline.com/ru/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/</link>
+				<pubDate>Sun, 15 Dec 2013 12:02:49 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/</guid>
+				<description>&lt;p&gt;Из предыдущей лабы 20 мы получили &lt;strong&gt;/dev/usb&lt;/strong&gt;, подключённую к нашей системе. Но что с этим делать? Разные системы по-разному работают с USB, но Inferno и Plan9 используют &lt;strong&gt;/dev/usb&lt;/strong&gt; как файловую систему для коммуникации, которой должен управлять не ядро, а пользовательский процесс &lt;strong&gt;usbd&lt;/strong&gt;, который через общение с файловым сервером управляет подключениями и запускает подходящие драйверы для подключённых USB-устройств.&lt;/p&gt;&#xA;&lt;p&gt;Первая попытка — посмотреть на оригинальную Inferno OS, может, её можно просто переиспользовать. Но выяснилось, что Plan 9 ушла так далеко от того, что есть в Inferno (даже если у них были общие соглашения об именовании файловых серверов). Поскольку я взял &lt;strong&gt;devusb.c&lt;/strong&gt; из Plan9/bcm, мне тоже нужен usbd в стиле Plan 9. Но мне нужна лимбо-программа!&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 20, devusb, usbdwc и firq, первый шаг к USB</title>
+				<link>https://lynxline.com/ru/posts/lab-20-devusb-usbdwc-and-firq-first-step-to-usb/</link>
+				<pubDate>Mon, 09 Dec 2013 12:02:49 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/lab-20-devusb-usbdwc-and-firq-first-step-to-usb/</guid>
+				<description>&lt;p&gt;Чтобы наш Inferno мог общаться с внешним миром, нужна поддержка USB, так как самые важные части — контроллер Ethernet и клавиатура — находятся за USB-субсистемой. Я посмотрел, какие части для поддержки USB уже есть в Inferno, а что реализовано в 9pi, и решил просто скомпилировать поддержку USB из Plan 9: &lt;em&gt;devusb.c&lt;/em&gt; и &lt;em&gt;usbdwc.c&lt;/em&gt; из 9pi. К счастью, благодаря почти одинаковому API системных вызовов, &lt;em&gt;devusb&lt;/em&gt; скомпилировался идеально, а &lt;em&gt;usbdwc&lt;/em&gt; потребовал всего два исправления.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 19, клавиатура через последовательный порт, исправления для работы Ls</title>
+				<link>https://lynxline.com/ru/posts/lab-19-keyboard-through-serial-fixes-to-get-ls/</link>
+				<pubDate>Sun, 01 Dec 2013 14:27:34 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/lab-19-keyboard-through-serial-fixes-to-get-ls/</guid>
+				<description>&lt;p&gt;В предыдущей лабораторной мы заставили экран работать, но всё ещё не было способа слать команды в Raspberry Pi. Пока нет USB-системы, самым простым решением — передавать ввод с клавиатуры через последовательный кабель, чтобы можно было поиграть с Sh на Raspberry и делать простые эксперименты на борту, пока не заработает USB-система и она не начнёт распознавать клавиатуру, подключенную к RPi.&lt;/p&gt;&#xA;&lt;p&gt;Чтобы работать с вводом от Pl011, нужно сделать его неблокирующим. Для этого создаём функцию &lt;em&gt;pl011init()&lt;/em&gt; и проверяем последовательный порт на наличие ожидающих байт с таймером (используя &lt;em&gt;addclock0link()&lt;/em&gt;). Посмотрев &lt;strong&gt;port/devuart.c&lt;/strong&gt;, видим, что для 115200 бод достаточно проверять порт каждые 22 мс. Программирование оказывается очень простым:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 18, у нас есть экран!</title>
+				<link>https://lynxline.com/ru/posts/lab-18-we-have-a-screen/</link>
+				<pubDate>Mon, 18 Nov 2013 09:13:37 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/lab-18-we-have-a-screen/</guid>
+				<description>&lt;p&gt;До этой лабораторной разработка шла в полной темноте… ну, точнее, с использованием серийного FTDI USB-кабеля. Но пришло время получить свет! а, точнее, экран. Удивительно, но это не так уж сложно. Да, мы просто использовали коды из проекта 9pi (спасибо Richard Miller).&lt;/p&gt;&#xA;&lt;p&gt;Ожидаемый результат:&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://lynxline.com/posts/lab-18-we-have-a-screen/lab-18-1.jpg&#34; alt=&#34;fig1&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;Чтобы этого достичь, сначала нужно расширить наш конфиг «&lt;strong&gt;rpi&lt;/strong&gt;» и добавить &lt;em&gt;draw&lt;/em&gt; и &lt;em&gt;screen&lt;/em&gt; в секцию &lt;em&gt;dev&lt;/em&gt;, &lt;em&gt;tk draw memlayer memdraw&lt;/em&gt; в секцию &lt;em&gt;lib&lt;/em&gt; и &lt;em&gt;draw&lt;/em&gt; и &lt;em&gt;tk&lt;/em&gt; в &lt;em&gt;mod&lt;/em&gt;:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 17, инициализация MMU</title>
+				<link>https://lynxline.com/ru/posts/lab-17-mmu-init/</link>
+				<pubDate>Fri, 15 Nov 2013 09:13:29 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/lab-17-mmu-init/</guid>
+				<description>&lt;p&gt;Интересно в Inferno OS то, что наш CPU может не иметь поддержки &lt;a href=&#34;http://en.wikipedia.org/wiki/Memory_management_unit&#34;&gt;MMU&lt;/a&gt;, и всё равно мы можем портировать Inferno на такую архитектуру. Это потому, что Inferno OS реализует виртуальную машину Dis, и все пользовательские процессы на самом деле являются интерпретаторами байт-кода Dis, JIT-скомпилированными &lt;a href=&#34;http://en.wikipedia.org/wiki/Just-in-time_compilation&#34;&gt;JIT&lt;/a&gt;. Поэтому адресное пространство виртуализируется программным слоем, что очень хорошо для переносимости системы.&lt;/p&gt;&#xA;&lt;p&gt;Всё равно, инициализировать MMU хорошо (возможно, понадобится позже для работы с фреймбуфером), и это выглядит достаточно просто.&lt;/p&gt;</description>
+			</item>
+			<item>
 				<title>Lab 14, прерывания, часть 3</title>
 				<link>https://lynxline.com/ru/posts/lab-14-interrupts-part-3/</link>
 				<pubDate>Mon, 15 Apr 2013 10:00:00 +0200</pubDate>

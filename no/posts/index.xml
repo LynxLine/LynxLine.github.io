@@ -203,6 +203,69 @@
 				<description>&lt;p&gt;&lt;img src=&#34;https://lynxline.com/posts/labs-portintg-inferno-os-to-raspberry-pi/img-1.png&#34; alt=&#34;fig1&#34;&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
+				<title>Lab 26, flytende punkt</title>
+				<link>https://lynxline.com/no/posts/lab-26-floating-point/</link>
+				<pubDate>Sat, 01 Mar 2014 10:06:09 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/lab-26-floating-point/</guid>
+				<description>&lt;p&gt;I Lab 19 opplevde vi et problem der kjernen kaster unntaket &lt;em&gt;&amp;ldquo;Undefined instruction&amp;rdquo;&lt;/em&gt; og stopper. Det skjer når man kjører ARM JIT-kode generert av Dis. Nå er det på tide å se litt nærmere på dette. I Lab 19 la jeg bare til kildene fra 9pi-prosjektet for håndtering av floating point unntak, men kommenterte ut det faktiske &lt;em&gt;fpemu()&lt;/em&gt;-kallet – så &lt;em&gt;fpiarm()&lt;/em&gt;-kallet bare skyver PC for å gå forbi stedet med feil instruksjoner.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 25, nettverk, del 2</title>
+				<link>https://lynxline.com/no/posts/lab-25-network-part-2/</link>
+				<pubDate>Sun, 23 Feb 2014 12:23:17 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/lab-25-network-part-2/</guid>
+				<description>&lt;p&gt;Etter Lab 24 da vi la ut layoutet, studerte jeg alvorlig måtene å implementere ethernet-driveren på. Og jeg oppdaget at de to implementasjonsmåtene jeg så i forrige lab egentlig konvergerer. Ved å sammenligne med implementasjonen av ethernet-driver i C (&lt;strong&gt;ether.c&lt;/strong&gt;, &lt;strong&gt;smsc.c&lt;/strong&gt;) er det nok å få koden til å fungere opp til kall av &lt;em&gt;kernelproxy()&lt;/em&gt; som bare videresender kontroll til &lt;strong&gt;etherusb.c&lt;/strong&gt; — send en &amp;ldquo;bind&amp;rdquo;-kommando til kontrollfilen og videresend som argumenter usb end point-filer for inndata og utdata-strømmer.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 24, nettverk, del 1</title>
+				<link>https://lynxline.com/no/posts/lab-24-network-part-1/</link>
+				<pubDate>Sun, 09 Feb 2014 09:15:24 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/lab-24-network-part-1/</guid>
+				<description>&lt;p&gt;Denne labben er kort; vi legger til alle nettverksmodulene som trengs for nettverkskonfigurasjonen, og lager en plan for hvordan lage Raspberry Pi ethernet-driveren.&lt;/p&gt;&#xA;&lt;p&gt;Først ser vi på andre porter og Inferno for å finne ut hva som trengs for å kompilere med nettverksstøtte.&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;dev-seksjonen trenger:&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-diff&#34; data-lang=&#34;diff&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       ip  ip ipv6 ipaux iproute arp netlog ptclbsum iprouter plan9 nullmedium pktmedium netaux&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       ether netif netaux&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ol start=&#34;2&#34;&gt;&#xA;&lt;li&gt;Legg til ip-seksjon:&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-diff&#34; data-lang=&#34;diff&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+ip&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       il&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       tcp&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       udp&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       ipifc&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       icmp&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       icmp6&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ol start=&#34;3&#34;&gt;&#xA;&lt;li&gt;mod-seksjonen trenger:&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-diff&#34; data-lang=&#34;diff&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       crypt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;+       ipints&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Så legger vi til &lt;em&gt;etherusb.c&lt;/em&gt; fra 9pi-prosjektet (ifølge 9pi: det overtar jobben med å kopiere pakker mellom USB-pipa og kjernelens ether I/O-køer, for å spare den ekstra overheaden ved å gjøre det i bruker-modus i usb/ether-driveren). Kanskje vi ikke trenger det senere, men for å ha fullstendig kompilering tar vi det med nå.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 23, harddisk eller SD-kort</title>
+				<link>https://lynxline.com/no/posts/lab-23-hard-disk-or-sd-card/</link>
+				<pubDate>Thu, 02 Jan 2014 09:01:28 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/lab-23-hard-disk-or-sd-card/</guid>
+				<description>&lt;p&gt;Før denne labben var den eneste måten å overføre informasjon til vår Raspberry Pi-maskin, å bruke TFTP som laster ned kjernen fra utviklingsmaskinen (brukte Mac). Siden kjernen også inneholder rot-filsystemet, kan vi legge inn noen filer der for å få et minimalt skrivebeskyttet filsystem som lar oss kjøre dis-filer og gjøre testing, som eksperimentere med USB-støtte, osv.&lt;/p&gt;&#xA;&lt;p&gt;Selvfølgelig var det ingen måte å gjøre noe og beholde resultatene på lagring siden det ikke fins noen. I denne labben prøver vi å lage en partisjon for å kunne lagre filer.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 21, porting av usbd, fix i allocb, ser USB i aksjon</title>
+				<link>https://lynxline.com/no/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/</link>
+				<pubDate>Sun, 15 Dec 2013 12:02:49 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/</guid>
+				<description>&lt;p&gt;Fra forrige lab 20 fikk vi &lt;strong&gt;/dev/usb&lt;/strong&gt; koblet til systemet vårt, men hva skal vi gjøre med det? Ulike systemer håndterer USB annerledes, men Inferno og Plan9 har &lt;strong&gt;/dev/usb&lt;/strong&gt; som et kommunikasjonsfilsystem som skal administreres ikke av kjernen men av brukerprosessen &lt;strong&gt;usbd&lt;/strong&gt;, som gjennom kommunikasjon med filserveren styrer tilkoblinger og starter riktige drivere for tilkoblede USB-enheter.&lt;/p&gt;&#xA;&lt;p&gt;Mitt første forsøk var å se på original Inferno OS for å se om man bare kunne gjenbruke det. Men det ser ut til at Plan 9 sin implementasjon har dratt langt fra det Inferno har (selv om de hadde felles filserver-navnekonvensjoner). Siden jeg tok &lt;strong&gt;devusb.c&lt;/strong&gt; fra Plan 9/bcm trenger jeg også en usbd i Plan 9-stil. Men jeg trenger et Limbo-program!&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 20, devusb, usbdwc og firq, første steg til USB</title>
+				<link>https://lynxline.com/no/posts/lab-20-devusb-usbdwc-and-firq-first-step-to-usb/</link>
+				<pubDate>Mon, 09 Dec 2013 12:02:49 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/lab-20-devusb-usbdwc-and-firq-first-step-to-usb/</guid>
+				<description>&lt;p&gt;For at vår Inferno skal kunne kommunisere med den ytre verden trenger vi USB-støtte, da de viktigste delene inkludert Ethernet-kontroller og tastatur ligger bak USB-subsystemet. Jeg så på hva Inferno allerede hadde for USB-støtte og hva som var implementert i 9pi. Så bestemte jeg meg for å bare kompilere inn Plan 9 USB-støtten som &lt;em&gt;devusb.c&lt;/em&gt; og &lt;em&gt;usbdwc.c&lt;/em&gt; fra 9pi. Heldigvis, på grunn av at de deler nesten samme API for syscalls, kompilerte &lt;em&gt;devusb&lt;/em&gt; perfekt og &lt;em&gt;usbdwc&lt;/em&gt; trengte bare to fikser.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 19, tastatur gjennom seriell, fix for å få Ls til å fungere</title>
+				<link>https://lynxline.com/no/posts/lab-19-keyboard-through-serial-fixes-to-get-ls/</link>
+				<pubDate>Sun, 01 Dec 2013 14:27:34 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/lab-19-keyboard-through-serial-fixes-to-get-ls/</guid>
+				<description>&lt;p&gt;I forrige lab fikk jeg skjermen til å fungere, men fortsatt ingen måte å sende kommandoer til Raspberry-maskinen. Foreløpig er det enklest å la tastaturet gå via seriell kabel, så jeg kan leke med Sh på Raspberry og gjøre enkelte eksperimenter på bordet til USB-systemet fungerer og kjenner igjen tastatur koplet til RPi.&lt;/p&gt;&#xA;&lt;p&gt;For å jobbe med input fra Pl011 må vi ha det i non-blocking-modus. For å gjøre det lager vi en funksjon som &lt;em&gt;pl011init()&lt;/em&gt; og sjekker seriell IO-port for ventende bytes med timer (ved å bruke &lt;em&gt;addclock0link()&lt;/em&gt;). Vi ser på &lt;strong&gt;port/devuart.c&lt;/strong&gt; og ser at for 115200 baud er det nok å sjekke hver 22 ms. Programmeringen er virkelig enkel:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 18, vi har en skjerm!</title>
+				<link>https://lynxline.com/no/posts/lab-18-we-have-a-screen/</link>
+				<pubDate>Mon, 18 Nov 2013 09:13:37 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/lab-18-we-have-a-screen/</guid>
+				<description>&lt;p&gt;Før denne labben var utviklingen i total mørke… jeg mente med seriell FTDI USB-kabel. Men tiden kom for å få lys! Nei, en skjerm. Overraskende nok var det ikke så komplisert. Ja, vi brukte bare koden fra 9pi-prosjektet (takk til Richard Miller).&lt;/p&gt;&#xA;&lt;p&gt;Vårt forventede resultat er:&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://lynxline.com/posts/lab-18-we-have-a-screen/lab-18-1.jpg&#34; alt=&#34;fig1&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;For å oppnå dette trenger vi først å utvide vår &amp;ldquo;&lt;strong&gt;rpi&lt;/strong&gt;&amp;rdquo; konfigurasjon og legge til &lt;em&gt;draw&lt;/em&gt; og &lt;em&gt;screen&lt;/em&gt; i &lt;em&gt;dev&lt;/em&gt;-seksjonen, &lt;em&gt;tk draw memlayer memdraw&lt;/em&gt; i &lt;em&gt;lib&lt;/em&gt;-seksjonen og &lt;em&gt;draw&lt;/em&gt; og &lt;em&gt;tk&lt;/em&gt; i &lt;em&gt;mod&lt;/em&gt;:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 17, MMU-initialisering</title>
+				<link>https://lynxline.com/no/posts/lab-17-mmu-init/</link>
+				<pubDate>Fri, 15 Nov 2013 09:13:29 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/lab-17-mmu-init/</guid>
+				<description>&lt;p&gt;Det som er gøy med Inferno OS er at vår CPU kan mangle støtte for &lt;a href=&#34;http://en.wikipedia.org/wiki/Memory_management_unit&#34;&gt;MMU&lt;/a&gt; og likevel kan vi porte Inferno til en slik arkitektur. Det er fordi Inferno OS implementerer Dis virtuell maskin og alle brukerprosesser er egentlig Dis bytecode-tolkere som blir &lt;a href=&#34;http://en.wikipedia.org/wiki/Just-in-time_compilation&#34;&gt;JIT&lt;/a&gt;-kompilert. Så adresseområdet er virtualisert av et programvarelag, som er veldig bra for systemets portabilitet.&lt;/p&gt;&#xA;&lt;p&gt;Likevel er det greit å initialisere MMU-en (kanskje trengs senere for å jobbe med framebuffer) og det ser ganske enkelt ut å gjøre.&lt;/p&gt;</description>
+			</item>
+			<item>
 				<title>Lab 14, interrupts, del 3</title>
 				<link>https://lynxline.com/no/posts/lab-14-interrupts-part-3/</link>
 				<pubDate>Mon, 15 Apr 2013 10:00:00 +0200</pubDate>

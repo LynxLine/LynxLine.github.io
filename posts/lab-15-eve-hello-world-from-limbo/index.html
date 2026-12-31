@@ -44,9 +44,41 @@
     <link rel="canonical" href="https://lynxline.com/posts/lab-15-eve-hello-world-from-limbo/" />
 
     
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/lab-15-eve-hello-world-from-limbo/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/lab-15-eve-hello-world-from-limbo/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/lab-15-eve-hello-world-from-limbo/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/lab-15-eve-hello-world-from-limbo/" />
+    
+    
 
     
     
+    
+    <script>
+        (function () {
+            try {
+                var choice = localStorage.getItem("lang-choice");
+                if (choice === "en") return;
+                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+                if (choice === "ja" || new RegExp("^" + "ja" + "\\b", "i").test(lang)) location.replace("/ja/posts/lab-15-eve-hello-world-from-limbo/");
+            } catch (e) {}
+        })();
+    </script>
+    
+    <script>
+        (function () {
+            try {
+                var choice = localStorage.getItem("lang-choice");
+                if (choice === "en") return;
+                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+                if (choice === "ko" || new RegExp("^" + "ko" + "\\b", "i").test(lang)) location.replace("/ko/posts/lab-15-eve-hello-world-from-limbo/");
+            } catch (e) {}
+        })();
+    </script>
     
     
 
@@ -119,6 +151,14 @@
         English
       </option>
     
+      <option value="/ja/posts/lab-15-eve-hello-world-from-limbo/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-15-eve-hello-world-from-limbo/" >
+        한국어
+      </option>
+    
   </select>
 </div>
 
@@ -171,6 +211,14 @@
     
       <option value="/posts/lab-15-eve-hello-world-from-limbo/" selected>
         English
+      </option>
+    
+      <option value="/ja/posts/lab-15-eve-hello-world-from-limbo/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-15-eve-hello-world-from-limbo/" >
+        한국어
       </option>
     
   </select>

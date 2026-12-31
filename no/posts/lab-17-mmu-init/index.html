@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="no"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Lab 17, MMU-initialisering</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
+
+    <meta property="og:url" content="https://lynxline.com/no/posts/lab-17-mmu-init/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lab 17, MMU-initialisering">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lab 17, MMU-initialisering">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/no/posts/lab-17-mmu-init/">
+    <meta property="twitter:url" content="https://lynxline.com/no/posts/lab-17-mmu-init/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/no/posts/lab-17-mmu-init/" />
+
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/lab-17-mmu-init/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/lab-17-mmu-init/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/lab-17-mmu-init/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/lab-17-mmu-init/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/lab-17-mmu-init/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/lab-17-mmu-init/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Tjenester </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/no/posts/"><span data-feather='layers'></span> Innlegg </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/no/tags/"><span data-feather='tag'></span> Tagger </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Kontakt </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-17-mmu-init/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-17-mmu-init/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-17-mmu-init/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-17-mmu-init/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-17-mmu-init/" selected>
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Tjenester </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/no/posts/"><span data-feather='layers'></span> Innlegg </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/no/tags/"><span data-feather='tag'></span> Tagger </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Kontakt </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-17-mmu-init/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-17-mmu-init/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-17-mmu-init/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-17-mmu-init/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-17-mmu-init/" selected>
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Lab 17, MMU-initialisering</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">15.11.2013
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/blog">Blog</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/inferno-os">Inferno OS</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/research">Research</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>Det som er gøy med Inferno OS er at vår CPU kan mangle støtte for <a href="http://en.wikipedia.org/wiki/Memory_management_unit">MMU</a> og likevel kan vi porte Inferno til en slik arkitektur. Det er fordi Inferno OS implementerer Dis virtuell maskin og alle brukerprosesser er egentlig Dis bytecode-tolkere som blir <a href="http://en.wikipedia.org/wiki/Just-in-time_compilation">JIT</a>-kompilert. Så adresseområdet er virtualisert av et programvarelag, som er veldig bra for systemets portabilitet.</p>
+<p>Likevel er det greit å initialisere MMU-en (kanskje trengs senere for å jobbe med framebuffer) og det ser ganske enkelt ut å gjøre.</p>
+<p>Idéen er at vi mapper 1:1 alt minnet vi har i SDRAM-bankene, så mapper vi også IO-adresseområdet og lav/høy interrupt-vektorer. I tillegg gjør vi litt justeringer i <strong>load.s</strong> for å ha <em>mmuinit()</em> kalt før <em>main()</em>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">mmuinit</span>(<span style="color:#66d9ef">void</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>{
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>    PTE <span style="color:#f92672">*</span>l1, <span style="color:#f92672">*</span>l2;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>    uintptr pa, va;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>    l1 <span style="color:#f92672">=</span> (PTE<span style="color:#f92672">*</span>)<span style="color:#a6e22e">PADDR</span>(L1);
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>    l2 <span style="color:#f92672">=</span> (PTE<span style="color:#f92672">*</span>)<span style="color:#a6e22e">PADDR</span>(L2);
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>    <span style="color:#75715e">/* map all of ram at KZERO */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>    va <span style="color:#f92672">=</span> KZERO;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>    <span style="color:#66d9ef">for</span>(pa <span style="color:#f92672">=</span> PHYSDRAM; pa <span style="color:#f92672">&lt;</span> PHYSDRAM<span style="color:#f92672">+</span>DRAMSIZE; pa <span style="color:#f92672">+=</span> MiB){
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>        l1[<span style="color:#a6e22e">L1X</span>(va)] <span style="color:#f92672">=</span> pa<span style="color:#f92672">|</span>Dom0<span style="color:#f92672">|</span><span style="color:#a6e22e">L1AP</span>(Krw)<span style="color:#f92672">|</span>Section<span style="color:#f92672">|</span>Cached<span style="color:#f92672">|</span>Buffered;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>        va <span style="color:#f92672">+=</span> MiB;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>    }
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>    <span style="color:#75715e">/* identity map first MB of ram so mmu can be enabled */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>    l1[<span style="color:#a6e22e">L1X</span>(PHYSDRAM)] <span style="color:#f92672">=</span> PHYSDRAM<span style="color:#f92672">|</span>Dom0<span style="color:#f92672">|</span><span style="color:#a6e22e">L1AP</span>(Krw)<span style="color:#f92672">|</span>Section<span style="color:#f92672">|</span>Cached<span style="color:#f92672">|</span>Buffered;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>    <span style="color:#75715e">/* map i/o registers */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>    va <span style="color:#f92672">=</span> VIRTIO;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>    <span style="color:#66d9ef">for</span>(pa <span style="color:#f92672">=</span> PHYSIO; pa <span style="color:#f92672">&lt;</span> PHYSIO<span style="color:#f92672">+</span>IOSIZE; pa <span style="color:#f92672">+=</span> MiB){
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>        l1[<span style="color:#a6e22e">L1X</span>(va)] <span style="color:#f92672">=</span> pa<span style="color:#f92672">|</span>Dom0<span style="color:#f92672">|</span><span style="color:#a6e22e">L1AP</span>(Krw)<span style="color:#f92672">|</span>Section;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>        va <span style="color:#f92672">+=</span> MiB;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>    }
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>    <span style="color:#75715e">/* double map exception vectors at top of virtual memory */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span>    va <span style="color:#f92672">=</span> HVECTORS;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span>    l1[<span style="color:#a6e22e">L1X</span>(va)] <span style="color:#f92672">=</span> (uintptr)l2<span style="color:#f92672">|</span>Dom0<span style="color:#f92672">|</span>Coarse;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span>    l2[<span style="color:#a6e22e">L2X</span>(va)] <span style="color:#f92672">=</span> PHYSDRAM<span style="color:#f92672">|</span><span style="color:#a6e22e">L2AP</span>(Krw)<span style="color:#f92672">|</span>Small;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30</span><span>}
+</span></span></code></pre></div><p>Det er også mindre endringer i <strong>dat.h</strong>, <strong>mem.h</strong> osv.</p>
+<p>FILER:</p>
+<ul>
+<li><a href="/posts/lab-17-mmu-init/rpi-lab17.zip">rpi-lab17.zip</a></li>
+</ul>
+
+        </p>
+        
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

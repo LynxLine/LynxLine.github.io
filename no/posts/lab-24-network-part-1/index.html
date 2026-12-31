@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="no"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Lab 24, nettverk, del 1</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
+
+    <meta property="og:url" content="https://lynxline.com/no/posts/lab-24-network-part-1/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lab 24, nettverk, del 1">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lab 24, nettverk, del 1">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/no/posts/lab-24-network-part-1/">
+    <meta property="twitter:url" content="https://lynxline.com/no/posts/lab-24-network-part-1/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/no/posts/lab-24-network-part-1/" />
+
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/lab-24-network-part-1/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/lab-24-network-part-1/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/lab-24-network-part-1/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/lab-24-network-part-1/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/lab-24-network-part-1/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/lab-24-network-part-1/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Tjenester </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/no/posts/"><span data-feather='layers'></span> Innlegg </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/no/tags/"><span data-feather='tag'></span> Tagger </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Kontakt </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-24-network-part-1/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-24-network-part-1/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-24-network-part-1/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-24-network-part-1/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-24-network-part-1/" selected>
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Tjenester </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/no/posts/"><span data-feather='layers'></span> Innlegg </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/no/tags/"><span data-feather='tag'></span> Tagger </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Kontakt </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-24-network-part-1/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-24-network-part-1/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-24-network-part-1/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-24-network-part-1/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-24-network-part-1/" selected>
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Lab 24, nettverk, del 1</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">09.02.2014
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/blog">Blog</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/inferno-os">Inferno OS</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/research">Research</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>Denne labben er kort; vi legger til alle nettverksmodulene som trengs for nettverkskonfigurasjonen, og lager en plan for hvordan lage Raspberry Pi ethernet-driveren.</p>
+<p>Først ser vi på andre porter og Inferno for å finne ut hva som trengs for å kompilere med nettverksstøtte.</p>
+<ol>
+<li>dev-seksjonen trenger:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-diff" data-lang="diff"><span style="display:flex;"><span><span style="color:#a6e22e">+       ip  ip ipv6 ipaux iproute arp netlog ptclbsum iprouter plan9 nullmedium pktmedium netaux
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+       ether netif netaux
+</span></span></span></code></pre></div><ol start="2">
+<li>Legg til ip-seksjon:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-diff" data-lang="diff"><span style="display:flex;"><span><span style="color:#a6e22e">+ip
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+       il
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+       tcp
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+       udp
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+       ipifc
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+       icmp
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+       icmp6
+</span></span></span></code></pre></div><ol start="3">
+<li>mod-seksjonen trenger:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-diff" data-lang="diff"><span style="display:flex;"><span><span style="color:#a6e22e">+       crypt
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+       ipints
+</span></span></span></code></pre></div><p>Så legger vi til <em>etherusb.c</em> fra 9pi-prosjektet (ifølge 9pi: det overtar jobben med å kopiere pakker mellom USB-pipa og kjernelens ether I/O-køer, for å spare den ekstra overheaden ved å gjøre det i bruker-modus i usb/ether-driveren). Kanskje vi ikke trenger det senere, men for å ha fullstendig kompilering tar vi det med nå.</p>
+<p>Link-seksjonen:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-diff" data-lang="diff"><span style="display:flex;"><span>link
+</span></span><span style="display:flex;"><span>        usbdwc
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">+       etherusb
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+       ethermedium
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+       loopbackmedium
+</span></span></span></code></pre></div><p>I <strong>archpi.c</strong> legger vi til Ethernet-initialisering:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-diff" data-lang="diff"><span style="display:flex;"><span> #include &#34;dat.h&#34;
+</span></span><span style="display:flex;"><span> #include &#34;fns.h&#34;
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">+#include &#34;../port/netif.h&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+#include &#34;etherif.h&#34;
+</span></span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">+int
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+archether(unsigned ctlrno, Ether *ether)
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+{
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+    switch(ctlrno) {
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+    case 0:
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+        ether-&gt;type = &#34;usb&#34;;
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+        ether-&gt;ctlrno = ctlrno;
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+        ether-&gt;irq = -1;
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+        ether-&gt;nopt = 0;
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+        ether-&gt;mbps = 100;
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+        return 1;
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+    }
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+    return -1;
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+}
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+/*
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+ * stub for ../omap/devether.c
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+ */
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+int
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+isaconfig(char *class, int ctlrno, ISAConf *isa)
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+{
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+    USED(ctlrno);
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+    USED(isa);
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+    return strcmp(class, &#34;ether&#34;) == 0;
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+}
+</span></span></span></code></pre></div><p>Dette er nok for nå. Alt kompileres, vi har de passende modulene, men ingen ethernet-driver ennå.
+Som neste steg ser jeg to måter å implementere/porte det på.</p>
+<ol>
+<li>Raspberry Pi USB-driver for Plan 9 skrevet i C, portet til Limbo</li>
+<li>Raspberry Pi USB-driver for Plan 9 skrevet i C brukt bare som filserver initialisert fra USB Limbo-layout (hvilke /dev/usb-filer som skal leses/skrives til, osv.)</li>
+</ol>
+<p>Vent på neste del!</p>
+<p>FILER:</p>
+<ul>
+<li><a href="rpi-lab24.zip">rpi-lab24.zip</a></li>
+</ul>
+
+        </p>
+        
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

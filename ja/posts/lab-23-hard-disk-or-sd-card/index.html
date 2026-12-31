@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Lab 23、ハードディスクかSDカード</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
+
+    <meta property="og:url" content="https://lynxline.com/ja/posts/lab-23-hard-disk-or-sd-card/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lab 23、ハードディスクかSDカード">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lab 23、ハードディスクかSDカード">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/ja/posts/lab-23-hard-disk-or-sd-card/">
+    <meta property="twitter:url" content="https://lynxline.com/ja/posts/lab-23-hard-disk-or-sd-card/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/ja/posts/lab-23-hard-disk-or-sd-card/" />
+
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/lab-23-hard-disk-or-sd-card/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/lab-23-hard-disk-or-sd-card/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/lab-23-hard-disk-or-sd-card/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/lab-23-hard-disk-or-sd-card/" />
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/lab-23-hard-disk-or-sd-card/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/lab-23-hard-disk-or-sd-card/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> サービス </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ja/posts/"><span data-feather='layers'></span> 記事 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ja/tags/"><span data-feather='tag'></span> タグ </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> お問い合わせ </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-23-hard-disk-or-sd-card/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-23-hard-disk-or-sd-card/" selected>
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-23-hard-disk-or-sd-card/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-23-hard-disk-or-sd-card/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-23-hard-disk-or-sd-card/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> サービス </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ja/posts/"><span data-feather='layers'></span> 記事 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ja/tags/"><span data-feather='tag'></span> タグ </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> お問い合わせ </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-23-hard-disk-or-sd-card/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-23-hard-disk-or-sd-card/" selected>
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-23-hard-disk-or-sd-card/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-23-hard-disk-or-sd-card/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-23-hard-disk-or-sd-card/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Lab 23、ハードディスクかSDカード</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">2014年1月2日
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/blog">Blog</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/inferno-os">Inferno OS</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/research">Research</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>このラボの前までは、開発マシン（Macを使用）からTFTP経由でカーネルをダウンロードするのが、Raspberry Piマシンに情報を渡す唯一の方法でした。カーネルにはルートファイルシステムも含まれているため、そこにいくつかのファイルを埋め込めば、Disファイルの実行やテスト（USBサポートの実験など）が可能な最小限の読み取り専用ファイルシステムが手に入ります。</p>
+<p>もちろん、ストレージがないため結果を保存する方法はありませんでした。このラボでは、ファイルを保存できるようにパーティションを作成してみます。</p>
+<p><img src="/posts/lab-23-hard-disk-or-sd-card/lab-23-1.png" alt="fig1"></p>
+<p>始めましょう：
+まず、<strong>port/</strong> のファイルをPlan 9のものと比較しました。Infernoのバージョンは古かったため、Plan 9から <strong>sd.h</strong> と <strong>devsd.c</strong> を使用しました。Infernoには <strong>port/sdmmc.c</strong> がないため、これも追加しました。Inferno環境でコンパイルテストを行い、いくつか些細な変更（例： <em>up-&gt;errstr</em> を <em>up-&gt;env-&gt;errstr</em> に変更）を適用しました。これは些細なものでした。</p>
+<p>次にRaspberry Pi固有のコード：9piから借用します。SDからの高速データ転送のためにDMAを使う時が来たので <strong>dma.c</strong> が必要です。<strong>emmc.c</strong> は9pi用にRichard Millerが書いたbcm2835マスメモリコントローラ用のものです。<strong>rpi</strong> スペックファイルを修正し、<em>dev</em> セクションに <em>sd</em> を、<em>misc</em> セクションに <em>dma</em>、<em>sdmmc</em>、<em>emmc</em> を追加。組み込みファイルシステムに <strong>/dis/disk/*.dis</strong>、<strong>zeros</strong>、<strong>dd</strong> を追加。</p>
+<p>ヘッダーファイルにいくつか変更が必要です：<strong>mem.h</strong> でコントローラ通信用に <em>#define BUSIO</em> を指定する必要があります。アドレスはvideocore GPUから見たものでなければなりませんが、当初は <em>PHYSIO</em> と同じだと思ってしまい（私のミス）、後で修正しました。</p>
+<p><strong>dat.h</strong> に Devport と DevConf を追加：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#75715e">/*
+</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#75715e"> * デバイスに関するハードウェア情報
+</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span><span style="color:#75715e"> */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span><span style="color:#66d9ef">typedef</span> <span style="color:#66d9ef">struct</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>        ulong   port;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>        <span style="color:#66d9ef">int</span>     size;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>} Devport;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span><span style="color:#66d9ef">struct</span> DevConf
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>{
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>        ulong   intnum;                 <span style="color:#75715e">/* 割り込み番号 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>        <span style="color:#66d9ef">char</span>    <span style="color:#f92672">*</span>type;                  <span style="color:#75715e">/* カードタイプ、malloced */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>        <span style="color:#66d9ef">int</span>     nports;                 <span style="color:#75715e">/* ポート数 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>        Devport <span style="color:#f92672">*</span>ports;                 <span style="color:#75715e">/* ポート自体 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>};
+</span></span></code></pre></div><p>SDカードのデバイスファイルサーバーのバインドを <strong>rpiinit.b</strong> に追加してデバイスとして見えるようにします：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">bind</span>(<span style="color:#e6db74">&#34;#S&#34;</span>, <span style="color:#e6db74">&#34;/dev&#34;</span>, <span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">MAFTER</span>);   <span style="color:#960050;background-color:#1e0010">#</span> <span style="color:#a6e22e">sdcard</span> <span style="color:#a6e22e">subsystem</span>
+</span></span></code></pre></div><p>コンパイルしてみると、すべてOKです。起動してみるとメッセージが表示されます：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>eMMC external clock 50 MHz
+</span></span></code></pre></div><p><strong>/dev</strong> を見ると、<strong>/dev/sdM0/</strong> があります：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>/dev/sdM0/ctl
+</span></span><span style="display:flex;"><span>/dev/sdM0/data
+</span></span><span style="display:flex;"><span>/dev/sdM0/raw
+</span></span></code></pre></div><p>パーティションテーブルを見るにはInfernoの <strong>disk/fdisk</strong> を使います。驚くほど普通に動きます：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>$ disk/fdisk /dev/sdM0/data
+</span></span><span style="display:flex;"><span>&gt;&gt;&gt; p
+</span></span><span style="display:flex;"><span>cylinder = 1936384 bytes
+</span></span><span style="display:flex;"><span>   p1                    0 66         (66 cylinders, 121.88 MB) FAT32LBA
+</span></span><span style="display:flex;"><span>   p2                   66 595        (529 cylinders, 976.89 MB) LINUX
+</span></span><span style="display:flex;"><span>   p3                  595 859        (264 cylinders, 487.52 MB) LINUXSWAP
+</span></span><span style="display:flex;"><span>   empty               859 2047       (1188 cylinders, 2.14 GB)
+</span></span><span style="display:flex;"><span>&gt;&gt;&gt; 
+</span></span></code></pre></div><p>Linuxが入ったSDカードのようです。<strong>/dev/sdM0/</strong> でパーティションをファイルとして見るには：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>$ disk/fdisk -p /dev/sdM0/data &gt; /dev/sdM0/ctl
+</span></span><span style="display:flex;"><span>$ ls /dev/sdM0
+</span></span><span style="display:flex;"><span>/dev/sdM0/ctl
+</span></span><span style="display:flex;"><span>/dev/sdM0/data
+</span></span><span style="display:flex;"><span>/dev/sdM0/dos
+</span></span><span style="display:flex;"><span>/dev/sdM0/linux
+</span></span><span style="display:flex;"><span>/dev/sdM0/raw
+</span></span></code></pre></div><p>私たちのシステムのルートとして使えるファイルシステムは、<strong>kfs</strong> です。これはPlan 9とInfernoで使われています。ファイル名が27バイトまでという制限があります。まずMacに戻り、SDカードを挿してMacのfdiskでLinuxパーティションのタイプを <strong>39</strong> (Plan 9) に変更しました。パーティションのサイズ（バイト数）が分かったので、<strong>dd if=/dev/zero</strong> で同じ長さのファイルを作成。emu（Mac上のInferno）を起動して、そのファイルを初期化・マウントしてみます：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>; mount -c {disk/kfs -r -b 8192 kfs.file} /n/local
+</span></span></code></pre></div><p>ブロックサイズ8KBを使用。</p>
+<p>Infernoフォルダの内容全体をSDパーティションにコピーします：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>; cp -r * /n/local/
+</span></span><span style="display:flex;"><span>cp: cannot create /n/local//os/rpi/labs/lab-03-rpi-booting-process.pdf: name too long
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>はい、ファイル名が長すぎるものがありますが、とりあえずはOKです。
+アンマウントしてSDカードをRaspberry Piに戻し、再起動、再び <strong>ctl</strong> をfdiskで初期化してマウントを試みます：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>$ mount -c {disk/kfs /dev/sdM0/plan9} /n/local
+</span></span><span style="display:flex;"><span>mount: can&#39;t dial net!{disk/kfs!styx: %q% /net.alt (/net.alt/net/clone)
+</span></span></code></pre></div><p>変だ、と思いましたが、<strong>tinysh.dis</strong> をシェルとして使っていて <strong>{}</strong> が使えないようです。おそらく <strong>ipaq</strong> のスペックファイルからコピーしたもので、依存関係が少ないと判断されたためでしょう。<strong>rpi</strong> スペックファイルを修正して本物の <strong>sh.dis</strong> をシェルとして使うようにし、再度マウント：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>; mount -c {disk/kfs -A -n main /dev/sdM0/plan9} /n/local
+</span></span><span style="display:flex;"><span>kfs needs check
+</span></span><span style="display:flex;"><span>kfs: initializing minimal user table
+</span></span><span style="display:flex;"><span>; ls /n/local
+</span></span><span style="display:flex;"><span>/n/local/.DS_Store
+</span></span><span style="display:flex;"><span>/n/local/.hg
+</span></span><span style="display:flex;"><span>/n/local/.hgignore
+</span></span><span style="display:flex;"><span>/n/local/.hgtags
+</span></span><span style="display:flex;"><span>/n/local/CHANGES
+</span></span><span style="display:flex;"><span>/n/local/DragonFly
+</span></span><span style="display:flex;"><span>/n/local/FreeBSD
+</span></span><span style="display:flex;"><span>/n/local/INSTALL
+</span></span><span style="display:flex;"><span>/n/local/DragonFly
+</span></span><span style="display:flex;"><span>/n/local/FreeBSD
+</span></span><span style="display:flex;"><span>/n/local/INSTALL
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>わーい、ファイルシステムがマウントされました！
+後で、実際にルートファイルシステムを必要なものだけで作るための具体的な手順が必要になるでしょう。</p>
+<p>ファイル：</p>
+<ul>
+<li><a href="rpi-lab23.zip">rpi-lab23.zip</a></li>
+</ul>
+
+        </p>
+        
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

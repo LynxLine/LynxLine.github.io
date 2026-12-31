@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Lab 23, жёсткий диск или SD-карта</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
+
+    <meta property="og:url" content="https://lynxline.com/ru/posts/lab-23-hard-disk-or-sd-card/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lab 23, жёсткий диск или SD-карта">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lab 23, жёсткий диск или SD-карта">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/ru/posts/lab-23-hard-disk-or-sd-card/">
+    <meta property="twitter:url" content="https://lynxline.com/ru/posts/lab-23-hard-disk-or-sd-card/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/ru/posts/lab-23-hard-disk-or-sd-card/" />
+
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/lab-23-hard-disk-or-sd-card/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/lab-23-hard-disk-or-sd-card/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/lab-23-hard-disk-or-sd-card/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/lab-23-hard-disk-or-sd-card/" />
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/lab-23-hard-disk-or-sd-card/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/lab-23-hard-disk-or-sd-card/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Услуги </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ru/posts/"><span data-feather='layers'></span> Записи </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ru/tags/"><span data-feather='tag'></span> Теги </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Контакты </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-23-hard-disk-or-sd-card/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-23-hard-disk-or-sd-card/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-23-hard-disk-or-sd-card/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-23-hard-disk-or-sd-card/" selected>
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-23-hard-disk-or-sd-card/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Услуги </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ru/posts/"><span data-feather='layers'></span> Записи </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ru/tags/"><span data-feather='tag'></span> Теги </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Контакты </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-23-hard-disk-or-sd-card/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-23-hard-disk-or-sd-card/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-23-hard-disk-or-sd-card/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-23-hard-disk-or-sd-card/" selected>
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-23-hard-disk-or-sd-card/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Lab 23, жёсткий диск или SD-карта</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">02.01.2014
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/blog">Blog</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/inferno-os">Inferno OS</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/research">Research</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>До этой лабораторной единственным способом передать информацию на нашу Raspberry Pi машину был TFTP, который скачивал ядро с машины разработчика (использовался Mac). Поскольку в ядро также включена корневая файловая система, мы можем встроить туда несколько файлов и получить минимальную файловую систему только для чтения, которая позволяет запускать dis-файлы и делать тесты, например, эксперименты с поддержкой USB.</p>
+<p>Конечно, не было никакого способа что-то сделать и сохранить результат на носителе, так как его не было. В этой лабораторной мы пытаемся создать раздел, чтобы иметь возможность сохранять файлы.</p>
+<p><img src="/posts/lab-23-hard-disk-or-sd-card/lab-23-1.png" alt="fig1"></p>
+<p>Начнём:
+Сначала сравнил файлы в <strong>port/</strong> с такими же в Plan 9. Версии Inferno были старее, поэтому взял <strong>sd.h</strong> и <strong>devsd.c</strong> из Plan 9. В Inferno нет <strong>port/sdmmc.c</strong>, поэтому этот файл тоже добавил. Проверил компиляцию в окружении Inferno и применил несколько тривиальных правок (например, <em>up-&gt;errstr</em> на <em>up-&gt;env-&gt;errstr</em>). Это было незначительно.</p>
+<p>Теперь код, специфичный для Raspberry: берём из 9pi. Нам нужен <strong>dma.c</strong>, ведь пришло время использовать DMA для быстрой передачи данных с SD. <strong>emmc.c</strong> написан Ричардом Миллером для 9pi для контроллера bcm2835 mass media. Правим <strong>rpi</strong> spec-файл, добавляем <em>sd</em> в секцию <em>dev</em>, <em>dma</em>, <em>sdmmc</em>, <em>emmc</em> в секцию <em>misc</em>. В embed-файловую систему добавляем <strong>/dis/disk/*.dis</strong>, <strong>zeros</strong>, <strong>dd</strong>.</p>
+<p>Некоторые правки нужны в заголовочных файлах: в <strong>mem.h</strong> нужно указать <em>#define BUSIO</em> для коммуникации с контроллером. Адреса должны быть те, что видит видеокор GPU, это была моя ошибка — думал, что адреса те же, что <em>PHYSIO</em>, но потом исправил.</p>
+<p>Добавляем Devport и DevConf в <strong>dat.h</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#75715e">/*
+</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#75715e"> *  hardware info about a device
+</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span><span style="color:#75715e"> */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span><span style="color:#66d9ef">typedef</span> <span style="color:#66d9ef">struct</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>        ulong   port;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>        <span style="color:#66d9ef">int</span>     size;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>} Devport;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span><span style="color:#66d9ef">struct</span> DevConf
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>{
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>        ulong   intnum;                 <span style="color:#75715e">/* interrupt number */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>        <span style="color:#66d9ef">char</span>    <span style="color:#f92672">*</span>type;                  <span style="color:#75715e">/* card type, malloced */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>        <span style="color:#66d9ef">int</span>     nports;                 <span style="color:#75715e">/* Number of ports */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>        Devport <span style="color:#f92672">*</span>ports;                 <span style="color:#75715e">/* The ports themselves */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>};
+</span></span></code></pre></div><p>Добавляем бинд SD-карты к dev-файловому серверу в <strong>rpiinit.b</strong>, чтобы увидеть его как устройство:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">bind</span>(<span style="color:#e6db74">&#34;#S&#34;</span>, <span style="color:#e6db74">&#34;/dev&#34;</span>, <span style="color:#a6e22e">sys</span><span style="color:#f92672">-</span>&gt;<span style="color:#a6e22e">MAFTER</span>);   <span style="color:#960050;background-color:#1e0010">#</span> <span style="color:#a6e22e">sdcard</span> <span style="color:#a6e22e">subsystem</span>
+</span></span></code></pre></div><p>Компилируем, всё ок. Пробуем загрузить, видим сообщение:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>eMMC external clock 50 MHz
+</span></span></code></pre></div><p>Смотрим в <strong>/dev</strong>, там есть <strong>/dev/sdM0/</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>/dev/sdM0/ctl
+</span></span><span style="display:flex;"><span>/dev/sdM0/data
+</span></span><span style="display:flex;"><span>/dev/sdM0/raw
+</span></span></code></pre></div><p>Чтобы увидеть таблицу разделов, используем <strong>disk/fdisk</strong> из Inferno. Удивительно, но работает нормально:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>$ disk/fdisk /dev/sdM0/data
+</span></span><span style="display:flex;"><span>&gt;&gt;&gt; p
+</span></span><span style="display:flex;"><span>cylinder = 1936384 bytes
+</span></span><span style="display:flex;"><span>   p1                    0 66         (66 cylinders, 121.88 MB) FAT32LBA
+</span></span><span style="display:flex;"><span>   p2                   66 595        (529 cylinders, 976.89 MB) LINUX
+</span></span><span style="display:flex;"><span>   p3                  595 859        (264 cylinders, 487.52 MB) LINUXSWAP
+</span></span><span style="display:flex;"><span>   empty               859 2047       (1188 cylinders, 2.14 GB)
+</span></span><span style="display:flex;"><span>&gt;&gt;&gt; 
+</span></span></code></pre></div><p>Похоже, на SD-карте есть Linux. Если хотим увидеть разделы как файлы в <strong>/dev/sdM0/</strong>, делаем:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>$ disk/fdisk -p /dev/sdM0/data &gt; /dev/sdM0/ctl
+</span></span><span style="display:flex;"><span>$ ls /dev/sdM0
+</span></span><span style="display:flex;"><span>/dev/sdM0/ctl
+</span></span><span style="display:flex;"><span>/dev/sdM0/data
+</span></span><span style="display:flex;"><span>/dev/sdM0/dos
+</span></span><span style="display:flex;"><span>/dev/sdM0/linux
+</span></span><span style="display:flex;"><span>/dev/sdM0/raw
+</span></span></code></pre></div><p>Теперь про файловую систему, которую можно использовать как корень нашей системы. Это <strong>kfs</strong>, используемый в Plan 9 и Inferno. Есть ограничения, например 27 байт на имя файла. Сначала вернулся на свой Mac, вставил SD-карту и с помощью Mac&rsquo;овского fdisk сменил тип Linux-раздела на <strong>39</strong> (Plan9). Узнав размер раздела в байтах, создал через <strong>dd if=/dev/zero</strong> файл той же длины. Запустил emu (Inferno на Mac) и попробовал инициализировать и смонтировать файл:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>; mount -c {disk/kfs -r -b 8192 kfs.file} /n/local
+</span></span></code></pre></div><p>Использовал блок 8KB.</p>
+<p>Скопировал всё содержимое папки Inferno на SD-раздел:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>; cp -r * /n/local/
+</span></span><span style="display:flex;"><span>cp: cannot create /n/local//os/rpi/labs/lab-03-rpi-booting-process.pdf: name too long
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>Да, некоторые имена файлов слишком длинные, но пока это нормально.
+Размонтировал, вставил SD обратно в Raspberry, загрузился, снова инициализировал <strong>ctl</strong> через fdisk и пробовал смонтировать:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>$ mount -c {disk/kfs /dev/sdM0/plan9} /n/local
+</span></span><span style="display:flex;"><span>mount: can&#39;t dial net!{disk/kfs!styx: %q% /net.alt (/net.alt/net/clone)
+</span></span></code></pre></div><p>Странно, чувствовал себя глупо, но мы использовали <strong>tinysh.dis</strong> как шелл, а он не умеет <strong>{}</strong>, думаю, скопировал из spec-файла <strong>ipaq</strong> с предположением, что ему нужно меньше зависимостей. Исправил <strong>rpi</strong> spec-файл, чтобы использовал настоящий <strong>sh.dis</strong> в качестве шелла, и снова попробовал смонтировать:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>; mount -c {disk/kfs -A -n main /dev/sdM0/plan9} /n/local
+</span></span><span style="display:flex;"><span>kfs needs check
+</span></span><span style="display:flex;"><span>kfs: initializing minimal user table
+</span></span><span style="display:flex;"><span>; ls /n/local
+</span></span><span style="display:flex;"><span>/n/local/.DS_Store
+</span></span><span style="display:flex;"><span>/n/local/.hg
+</span></span><span style="display:flex;"><span>/n/local/.hgignore
+</span></span><span style="display:flex;"><span>/n/local/.hgtags
+</span></span><span style="display:flex;"><span>/n/local/CHANGES
+</span></span><span style="display:flex;"><span>/n/local/DragonFly
+</span></span><span style="display:flex;"><span>/n/local/FreeBSD
+</span></span><span style="display:flex;"><span>/n/local/INSTALL
+</span></span><span style="display:flex;"><span>/n/local/DragonFly
+</span></span><span style="display:flex;"><span>/n/local/FreeBSD
+</span></span><span style="display:flex;"><span>/n/local/INSTALL
+</span></span><span style="display:flex;"><span>...
+</span></span></code></pre></div><p>Ура, файловая система смонтирована!
+Позже нам понадобится специфическая процедура для создания корневой файловой системы только с нужными вещами.</p>
+<p>ФАЙЛЫ:</p>
+<ul>
+<li><a href="rpi-lab23.zip">rpi-lab23.zip</a></li>
+</ul>
+
+        </p>
+        
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

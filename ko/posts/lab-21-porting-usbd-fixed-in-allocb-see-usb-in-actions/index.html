@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Lab 21, usbd 포팅, allocb 수정, USB 동작 확인</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
+
+    <meta property="og:url" content="https://lynxline.com/ko/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lab 21, usbd 포팅, allocb 수정, USB 동작 확인">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lab 21, usbd 포팅, allocb 수정, USB 동작 확인">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/ko/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/">
+    <meta property="twitter:url" content="https://lynxline.com/ko/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/ko/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" />
+
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" />
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> 서비스 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ko/posts/"><span data-feather='layers'></span> 게시물 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ko/tags/"><span data-feather='tag'></span> 태그 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> 문의하기 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" selected>
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> 서비스 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ko/posts/"><span data-feather='layers'></span> 게시물 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ko/tags/"><span data-feather='tag'></span> 태그 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> 문의하기 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" selected>
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Lab 21, usbd 포팅, allocb 수정, USB 동작 확인</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">2013년 12월 15일
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/blog">Blog</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/inferno-os">Inferno OS</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/research">Research</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>이전 Lab 20에서 <strong>/dev/usb</strong>가 우리 시스템에 연결되었습니다. 하지만 이걸 어떻게 활용할까요? 각 시스템이 USB를 다르게 다루지만, Inferno와 Plan9에서는 <strong>/dev/usb</strong>를 커널이 아닌 사용자 공간 프로세스 <strong>usbd</strong>가 관리하는 통신 파일시스템으로 다룹니다. usbd는 파일 서버와의 통신을 통해 연결을 관리하고, 연결된 USB 장치에 적절한 드라이버를 시작합니다.</p>
+<p>먼저 원래 Inferno OS의 구현을 보고 그대로 재사용할 수 있는지 살펴봤습니다. 하지만 Plan 9의 구현이 Inferno와 꽤 달라진 것 같습니다(공통 파일 서버 명명 규칙이 있었다 해도). <em>devusb.c</em>를 Plan 9/bcm에서 가져왔으므로 Plan 9와 유사한 <em>usbd</em>가 필요합니다. 그런데 Limbo 프로그램이 필요합니다!</p>
+<p>Plan 9의 <em>usbd</em>를 Inferno로 포팅하는 도전을 했습니다. 적어도 장치를 시작할 수 있는 단계까지는요. 장치를 시작할 준비가 되면, Inferno는 (Inferno의 usbd에 구현된 것처럼) 동적으로 적절한 USB Dis 드라이버를 로드/언로드하는 것을 선호합니다. 반면 Plan 9에서는 이를 관리하기 위해 별도 프로세스를 띄워야 합니다.</p>
+<p>포팅 과정 자체는 그리 복잡하지 않았고 약간의 노력으로 완료했습니다. 하지만 테스트 중에 응답의 바이트가 종종 시프트되어 USB 응답을 식별하는 데 문제가 생기는 미스터리한 현상을 발견했습니다. 문제 조사 결과, usbdwc가 32바이트 경계로 청크를 쓰는 반면 <strong>port/allocb.c</strong>에서 생성되는 메모리 블록이 8바이트(<em>BY2V</em>) 경계로 정렬되어 있다는 것이 원인이었습니다. *allocb()*를 Plan 9 버전처럼 *BLOCKALIGN (32)*를 사용하도록 수정했습니다.</p>
+<p>커널에 포함시키기 위해 다음을 추가:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span> 	/dis/lib/daytime.dis
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span> # usb support 
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>+	/dis/usb/usbd.dis /os/rpi/usb/usbd.dis
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span> 	/dis/lib/usb/usb.dis      
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span> 	/dis/lib/usb/usbmass.dis
+</span></span></code></pre></div><p>이제 Inferno를 부팅하고 최종 버전의 <strong>usbd</strong>를 시험해 봅시다:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>$ usb/usbd
+</span></span><span style="display:flex;"><span>usbd: base: /dev/usb/
+</span></span><span style="display:flex;"><span>usbd: starting: /dev/usb/ep1.0
+</span></span><span style="display:flex;"><span>usbd: start dev: class:9,       1060.38162.512
+</span></span><span style="display:flex;"><span>usbd: start dev: class:255,     1060.60416.512
+</span></span><span style="display:flex;"><span>$ ls /dev/usb
+</span></span><span style="display:flex;"><span>/dev/usb/ctl
+</span></span><span style="display:flex;"><span>/dev/usb/ep1.0
+</span></span><span style="display:flex;"><span>/dev/usb/ep2.0
+</span></span><span style="display:flex;"><span>/dev/usb/ep3.0
+</span></span><span style="display:flex;"><span>$ usbd: start dev: class:3,    3727.34.528
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>$ ls /dev/usb
+</span></span><span style="display:flex;"><span>/dev/usb/ctl
+</span></span><span style="display:flex;"><span>/dev/usb/ep1.0
+</span></span><span style="display:flex;"><span>/dev/usb/ep2.0
+</span></span><span style="display:flex;"><span>/dev/usb/ep3.0
+</span></span><span style="display:flex;"><span>/dev/usb/ep4.0
+</span></span><span style="display:flex;"><span>$
+</span></span></code></pre></div><p>여기서 보이는 것은 처음부터 존재하는 기본 루트 허브 <strong>ep1.0</strong>, 그 다음 허브 <strong>ep2.0</strong>, 아마도 이더넷 카드인 <strong>ep3.0</strong>입니다. 나중에 USB 키보드를 연결하면 <strong>ep4.0</strong>으로 장치가 나타납니다.</p>
+<p>다음 랩에서는 USB 키보드 드라이버를 구현/로드하고 작동하게 만들어 보겠습니다.</p>
+<p>파일:</p>
+<ul>
+<li><a href="/posts/lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions/rpi-lab-21.zip">rpi-lab-21.zip</a></li>
+</ul>
+
+        </p>
+        
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

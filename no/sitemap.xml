@@ -229,36 +229,8 @@
                 href="https://lynxline.com/no/tags/"
                 />
   </url><url>
-    <loc>https://lynxline.com/no/tags/data/</loc>
-    <lastmod>2026-10-05T09:00:00+02:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://lynxline.com/tags/data/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ja"
-                href="https://lynxline.com/ja/tags/data/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ko"
-                href="https://lynxline.com/ko/tags/data/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru"
-                href="https://lynxline.com/ru/tags/data/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="no"
-                href="https://lynxline.com/no/tags/data/"
-                />
-  </url><url>
     <loc>https://lynxline.com/no/tags/mcp/</loc>
-    <lastmod>2026-10-05T09:00:00+02:00</lastmod>
+    <lastmod>2026-11-22T09:00:00+02:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-us"
@@ -285,8 +257,36 @@
                 href="https://lynxline.com/no/tags/mcp/"
                 />
   </url><url>
+    <loc>https://lynxline.com/no/posts/local-rag-mcp/</loc>
+    <lastmod>2026-11-22T09:00:00+02:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://lynxline.com/posts/local-rag-mcp/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://lynxline.com/ja/posts/local-rag-mcp/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://lynxline.com/ko/posts/local-rag-mcp/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/posts/local-rag-mcp/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/local-rag-mcp/"
+                />
+  </url><url>
     <loc>https://lynxline.com/no/tags/python/</loc>
-    <lastmod>2026-10-05T09:00:00+02:00</lastmod>
+    <lastmod>2026-11-22T09:00:00+02:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-us"
@@ -311,6 +311,90 @@
                 rel="alternate"
                 hreflang="no"
                 href="https://lynxline.com/no/tags/python/"
+                />
+  </url><url>
+    <loc>https://lynxline.com/no/tags/rag/</loc>
+    <lastmod>2026-11-22T09:00:00+02:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://lynxline.com/tags/rag/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://lynxline.com/ja/tags/rag/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://lynxline.com/ko/tags/rag/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/tags/rag/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/rag/"
+                />
+  </url><url>
+    <loc>https://lynxline.com/no/tags/data/</loc>
+    <lastmod>2026-10-14T09:00:00+02:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://lynxline.com/tags/data/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://lynxline.com/ja/tags/data/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://lynxline.com/ko/tags/data/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/tags/data/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/data/"
+                />
+  </url><url>
+    <loc>https://lynxline.com/no/posts/agent-recall-mcp/</loc>
+    <lastmod>2026-10-14T09:00:00+02:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://lynxline.com/posts/agent-recall-mcp/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://lynxline.com/ja/posts/agent-recall-mcp/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://lynxline.com/ko/posts/agent-recall-mcp/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/posts/agent-recall-mcp/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/agent-recall-mcp/"
                 />
   </url><url>
     <loc>https://lynxline.com/no/posts/agent-data-artifacts-mcp/</loc>

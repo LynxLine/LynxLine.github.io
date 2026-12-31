@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="no"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Plan B for RAG: Erstatning av en skytjeneste for søk med en lokal på en dag</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='AI, MCP, Python, RAG'>
+
+    <meta property="og:url" content="https://lynxline.com/no/posts/local-rag-mcp/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Plan B for RAG: Erstatning av en skytjeneste for søk med en lokal på en dag">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Plan B for RAG: Erstatning av en skytjeneste for søk med en lokal på en dag">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/no/posts/local-rag-mcp/">
+    <meta property="twitter:url" content="https://lynxline.com/no/posts/local-rag-mcp/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/no/posts/local-rag-mcp/" />
+
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/local-rag-mcp/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/local-rag-mcp/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/local-rag-mcp/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Tjenester </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/no/posts/"><span data-feather='layers'></span> Innlegg </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/no/tags/"><span data-feather='tag'></span> Tagger </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Kontakt </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/local-rag-mcp/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/local-rag-mcp/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/local-rag-mcp/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/local-rag-mcp/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/local-rag-mcp/" selected>
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Tjenester </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/no/posts/"><span data-feather='layers'></span> Innlegg </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/no/tags/"><span data-feather='tag'></span> Tagger </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Kontakt </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/local-rag-mcp/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/local-rag-mcp/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/local-rag-mcp/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/local-rag-mcp/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/local-rag-mcp/" selected>
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Plan B for RAG: Erstatning av en skytjeneste for søk med en lokal på en dag</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">22.11.2026
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/ai">AI</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/mcp">MCP</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/python">Python</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/rag">RAG</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>En mandag ble vår skytjeneste for søk slått av, uten dato for retur. To av agentens verktøy la på toppen av det: ett finner riktig databasetabell for et spørsmål, det andre søker i produktdokumentasjonen. Uten dem svarte agenten fortsatt, men den svarte fra minne, og det er nøyaktig det et dokumentasjonsverktøy er ment å forhindre.</p>
+<p>Vi hadde to valg: vent, eller bygge en lokal erstatning. Vi bygget en på en dag. Den kjører som en liten container ved siden av agentens verktøyserver, trenger ingen skykonto, og starter på ca. ett sekund. En dag senere kom skyindeksen tilbake, så vi kunne til slutt gjøre det vi hadde hoppet over: sette begge på de samme spørsmålene og se hvor langt de var fra hverandre.</p>
+<p>Denne artikkelen fortsetter vår serie om agentverktøy over MCP. Den <a href="https://lynxline.com/posts/sandboxed-python-mcp/">første</a> ga agenten en sandboks for Python, den <a href="https://lynxline.com/posts/agent-data-artifacts-mcp/">andre</a> sendte data ved referanse, den <a href="https://lynxline.com/posts/laya-decision-model/">tredje</a> prøvde en liten beslutningsmodell for tabelloppdatering, og den <a href="https://lynxline.com/posts/agent-recall-mcp/">fjerde</a> ga agenten søkbar minne av tidligere chatter. Den brukte <a href="https://github.com/huggingface/funes">funes</a>, som lagrer sin indeks i <a href="https://lancedb.github.io/lancedb/">Lance</a>-format. Lance dukker opp igjen her.</p>
+<h2 id="hva-lokal-rag-må-erstatte">Hva &ldquo;lokal RAG&rdquo; må erstatte</h2>
+<p>En administrt søketjeneste gjør fire ting for deg:</p>
+<ol>
+<li><strong>Nøkkelordsøk</strong> (BM25) med stemming og feltvekt.</li>
+<li><strong>Vektorsøk</strong>, med en embeddingsmodell den kaller for deg ved indeksering og spørsmålstid.</li>
+<li><strong>Fusjon</strong> av de to listene (hybridsøk), og valgfritt en <strong>reranker</strong> på toppen.</li>
+<li><strong>Operasjoner</strong>: lagring, skalering, et API, nøkler.</li>
+</ol>
+<p>De tre første får plass i én Python-prosess. Den fjerde forsvinner nesten når korpuset er noen tusen dokumenter som endres med hvert release, ikke hvert minutt. Vår dokumentasjon er ca. 2 100 markdown-sider (skjermhjelp, tekniske notater, hvordan-gjør-man, releasenoter), som blir 9 000 passasjer. Det er lite. En bærbar CPU klarer det.</p>
+<h2 id="staken">Staken</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Jobb</th>
+					<th>Valg</th>
+					<th>Hvorfor</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Lagring, BM25, vektorsøk</td>
+					<td><a href="https://lancedb.github.io/lancedb/">LanceDB</a> 0.41</td>
+					<td>ett innebygd bibliotek gjør begge søk, filer på disk, ingen server</td>
+			</tr>
+			<tr>
+					<td>Embeddings</td>
+					<td><code>BAAI/bge-small-en-v1.5</code> via <a href="https://github.com/qdrant/fastembed">fastembed</a></td>
+					<td>384 dimensjoner, ONNX på CPU, 33 M parametere</td>
+			</tr>
+			<tr>
+					<td>Reranker (valgfri)</td>
+					<td><code>jinaai/jina-reranker-v1-turbo-en</code> via fastembed</td>
+					<td>liten cross-encoder, også CPU</td>
+			</tr>
+			<tr>
+					<td>Agentgrensesnitt</td>
+					<td>et MCP-verktøy (<a href="https://gofastmcp.com">FastMCP</a>) eller en ren HTTP-rute</td>
+					<td>hva agenten allerede kaller</td>
+			</tr>
+	</tbody>
+</table>
+<p>Ingen GPU, ingen modell-API, ingen vektordatabase-server. Modeller lastes ned én gang ved bygge av bildet, og containeren kjører offline.</p>
+<p><img src="/posts/local-rag-mcp/diagrams/01-architecture.svg" alt="Arkitektur: offline snapshot og bygg, runtime hybridsøk i én container"></p>
+<h2 id="steg-1-chunk-og-indekser">Steg 1: chunk og indekser</h2>
+<p>Del hver side ved dens <code>##</code>/<code>###</code> overskrifter og behold overskriftstien med passasjen. Overskriftsjusterte chunkar slår faste vinduer fordi en hjelpesides seksjoner som regel svarer på ett spørsmål hver, og overskriften er det beste oppsummeringen forfatteren ga deg.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">chunks</span>(root, max_chars<span style="color:#f92672">=</span><span style="color:#ae81ff">1600</span>):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> path <span style="color:#f92672">in</span> sorted(Path(root)<span style="color:#f92672">.</span>rglob(<span style="color:#e6db74">&#34;*.md&#34;</span>)):
+</span></span><span style="display:flex;"><span>        text <span style="color:#f92672">=</span> path<span style="color:#f92672">.</span>read_text(errors<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;ignore&#34;</span>)
+</span></span><span style="display:flex;"><span>        title <span style="color:#f92672">=</span> next(iter(re<span style="color:#f92672">.</span>findall(<span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;^# (.+)$&#34;</span>, text, re<span style="color:#f92672">.</span>M)), path<span style="color:#f92672">.</span>stem)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> section <span style="color:#f92672">in</span> re<span style="color:#f92672">.</span>split(<span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;\n(?=#{2,3} )&#34;</span>, text):
+</span></span><span style="display:flex;"><span>            heading <span style="color:#f92672">=</span> section<span style="color:#f92672">.</span>splitlines()[<span style="color:#ae81ff">0</span>]<span style="color:#f92672">.</span>lstrip(<span style="color:#e6db74">&#34;# &#34;</span>)<span style="color:#f92672">.</span>strip() <span style="color:#66d9ef">if</span> section<span style="color:#f92672">.</span>startswith(<span style="color:#e6db74">&#34;#&#34;</span>) <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">0</span>, len(section), max_chars):
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">yield</span> {<span style="color:#e6db74">&#34;path&#34;</span>: str(path<span style="color:#f92672">.</span>relative_to(root)), <span style="color:#e6db74">&#34;title&#34;</span>: title, <span style="color:#e6db74">&#34;heading&#34;</span>: heading, <span style="color:#e6db74">&#34;text&#34;</span>: section[i:i <span style="color:#f92672">+</span> max_chars]}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">build</span>(root, data_dir):
+</span></span><span style="display:flex;"><span>    rows <span style="color:#f92672">=</span> list(chunks(root))
+</span></span><span style="display:flex;"><span>    embedder <span style="color:#f92672">=</span> TextEmbedding(<span style="color:#e6db74">&#34;BAAI/bge-small-en-v1.5&#34;</span>)
+</span></span><span style="display:flex;"><span>    vectors <span style="color:#f92672">=</span> embedder<span style="color:#f92672">.</span>embed([<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;title&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74"> &gt; </span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;heading&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;text&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#66d9ef">for</span> r <span style="color:#f92672">in</span> rows], batch_size<span style="color:#f92672">=</span><span style="color:#ae81ff">64</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> r, v <span style="color:#f92672">in</span> zip(rows, vectors):
+</span></span><span style="display:flex;"><span>        r[<span style="color:#e6db74">&#34;vector&#34;</span>] <span style="color:#f92672">=</span> v<span style="color:#f92672">.</span>tolist()
+</span></span><span style="display:flex;"><span>    table <span style="color:#f92672">=</span> lancedb<span style="color:#f92672">.</span>connect(data_dir)<span style="color:#f92672">.</span>create_table(<span style="color:#e6db74">&#34;docs&#34;</span>, data<span style="color:#f92672">=</span>rows, mode<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;overwrite&#34;</span>)
+</span></span><span style="display:flex;"><span>    table<span style="color:#f92672">.</span>create_fts_index(<span style="color:#e6db74">&#34;text&#34;</span>, use_tantivy<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, language<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;English&#34;</span>, stem<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>, remove_stop_words<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
+</span></span></code></pre></div><p>Inkluder tittel og overskrift sammen med teksten. En passasje som sier &ldquo;Trykk Insert for å legge til en post&rdquo; betyr ingenting uten &ldquo;Utstyrnedetid &gt; Registrering av hendelser&rdquo; ovenfor det.</p>
+<h2 id="steg-2-hybridsøk-med-resiprokk-rangfusjon">Steg 2: hybridsøk med resiprokk rangfusjon</h2>
+<p>Kjør begge søkene, så slå dem sammen etter <strong>rang</strong>, ikke score. BM25-scores og cosinus-avstand ligger på ulike skalaer, og resiprokk rangfusjon (RRF) unngår å måtte kalibrere dem: hver liste gir et dokument <code>1 / (60 + rang)</code>, og summene bestemmer.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">search</span>(self, query, k<span style="color:#f92672">=</span><span style="color:#ae81ff">5</span>):
+</span></span><span style="display:flex;"><span>    vec <span style="color:#f92672">=</span> next(iter(self<span style="color:#f92672">.</span>embedder<span style="color:#f92672">.</span>embed([QUERY_PREFIX <span style="color:#f92672">+</span> query])))
+</span></span><span style="display:flex;"><span>    keyword <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>table<span style="color:#f92672">.</span>search(query, query_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;fts&#34;</span>)<span style="color:#f92672">.</span>with_row_id(<span style="color:#66d9ef">True</span>)<span style="color:#f92672">.</span>limit(<span style="color:#ae81ff">50</span>)<span style="color:#f92672">.</span>to_list()
+</span></span><span style="display:flex;"><span>    semantic <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>table<span style="color:#f92672">.</span>search(vec)<span style="color:#f92672">.</span>distance_type(<span style="color:#e6db74">&#34;cosine&#34;</span>)<span style="color:#f92672">.</span>with_row_id(<span style="color:#66d9ef">True</span>)<span style="color:#f92672">.</span>limit(<span style="color:#ae81ff">50</span>)<span style="color:#f92672">.</span>to_list()
+</span></span><span style="display:flex;"><span>    scores, rows <span style="color:#f92672">=</span> {}, {}
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> hits <span style="color:#f92672">in</span> (keyword, semantic):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> rank, r <span style="color:#f92672">in</span> enumerate(hits):
+</span></span><span style="display:flex;"><span>            scores[r[<span style="color:#e6db74">&#34;_rowid&#34;</span>]] <span style="color:#f92672">=</span> scores<span style="color:#f92672">.</span>get(r[<span style="color:#e6db74">&#34;_rowid&#34;</span>], <span style="color:#ae81ff">0</span>) <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span> <span style="color:#f92672">/</span> (<span style="color:#ae81ff">60</span> <span style="color:#f92672">+</span> rank <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>            rows[r[<span style="color:#e6db74">&#34;_rowid&#34;</span>]] <span style="color:#f92672">=</span> r
+</span></span><span style="display:flex;"><span>    top <span style="color:#f92672">=</span> [rows[i] <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> sorted(scores, key<span style="color:#f92672">=</span>scores<span style="color:#f92672">.</span>get, reverse<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)[:max(k, <span style="color:#ae81ff">10</span>)]]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>reranker:
+</span></span><span style="display:flex;"><span>        ce <span style="color:#f92672">=</span> list(self<span style="color:#f92672">.</span>reranker<span style="color:#f92672">.</span>rerank(query, [<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;title&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74"> &gt; </span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;heading&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">{</span>r[<span style="color:#e6db74">&#39;text&#39;</span>][:<span style="color:#ae81ff">1000</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span> <span style="color:#66d9ef">for</span> r <span style="color:#f92672">in</span> top]))
+</span></span><span style="display:flex;"><span>        top <span style="color:#f92672">=</span> [r <span style="color:#66d9ef">for</span> _, r <span style="color:#f92672">in</span> sorted(zip(ce, top), key<span style="color:#f92672">=</span><span style="color:#66d9ef">lambda</span> p: <span style="color:#f92672">-</span>p[<span style="color:#ae81ff">0</span>])]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> top[:k]
+</span></span></code></pre></div><p><code>QUERY_PREFIX</code> er instruksjonen bge-modellene ble trent med på spørsmålssiden (&ldquo;Represent this sentence for searching relevant passages: &ldquo;). Passasjer embeddes uten det.</p>
+<h2 id="steg-3-eksponer-som-et-verktøy">Steg 3: eksponer som et verktøy</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>mcp <span style="color:#f92672">=</span> FastMCP(<span style="color:#e6db74">&#34;local-docs&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@mcp.tool</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">search_documentation</span>(query: str, k: int <span style="color:#f92672">=</span> <span style="color:#ae81ff">5</span>) <span style="color:#f92672">-&gt;</span> list[dict]:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Søk i produktdokumentasjonen. Returnerer passasjer med filsti og overskrift; siter stien.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> search(query, min(k, <span style="color:#ae81ff">10</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>mcp<span style="color:#f92672">.</span>run(transport<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;http&#34;</span>, host<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;0.0.0.0&#34;</span>, port<span style="color:#f92672">=</span><span style="color:#ae81ff">8080</span>)
+</span></span></code></pre></div><p>Det er den hele generiske versjonen: ca. 90 linjer, testet på et 300-siders utvalg (686 passasjer indeksert på 70 s på en bærbar, 0,5–0,7 s per verktøykall med reranker på).</p>
+<h2 id="steg-4-den-delen-som-er-spesifikk-for-deg">Steg 4: den delen som er spesifikk for deg</h2>
+<p>Den generiske røren får deg det meste av veien. Resten kom fra eval-mengden, ikke fra biblioteket. I vår produksjonsversjon endret disse tallene:</p>
+<ul>
+<li><strong>Strukturert felt får egne vekter.</strong> BM25 kjører over flere felt: <code>title</code> ×3, skjermnavn og kode ×3, <code>headings</code> ×2, <code>text</code> ×1.</li>
+<li><strong>Koder i spørsmålet er eksakte signaler.</strong> Når et spørsmål navngir en sidekode (<code>MT.0020</code>), er den skjermens egen hjelpeside festet til toppen. Embeddings suer ut koder; et filter gjør det ikke.</li>
+<li><strong>Manualer slår releasenotater</strong>, med mindre spørsmålet spør om en versjon eller et release. Releasenotater nevner alt og forklarer ingenting.</li>
+<li><strong>Maks to passasjer per side</strong>, så en lang side ikke kan fylle hele resultatlisten.</li>
+<li><strong>Populæritet som prior</strong> (for tabelloppdaging-verktøyet): en tabell som mange andre tabellbeskrivelser nevner er mer sannsynlig svaret enn en usynlig view med liknende navn. Den enkle prioren ga vår største gevinst der.</li>
+</ul>
+<p>Hver av disse er en linje eller to med scoring-kode, justert mot et fast spørsmålsett (<code>hit@k</code>, MRR) og kjørt på nytt etter hver endring. Uten det settet ville vi ha justert på følelse.</p>
+<h2 id="steg-5-gjør-oppstart-kjedelig">Steg 5: gjør oppstart kjedelig</h2>
+<p>Embedding av 9 000 passasjer tar ca. 22 minutter på en bærbar CPU, så containeren må aldri gjøre det ved oppstart. Vi deler røren i tre stadier:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Stadium</th>
+					<th>Når</th>
+					<th>Kostnad</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>snapshot</code>: korpus → parquet med rader og float16 vektorer</td>
+					<td>når docs endres; resultatet commitres</td>
+					<td>full kjøring ca. 25 min på bærbar, minutter på mange-kjerne boks; uendrede passasjer gjenbruker sine vektorer (nøkklet med hash av modellnavn og tekst)</td>
+			</tr>
+			<tr>
+					<td><code>build</code>: parquet → Lance-tabeller og fulltekst-indekser</td>
+					<td><code>docker build</code></td>
+					<td>3 s</td>
+			</tr>
+			<tr>
+					<td><code>serve</code>: åpner tabeller, laster modeller</td>
+					<td>container start</td>
+					<td>1–2 s</td>
+			</tr>
+	</tbody>
+</table>
+<p>Begge korpusa (dokumentasjon og tabellbeskrivelser) kommer til en 12 MB parquet-snapshot. Modeller bakes inn i bildet, og containeren kjører med <code>HF_HUB_OFFLINE=1</code> og er klar på 4 s med nettverk deaktivert. Ledig minne er ca. 200 MB.</p>
+<h2 id="sammenligningen-vi-ikke-kunne-gjøre-før">Sammenligningen vi ikke kunne gjøre før</h2>
+<p>Når skyindeksen kom tilbake, kjørte vi begge systemer på 15 dokumentasjonsspørsmål fra vår agent-scoring-suite. Hvert spørsmål har et sett med gyldne sidekoder: sidene et korrekt svar må sitere. Et resultat teller som treff på rang <em>n</em> hvis den <em>n</em>-te passasjen tilhører, eller nevner, en av disse sidene. Begge indeksene er bygget fra samme markdown-kunnskapsbase.</p>
+<p>På sky-siden prøvde vi tre moduser på samme indeks: nøkkelord kun, hybrid (nøkkelord pluss <code>text-embedding-3-small</code> vektorer, 1 536 dimensjoner), og hybrid med tjenestens semantiske reranker. Hvert spørsmål ble spurt to ganger: som det korte søkespørsmålet en agent skriver, og som det rå brukerspørsmålet.</p>
+<p><strong>Agent-stil spørsmål</strong> (f.eks. <em>&ldquo;utstyr nedetid registreringsskjerm&rdquo;</em>):</p>
+<table>
+	<thead>
+			<tr>
+					<th>System</th>
+					<th>hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+					<th>p50-latens</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Lokal: hybrid + rerank</td>
+					<td>0.60</td>
+					<td>0.87</td>
+					<td>0.71</td>
+					<td>0.99 s</td>
+			</tr>
+			<tr>
+					<td>Lokal: hybrid, ingen rerank</td>
+					<td>0.60</td>
+					<td>0.80</td>
+					<td>0.70</td>
+					<td><strong>0.03 s</strong></td>
+			</tr>
+			<tr>
+					<td>Sky: nøkkelord</td>
+					<td>0.40</td>
+					<td>0.80</td>
+					<td>0.57</td>
+					<td>0.87 s</td>
+			</tr>
+			<tr>
+					<td>Sky: hybrid</td>
+					<td><strong>0.67</strong></td>
+					<td><strong>1.00</strong></td>
+					<td><strong>0.81</strong></td>
+					<td>1.10 s</td>
+			</tr>
+			<tr>
+					<td>Sky: hybrid + semantisk rerank</td>
+					<td>0.53</td>
+					<td>0.80</td>
+					<td>0.67</td>
+					<td>1.18 s</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Rå brukerspørsmål</strong> (f.eks. <em>&ldquo;Hvordan registreres utstyrsnedetid? Er det det samme som en planlagt avbrudd, og hvor registrerer jeg det?&rdquo;</em>):</p>
+<table>
+	<thead>
+			<tr>
+					<th>System</th>
+					<th>hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+					<th>p50-latens</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Lokal: hybrid + rerank</td>
+					<td>0.47</td>
+					<td>0.87</td>
+					<td><strong>0.64</strong></td>
+					<td>1.11 s</td>
+			</tr>
+			<tr>
+					<td>Lokal: hybrid, ingen rerank</td>
+					<td>0.47</td>
+					<td>0.80</td>
+					<td>0.57</td>
+					<td><strong>0.04 s</strong></td>
+			</tr>
+			<tr>
+					<td>Sky: nøkkelord</td>
+					<td>0.27</td>
+					<td>0.67</td>
+					<td>0.47</td>
+					<td>0.92 s</td>
+			</tr>
+			<tr>
+					<td>Sky: hybrid</td>
+					<td>0.47</td>
+					<td><strong>0.93</strong></td>
+					<td>0.63</td>
+					<td>1.17 s</td>
+			</tr>
+			<tr>
+					<td>Sky: hybrid + semantisk rerank</td>
+					<td><strong>0.53</strong></td>
+					<td>0.73</td>
+					<td>0.61</td>
+					<td>1.31 s</td>
+			</tr>
+	</tbody>
+</table>
+<p>Hvordan tolke dette:</p>
+<ul>
+<li><strong>Sky-hybrid er best system på rene spørsmål.</strong> Det fant en gylden side i top 5 for alle 15. Dens større embeddingsmodell viser seg her, spesielt på korte spørsmål med lite nøkkelord-overlapp.</li>
+<li><strong>På rå spørsmål er de to like gode</strong> (MRR 0.64 vs 0.63). Lange, babblyte spørsmål trenger reranker; uten den faller lokal MRR til 0,57.</li>
+<li><strong>Nøkkelord-kun-søk er klart verre</strong> på begge sider. Hvis din &ldquo;lokal RAG&rdquo; er bare BM25, taper du 15–25 MRR-poeng.</li>
+<li><strong>Skyens semantiske reranker hjalp ikke</strong> på dette settet. Den flyttet noen gyldne sider opp til rang 1 og presset andre ut av top 5. Mål før du betaler for det.</li>
+<li><strong>Femten spørsmål er et lite utvalg.</strong> Ett spørsmål flytter hit@k med 0,067. Behandle forskjeller under ca. 0,1 som støy. På vår fulle 69-spørsmål dokumentasjonssett scorer lokal motor hit@5 0,83, MRR 0,64, konsistent med tallene over.</li>
+</ul>
+<h3 id="tabelloppdaging-der-domene-regler-betaler-seg">Tabelloppdaging: der domene-regler betaler seg</h3>
+<p>Det andre verktøyet kartlegger et spørsmål til én av ca. 3 300 tabellbeskrivelser. Skyindeksen har samme beskrivelser (3 298 dokumenter, <code>text-embedding-3-small</code> vektorer, semantisk konfigurasjon). Samme prosedyre: 15 spørsmål fra suiten, gyldne = tabellene et korrekt svar bruker.</p>
+<table>
+	<thead>
+			<tr>
+					<th>System</th>
+					<th>Agent-spørsmål: hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+					<th>Rått spørsmål: hit@1</th>
+					<th>hit@5</th>
+					<th>MRR</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Lokal: hybrid + priorer + rerank</td>
+					<td><strong>0.53</strong></td>
+					<td><strong>0.87</strong></td>
+					<td><strong>0.67</strong></td>
+					<td><strong>0.67</strong></td>
+					<td><strong>0.80</strong></td>
+					<td><strong>0.72</strong></td>
+			</tr>
+			<tr>
+					<td>Sky: nøkkelord</td>
+					<td>0.27</td>
+					<td>0.33</td>
+					<td>0.33</td>
+					<td>0.13</td>
+					<td>0.40</td>
+					<td>0.26</td>
+			</tr>
+			<tr>
+					<td>Sky: hybrid</td>
+					<td>0.27</td>
+					<td>0.53</td>
+					<td>0.40</td>
+					<td>0.27</td>
+					<td>0.73</td>
+					<td>0.49</td>
+			</tr>
+			<tr>
+					<td>Sky: hybrid + semantisk rerank</td>
+					<td>0.47</td>
+					<td><strong>0.87</strong></td>
+					<td>0.62</td>
+					<td>0.33</td>
+					<td>0.73</td>
+					<td>0.49</td>
+			</tr>
+	</tbody>
+</table>
+<p>Her snur bildet. Tabellnavn er tette forkortelser og mange tabeller deler de fleste ordene sine (&ldquo;daglige summer per sted&rdquo;, &ldquo;månedlige summer per sted&rdquo;, en skrivebeskyttet daglig oppsummering av det samme). Generell relevans kan ikke skille dem; popularitetsprior, tidskorn-vinkling (&ldquo;daglig&rdquo;, &ldquo;månedlig&rdquo;) og utvidelse av forkortelser i navn kan. Skyens semantiske reranker tjener sin kostnad på denne indeksen (MRR 0,40 → 0,62 på agent-spørsmål), men ligger langt bakpå på rå spørsmål.</p>
+<p><strong>En ærlig forbehold for begge verktøy:</strong> de lokale vektene ble justert på suiten disse 15 spørsmålene kommer fra. Det er en in-sample-fordeel skyindeksen ikke har. Det betyr mest for tabelloppdaging, der reglene er mest spesifikke. Les tabelloppdaging-gapen som &ldquo;domene-regler er verdt mye&rdquo;, ikke som &ldquo;den lokale motoren er generelt bedre&rdquo;.</p>
+<h2 id="hvor-raskt-er-det">Hvor raskt er det?</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Steg</th>
+					<th>Median</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Embedd spørsmålet (bge-small)</td>
+					<td>13 ms</td>
+			</tr>
+			<tr>
+					<td>BM25 + vektorsøk, top 100 hver</td>
+					<td>30–40 ms</td>
+			</tr>
+			<tr>
+					<td>Cross-encoder rerank, 20 passasjer</td>
+					<td>~1 000 ms</td>
+			</tr>
+			<tr>
+					<td>Cross-encoder rerank, 10 passasjer</td>
+					<td>~500 ms</td>
+			</tr>
+			<tr>
+					<td>Henting er effektivt gratis; reranker er der tiden går. Reranking av 10 passasjer i stedet for 20 halverte kostnaden uten endring på agent-stil spørsmål (MRR 0,71 begge) og et lite tap på rå spørsmål (0,64 → 0,61). Hvis agenten skriver gode søkespørsmål, som en verktøybeskrivelse kan be om, kan du slå av reranker og svare på ca. 40 ms.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<p>Sky-tallene inkluderer rundturen fra en bærbar i Europa til en US-region og, i hybrid-modus, tjenestens eget kall til embeddingsmodellen. I samme region ville de vært lavere. De lokale tallene har ingen nettverk-hopp i det hele tatt.</p>
+<h2 id="fordeler-og-ulemper">Fordeler og ulemper</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Lokal</th>
+					<th>Skysøketjeneste</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Ingen konto, ingen nøkler, ingen utgående trafikk: docs forlater aldri boksen</td>
+					<td>Administrert: skalering, tilgjengelighet, sikkerhetsgjennomgang gjort av noen andre</td>
+			</tr>
+			<tr>
+					<td>Indeks er en fil: versjonert med koden, reproduserbar, diffbar</td>
+					<td>Indeks lever i tjenesten; rebuilding er en pipeline, ikke en commit</td>
+			</tr>
+			<tr>
+					<td>Hver rangering-regel er din å endre og teste (tabelloppdaging: MRR 0,72 vs 0,49 på rå spørsmål)</td>
+					<td>Rangering-kneb begrenset til hva tjenesten eksponerer</td>
+			</tr>
+			<tr>
+					<td>30–40 ms uten rerank</td>
+					<td>Større embeddingsmodeller tilgjengelig out of the box</td>
+			</tr>
+			<tr>
+					<td>Kjører i luftgap og kunde-vertede installasjoner</td>
+					<td>Håndterer millioner dokumenter og hyppige oppdateringer</td>
+			</tr>
+			<tr>
+					<td>Du eier tuning, modelloppdateringer og eval-settet</td>
+					<td>Bedre første-forsøk-kvalitet på korte, generiske spørsmål (dok: MRR 0,81 vs 0,71)</td>
+			</tr>
+			<tr>
+					<td>~2 GB bilde med modeller og runtime; CPU-tung reranker</td>
+					<td>En fast månedlig regning per søkeenhet, pluss embedding-kall</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="hva-du-kan-forvente-hvis-du-gjør-dette">Hva du kan forvente hvis du gjør dette</h2>
+<ul>
+<li><strong>Dag én:</strong> den generiske røren ovenfor, en container, og agentens verktøy byttet til den. Agenten siterer reelle sider igjen.</li>
+<li><strong>Dag to:</strong> et eval-sett på 50–100 reelle spørsmål med kjente svar, og domene-reglene fra Steg 4. Det er der du kommer nær skyens hybrid-modus.</li>
+<li><strong>Løpende:</strong> kjør <code>snapshot</code> på nytt når docs endres, og kjør eval på nytt når du rører en vekt. Å bytte embeddingsmodell betyr re-embedding av alt, så velg én og hold fast ved den.</li>
+<li><strong>Ikke for:</strong> korpusa som endres minutt for minutt, millioner dokumenter, eller mange språk (bge-small er engelsk; det finnes flerspråklige modeller, men evaluer dem først).</li>
+</ul>
+<h2 id="begrensninger">Begrensninger</h2>
+<ul>
+<li><strong>Embeddingsstørrelse betyr noe på korte spørsmål.</strong> En 384-dimensjonell CPU-modell er billig og god, men ikke så god som en 1 536-dimensjonell API-modell på korte, lave-overlapp-spørsmål. Domene-regler og en reranker lukker mesteparten av gapet; de sletter det ikke.</li>
+<li><strong>Cross-encoderen er en CPU-skatte.</strong> Omtrent et sekund for 20 passasjer. Dimensjonér containeren for det, eller begrens til lange spørsmål.</li>
+<li><strong>Eval-settet er produktet.</strong> Hvert tall i denne artikkelen kommer fra et spørsmålsett noen måtte skrive og vurdere. Uten ett kan du ikke si om en endring hjalp, og du kan ikke sammenligne med noe.</li>
+<li><strong>Justert in-sample.</strong> Våre vekter kom fra samme spørsmålssett som sammenligningen. En fair re-match trenger et holdt-ut sett skrevet etter justering.</li>
+</ul>
+<h2 id="oppsummering">Oppsummering</h2>
+<p>En skysøkindeks er praktisk, ikke uunngåelig. For et korpus på noen tusen dokumenter får du en virkelig erstatning på en dag med en innebygd motor med BM25 og vektorer, en liten CPU-embeddingsmodell og resiprokk rangfusjon. Med en håndfull domene-regler og en reranker, lander du innenfor støy av skyens hybrid-modus på dokumentasjonsspørsmål, et steg bakpå på rene korte spørsmål, og godt foran på tabelloppdaging, der domene-reglene gjør jobben. I retur er indeksen en fil i ditt repo, rangeringen er kode du kan teste, og ingenting forlater maskinen. Røren er den enkle delen. Det vi ville bygge først neste gang er spørsmålsettet.</p>
+
+        </p>
+        
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

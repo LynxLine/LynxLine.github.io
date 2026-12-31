@@ -52,6 +52,8 @@
     
     <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/local-rag-mcp/" />
     
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/local-rag-mcp/" />
+    
     
     <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/local-rag-mcp/" />
     
@@ -89,6 +91,17 @@
                 if (choice === "en") return;
                 var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
                 if (choice === "ru" || new RegExp("^" + "ru" + "\\b", "i").test(lang)) location.replace("/ru/posts/local-rag-mcp/");
+            } catch (e) {}
+        })();
+    </script>
+    
+    <script>
+        (function () {
+            try {
+                var choice = localStorage.getItem("lang-choice");
+                if (choice === "en") return;
+                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+                if (choice === "no" || new RegExp("^" + "no" + "\\b", "i").test(lang)) location.replace("/no/posts/local-rag-mcp/");
             } catch (e) {}
         })();
     </script>
@@ -176,6 +189,10 @@
         Русский
       </option>
     
+      <option value="/no/posts/local-rag-mcp/" >
+        Norsk
+      </option>
+    
   </select>
 </div>
 
@@ -240,6 +257,10 @@
     
       <option value="/ru/posts/local-rag-mcp/" >
         Русский
+      </option>
+    
+      <option value="/no/posts/local-rag-mcp/" >
+        Norsk
       </option>
     
   </select>

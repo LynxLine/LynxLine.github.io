@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>RAG on LynxLine</title>
+		<link>https://lynxline.com/no/tags/rag/</link>
+		<description>Recent content in RAG on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>no</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 22 Nov 2026 09:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/no/tags/rag/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Plan B for RAG: Erstatning av en skytjeneste for søk med en lokal på en dag</title>
+				<link>https://lynxline.com/no/posts/local-rag-mcp/</link>
+				<pubDate>Sun, 22 Nov 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/local-rag-mcp/</guid>
+				<description>&lt;p&gt;En mandag ble vår skytjeneste for søk slått av, uten dato for retur. To av agentens verktøy la på toppen av det: ett finner riktig databasetabell for et spørsmål, det andre søker i produktdokumentasjonen. Uten dem svarte agenten fortsatt, men den svarte fra minne, og det er nøyaktig det et dokumentasjonsverktøy er ment å forhindre.&lt;/p&gt;&#xA;&lt;p&gt;Vi hadde to valg: vent, eller bygge en lokal erstatning. Vi bygget en på en dag. Den kjører som en liten container ved siden av agentens verktøyserver, trenger ingen skykonto, og starter på ca. ett sekund. En dag senere kom skyindeksen tilbake, så vi kunne til slutt gjøre det vi hadde hoppet over: sette begge på de samme spørsmålene og se hvor langt de var fra hverandre.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

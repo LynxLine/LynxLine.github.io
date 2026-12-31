@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="no"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Lær agenten din å huske: Søkbar samtalehistorikk over MCP</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='AI, MCP, Python, Data'>
+
+    <meta property="og:url" content="https://lynxline.com/no/posts/agent-recall-mcp/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lær agenten din å huske: Søkbar samtalehistorikk over MCP">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lær agenten din å huske: Søkbar samtalehistorikk over MCP">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/no/posts/agent-recall-mcp/">
+    <meta property="twitter:url" content="https://lynxline.com/no/posts/agent-recall-mcp/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/no/posts/agent-recall-mcp/" />
+
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/agent-recall-mcp/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/agent-recall-mcp/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/agent-recall-mcp/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/agent-recall-mcp/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/agent-recall-mcp/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/agent-recall-mcp/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Tjenester </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/no/posts/"><span data-feather='layers'></span> Innlegg </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/no/tags/"><span data-feather='tag'></span> Tagger </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Kontakt </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/agent-recall-mcp/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/agent-recall-mcp/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/agent-recall-mcp/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/agent-recall-mcp/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/agent-recall-mcp/" selected>
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Tjenester </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/no/posts/"><span data-feather='layers'></span> Innlegg </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/no/tags/"><span data-feather='tag'></span> Tagger </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Kontakt </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/agent-recall-mcp/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/agent-recall-mcp/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/agent-recall-mcp/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/agent-recall-mcp/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/agent-recall-mcp/" selected>
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Lær agenten din å huske: Søkbar samtalehistorikk over MCP</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">14.10.2026
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/ai">AI</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/mcp">MCP</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/python">Python</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/data">Data</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>Hver chat med en agent starter fra null. Mandag gjennomgår noen utdata fra to sider med assistenten, noterer hvem som eier hvilken oppfølging og avgjør en budsakssak. Torsdag åpner de en ny chat og spør &ldquo;hva bestemte vi om N-11?&rdquo;, og agenten har ingen anelse om hva N-11 er. Brukeren scroller tilbake, kopierer, limer inn og forklarer alt på nytt.</p>
+<p>Denne artikkelen viser hvordan vi lukket denne gapen med svært lite kode. Agenten får ett verktøy, <code>recall_my_conversations</code>, som søker brukerens egne tidligere chatter og returnerer datert tekst. Søkemotoren er <a href="https://github.com/huggingface/funes">funes</a>, et open-source-prosjekt vi gjenbruker i stedet for å skrive vår egen. Limet er en liten <a href="https://gofastmcp.com">FastMCP</a> server, og alt kjører i én container.</p>
+<p>Dette er den tredje delen i en serie om agentverktøy over MCP. Den <a href="https://lynxline.com/posts/sandboxed-python-mcp/">første</a> ga agenten et trygt sted å kjøre Python. Den <a href="https://lynxline.com/posts/agent-data-artifacts-mcp/">andre</a> holdt bulkdata unna transkripsjonen ved å sende referanser i stedet for rader. Denne lar agenten slå opp ting i transkripsjonene selv.</p>
+<h2 id="husk-er-ikke-minne-og-det-er-greit">Husk er ikke minne, og det er greit</h2>
+<p>&ldquo;Agentminne&rdquo; betyr vanligvis noe ambisiøst: et system som trekker ut fakta fra samtaler, holder en profil oppdatert, løser motstridigheter og stille leder riktig kontekst inn i hvert prompt. Det er vanskelig å bygge og vanskelig å stole på. Når det går galt, &ldquo;husker&rdquo; agenten noe du aldri sa, og ingen kan se hvor det kom fra.</p>
+<p>Vi ville ha noe enklere, som fungerer mer som en person som søker i sin egen e-post:</p>
+<ul>
+<li>Fortiden forblir nøyaktig som den skjedde. Ingenting blir oppsummert, omskrevet eller slått sammen.</li>
+<li>Agenten bestemmer selv når den skal se tilbake, ved å kalle et verktøy.</li>
+<li>Det som kommer tilbake er <strong>ordrett passasjer med dato</strong>, så agenten kan sitere dem og brukeren kan sjekke dem.</li>
+<li>Hvis ingenting relevant kommer tilbake, sier agenten det.</li>
+</ul>
+<p>Husk gir agenten <strong>tips til fortiden</strong>. Det gir den ikke en modell av brukeren. Agenten resonnerer fortsatt fra bunn av hver gang, men den trenger ikke lenger å <em>jobbe</em> fra bunn. Den kan plukke opp parametrene den brukte i fjor uke, eieren den noterte, eller beslutningen som ble tatt, i stedet for å be brukeren gjenta dem.</p>
+<p>Det viser seg å være det meste av verdien, med en brøkdel av risikoen.</p>
+<h2 id="ikke-oppfinn-hjulet-på-nytt-funes">Ikke oppfinn hjulet på nytt: funes</h2>
+<p>Å søke i tidligere agentsesjoner er et løst problem for kodingsagenter. funes, fra Hugging Face, er en &ldquo;varig, søkbar minne av dine tidligere agentsesjoner&rdquo;. Det indekserer Claude Code, Codex og lignende transkripsjoner så agenten kan huske tidligere arbeid. (Vi brukte det mens vi forberedte denne artikkelen for å finne våre egne tidligere utkast.)</p>
+<p>Hva som gjør det til et godt valg for et produkt, og ikke bare for en utvikler-laptop:</p>
+<ul>
+<li><strong>En binær, ingen tjenester.</strong> En enkel Rust-kjørbarfil med et innebygd lagringsmotor (<a href="https://github.com/lancedb/lance">Lance</a>). Det er ingen databaseserver, vektortjeneste eller kø å kjøre.</li>
+<li><strong>Ingen LLM inne.</strong> Henting kjører på to små lokale modeller, <a href="https://huggingface.co/BAAI/bge-small-en-v1.5">bge-small-en-v1.5</a> embedder og en valgfri <a href="https://huggingface.co/BAAI/bge-reranker-base">bge-reranker-base</a> cross-encoder. Ingenting forlater containeren, og husk kan ikke halle. Det returnerer bare tekst som eksisterer.</li>
+<li><strong>En minne er en katalog.</strong> <code>FUNES_HOME=/noen/katalog</code> gir en uavhengig minne. Én katalog per bruker er all tenant-isolering lagringslaget trenger.</li>
+<li><strong>Et enkelt inngangsformat.</strong> Det indekserer <code>.funes.jsonl</code> filer: én linje per melding med en sesjons-id, et sekvensnummer, en tidsstempel, en rolle og tekstblokker. Ethvert chatsystem kan produsere det.</li>
+<li><strong>Lese-verber laget for agenter:</strong> <code>recall</code> (rangert søk), <code>get</code> (les et område av en sesjon), <code>scan</code> (eksakt streng i én sesjon), <code>sessions</code>, <code>sketch</code>.</li>
+<li><strong>Tillatende lisenser:</strong> funes er Apache-2.0, begge modellene er MIT.</li>
+</ul>
+<h3 id="slik-fungerer-recall-internt">Slik fungerer recall internt</h3>
+<p><img src="/posts/agent-recall-mcp/diagrams/04-inside-funes.png" alt="Inside funes recall"></p>
+<p>Et spørsmål går to veier samtidig. En tett vektorsøk finner passasjer med lik <em>betydning</em> (&ldquo;arbeidsordre&rdquo; finner &ldquo;ticket&rdquo;). Et BM25 fulltekstsøk finner eksakte <em>tokens</em> som <code>MT-4471</code> eller <code>N-11</code>, som embeddings håndterer dårlig. De to rangerte listene slås sammen med reciprokk rangfusjon, og hvert treff kommer med sine nabovendinger, så agenten ser spørsmålet som ledet til et svar så vel som svaret.</p>
+<p>Vi så samme splittelse i vårt <a href="https://lynxline.com/posts/laya-decision-model/">tabellnavn-oppdragseksperiment</a>. Tett og leksikalsk søk feiler på ulike spørsmål, og å fuse dem er billig forsikring. funes gjør det out of the box.</p>
+<p>Den valgfrie tredje fasen er en cross-encoder som vektlegger puljen på nytt. funes skrur den på når kandidatpuljen er minst fire ganger <code>k</code>. Det koster omtrent tre sekunder og 1,6 GB RAM per kall (tall nedenfor). For konversasjonshusk holder vi den av: puljen forblir under <code>4 × k</code>, og agenten kompenserer ved å spørre på nytt med andre ord når første forsøk feiler.</p>
+<h2 id="arkitekturen">Arkitekturen</h2>
+<p><img src="/posts/agent-recall-mcp/diagrams/01-architecture.png" alt="Arkitektur"></p>
+<p>Det er to baner, og de bruker bevisst ulike legitimasjon:</p>
+<ul>
+<li><strong>Skrivebane (stiplet).</strong> Chat-gatewayen ser allerede hver melding, så den videresender hver ferdig vending til recall-serveren over en intern rute beskyttet av en delt nøkkel. Agent-plattformen er ikke involvert. Den kan ikke skrive til minnet, og en prompt-injeksjon kan ikke plantere &ldquo;minner&rdquo;.</li>
+<li><strong>Lesebane.</strong> Agenten kaller <code>recall_my_conversations</code> som ethvert annet MCP-verktøy. Serveren tar brukeren fra anroperens token og søker kun i den brukerens katalog. Spørsmålsteksten velger aldri hvis minne som søkes i.</li>
+</ul>
+<p>Agent-plattformen kan være hva som helst som snakker MCP. Vi bygget dette først inne i en produksjons-copilot som kjørte på en kommersiell agent-plattform, med en Java MCP-server. Demoen under er en selvstendig Python-versjon av samme design.</p>
+<h2 id="skrivebane-videresend-ferdige-vendinger">Skrivebane: videresend ferdige vendinger</h2>
+<p><img src="/posts/agent-recall-mcp/diagrams/02-write-path.png" alt="Skrivebane"></p>
+<p>Gatewayen posterer <strong>hele samtalen hittil</strong> etter hver vending. Det høres sløsing ut, men det gjør skrivingen idempotent: serveren overskriver én fil per samtale atomisk, og funes, som holder styr på hva det allerede har innbygd, behandler kun ny tekst.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#a6e22e">@mcp.custom_route</span>(<span style="color:#e6db74">&#34;/turns&#34;</span>, methods<span style="color:#f92672">=</span>[<span style="color:#e6db74">&#34;POST&#34;</span>])
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">async</span> <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">ingest</span>(request: Request) <span style="color:#f92672">-&gt;</span> JSONResponse:
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> hmac<span style="color:#f92672">.</span>compare_digest(request<span style="color:#f92672">.</span>headers<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;x-ingest-key&#34;</span>, <span style="color:#e6db74">&#34;&#34;</span>), INGEST_KEY):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> JSONResponse({<span style="color:#e6db74">&#34;error&#34;</span>: <span style="color:#e6db74">&#34;unauthorized&#34;</span>}, status_code<span style="color:#f92672">=</span><span style="color:#ae81ff">401</span>)
+</span></span><span style="display:flex;"><span>    body <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> request<span style="color:#f92672">.</span>json()
+</span></span><span style="display:flex;"><span>    user, cid <span style="color:#f92672">=</span> body<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;user&#34;</span>), body<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;conversation_id&#34;</span>, <span style="color:#e6db74">&#34;&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> user <span style="color:#f92672">or</span> <span style="color:#f92672">not</span> re<span style="color:#f92672">.</span>fullmatch(<span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;[A-Za-z0-9_-]{1,128}&#34;</span>, cid):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> JSONResponse({<span style="color:#e6db74">&#34;error&#34;</span>: <span style="color:#e6db74">&#34;user and a safe conversation_id are required&#34;</span>}, status_code<span style="color:#f92672">=</span><span style="color:#ae81ff">400</span>)
+</span></span><span style="display:flex;"><span>    payload <span style="color:#f92672">=</span> to_funes_jsonl(cid, body<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;turns&#34;</span>, []))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    src <span style="color:#f92672">=</span> home(user) <span style="color:#f92672">/</span> <span style="color:#e6db74">&#34;src&#34;</span>
+</span></span><span style="display:flex;"><span>    src<span style="color:#f92672">.</span>mkdir(parents<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>, exist_ok<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
+</span></span><span style="display:flex;"><span>    tmp <span style="color:#f92672">=</span> src <span style="color:#f92672">/</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;.</span><span style="color:#e6db74">{</span>cid<span style="color:#e6db74">}</span><span style="color:#e6db74">.tmp&#34;</span>
+</span></span><span style="display:flex;"><span>    tmp<span style="color:#f92672">.</span>write_text(payload)
+</span></span><span style="display:flex;"><span>    tmp<span style="color:#f92672">.</span>replace(src <span style="color:#f92672">/</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>cid<span style="color:#e6db74">}</span><span style="color:#e6db74">.funes.jsonl&#34;</span>)   <span style="color:#75715e"># atomisk: recall ser aldri halv en fil</span>
+</span></span><span style="display:flex;"><span>    schedule_index(user)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> JSONResponse({<span style="color:#e6db74">&#34;stored&#34;</span>: cid}, status_code<span style="color:#f92672">=</span><span style="color:#ae81ff">202</span>)
+</span></span></code></pre></div><p><code>home(user)</code> er <code>DATA / sha256(user)[:24]</code>, så katalognavner ikke avslører bruker-id-er. Konverteringen til funes-format er noen få linjer:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">to_funes_jsonl</span>(conversation_id: str, turns: list[dict]) <span style="color:#f92672">-&gt;</span> str:
+</span></span><span style="display:flex;"><span>    lines <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> seq, t <span style="color:#f92672">in</span> enumerate(turns):
+</span></span><span style="display:flex;"><span>        ts <span style="color:#f92672">=</span> datetime<span style="color:#f92672">.</span>fromisoformat(t[<span style="color:#e6db74">&#34;ts&#34;</span>]<span style="color:#f92672">.</span>replace(<span style="color:#e6db74">&#34;Z&#34;</span>, <span style="color:#e6db74">&#34;+00:00&#34;</span>))<span style="color:#f92672">.</span>astimezone(timezone<span style="color:#f92672">.</span>utc)
+</span></span><span style="display:flex;"><span>        lines<span style="color:#f92672">.</span>append(json<span style="color:#f92672">.</span>dumps({
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;session_id&#34;</span>: conversation_id, <span style="color:#e6db74">&#34;turn_uuid&#34;</span>: t<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;id&#34;</span>) <span style="color:#f92672">or</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>conversation_id<span style="color:#e6db74">}</span><span style="color:#e6db74">-</span><span style="color:#e6db74">{</span>seq<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;seq&#34;</span>: seq, <span style="color:#e6db74">&#34;ts&#34;</span>: ts<span style="color:#f92672">.</span>strftime(<span style="color:#e6db74">&#34;%Y-%m-</span><span style="color:#e6db74">%d</span><span style="color:#e6db74">T%H:%M:%SZ&#34;</span>), <span style="color:#e6db74">&#34;role&#34;</span>: t[<span style="color:#e6db74">&#34;role&#34;</span>],
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;harness&#34;</span>: <span style="color:#e6db74">&#34;copilot&#34;</span>, <span style="color:#e6db74">&#34;blocks&#34;</span>: [{<span style="color:#e6db74">&#34;block_type&#34;</span>: <span style="color:#e6db74">&#34;text&#34;</span>, <span style="color:#e6db74">&#34;text&#34;</span>: t[<span style="color:#e6db74">&#34;text&#34;</span>]}],
+</span></span><span style="display:flex;"><span>        }))
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#34;</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span><span style="color:#f92672">.</span>join(lines) <span style="color:#f92672">+</span> <span style="color:#e6db74">&#34;</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>
+</span></span></code></pre></div><p>Indeksering er <strong>debounced per bruker</strong>. En burst av vendinger produserer én <code>funes index</code>-kjøring, aldri to samtidige kjøringer for samme katalog, og en skriving som ankommer under en kjøring tjener nøyaktig én ekstra kjøring:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">schedule_index</span>(user: str) <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>    st <span style="color:#f92672">=</span> index_state<span style="color:#f92672">.</span>setdefault(user, {<span style="color:#e6db74">&#34;task&#34;</span>: <span style="color:#66d9ef">None</span>, <span style="color:#e6db74">&#34;dirty&#34;</span>: <span style="color:#66d9ef">False</span>})
+</span></span><span style="display:flex;"><span>    st[<span style="color:#e6db74">&#34;dirty&#34;</span>] <span style="color:#f92672">=</span> <span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> st[<span style="color:#e6db74">&#34;task&#34;</span>] <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span> <span style="color:#f92672">or</span> st[<span style="color:#e6db74">&#34;task&#34;</span>]<span style="color:#f92672">.</span>done():
+</span></span><span style="display:flex;"><span>        st[<span style="color:#e6db74">&#34;task&#34;</span>] <span style="color:#f92672">=</span> asyncio<span style="color:#f92672">.</span>create_task(index_loop(user))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">async</span> <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">index_loop</span>(user: str) <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>    st <span style="color:#f92672">=</span> index_state[user]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> st[<span style="color:#e6db74">&#34;dirty&#34;</span>]:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">await</span> asyncio<span style="color:#f92672">.</span>sleep(INDEX_DEBOUNCE)
+</span></span><span style="display:flex;"><span>        st[<span style="color:#e6db74">&#34;dirty&#34;</span>] <span style="color:#f92672">=</span> <span style="color:#66d9ef">False</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">await</span> funes(user, <span style="color:#e6db74">&#34;index&#34;</span>, <span style="color:#e6db74">&#34;--yes&#34;</span>, str(home(user) <span style="color:#f92672">/</span> <span style="color:#e6db74">&#34;src&#34;</span>), timeout<span style="color:#f92672">=</span><span style="color:#ae81ff">300</span>)
+</span></span></code></pre></div><p>Recall venter ikke på indeksering. En vending blir søkbar noen sekunder etter den lukkes, som er fint fordi ingen spør &ldquo;hva sa vi akkurat nå?&rdquo; gjennom et søkeverktøy.</p>
+<h2 id="lesebane-ett-verktøy">Lesebane: ett verktøy</h2>
+<p><img src="/posts/agent-recall-mcp/diagrams/03-read-path.png" alt="Lesebane"></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#a6e22e">@mcp.tool</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">async</span> <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">recall_my_conversations</span>(query: str) <span style="color:#f92672">-&gt;</span> str:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Søk i den nåværende brukers egne tidligere samtaler med denne assistenten.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Bruk det når brukeren refererer til noe diskudert før (&#34;sist gang&#34;, &#34;tidligere&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;hva bestemte vi&#34;, &#34;tallene vi brukte&#34;). Bruk korte spørsmål bygget rundt identifikatorer
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    og nøkkel-substantiver (&#34;K-2 maskin ticket&#34;); søk på nytt med andre ord hvis nødvendig.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Returnerer datert passasjer fra tidligere chatter. Siter dem; oppfinne ikke detaljer.&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    user <span style="color:#f92672">=</span> get_access_token()<span style="color:#f92672">.</span>client_id          <span style="color:#75715e"># fra den verifiserte token, aldri fra spørsmålet</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> (home(user) <span style="color:#f92672">/</span> <span style="color:#e6db74">&#34;memory&#34;</span>)<span style="color:#f92672">.</span>exists():
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#34;Ingen tidligere samtaler er lagret for denne brukeren ennå.&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">async</span> <span style="color:#66d9ef">with</span> recall_slots:
+</span></span><span style="display:flex;"><span>        code, out <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> funes(user, <span style="color:#e6db74">&#34;recall&#34;</span>, <span style="color:#e6db74">&#34;-k&#34;</span>, str(RECALL_K),
+</span></span><span style="display:flex;"><span>                                <span style="color:#e6db74">&#34;--candidates&#34;</span>, str(RECALL_CANDIDATES), <span style="color:#e6db74">&#34;--&#34;</span>, query[:<span style="color:#ae81ff">500</span>],
+</span></span><span style="display:flex;"><span>                                timeout<span style="color:#f92672">=</span>RECALL_TIMEOUT)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> code <span style="color:#f92672">!=</span> <span style="color:#ae81ff">0</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#34;Samtaleminne er utilgjengelig akkurat nå; fortsett uten det.&#34;</span>
+</span></span><span style="display:flex;"><span>    out <span style="color:#f92672">=</span> HINT_LINE<span style="color:#f92672">.</span>sub(<span style="color:#e6db74">&#34;&#34;</span>, out)<span style="color:#f92672">.</span>strip()         <span style="color:#75715e"># fjern funes&#39; &#34;→ get &lt;session&gt; --memory &lt;path&gt;&#34; tips</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> out[:MAX_RESULT_CHARS] <span style="color:#f92672">or</span> <span style="color:#e6db74">&#34;Ingenting relevant funnet i tidligere samtaler.&#34;</span>
+</span></span></code></pre></div><p>Noen detaljer betyr mer enn de ser ut til:</p>
+<ul>
+<li><strong>Docstringen er utløseren og manualen.</strong> Agenter kaller et verktøy når beskrivelsen matcher brukerens formulering. &ldquo;Sist gang&rdquo;, &ldquo;tidligere&rdquo; og &ldquo;hva bestemte vi&rdquo; er ordene folk bruker. Beskrivelsen sier også hvordan man spør, fordi korte, identifikator-tunge spørsmål rangerer bedre (se målene).</li>
+<li><strong><code>--</code> før spørsmålet.</strong> En bruker som skriver <code>-k 100</code> søker etter den teksten og sender ikke en flagg.</li>
+<li><strong>Fjern tipplinjene.</strong> funes skriver ut <code>→ get &lt;session&gt; --memory &lt;path&gt;</code> etter hvert treff for agenter som kan kalle <code>get</code>. Våre kan ikke, så linjene lekker bare server-stier og sesjons-id-er inn i svaret. Vi så akkurat det i vår første prøve, da agenten begynte å sitere konversasjons-id-prefikser.</li>
+<li><strong>Mislukt mykt.</strong> Et minneproblem må aldri bryte samtalen. Verktøyet sier at minne er utilgjengelig, og agenten fortsetter.</li>
+<li><strong>Begrenset kostnad.</strong> Maks fire samtidige recalls, 10 sekunders timeout og 4 000 tegn-tak på det som går inn i konteksten.</li>
+</ul>
+<p>funes-kallet kjører med et ryddet miljø: <code>FUNES_HOME</code> satt til brukerens katalog, <code>HF_HUB_OFFLINE=1</code>, og modeller lest fra en katalog bakt inn i bildet.</p>
+<h2 id="pakking-én-container">Pakking: én container</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-dockerfile" data-lang="dockerfile"><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> <span style="color:#e6db74">python:3.12-slim</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">ARG</span> FUNES_VERSION<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>.8.0<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">ARG</span> FUNES_SHA256<span style="color:#f92672">=</span>3c7eacbaa4487d253f8e13ef7223325ba05069fc258533db6e19bb5765181fea
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">ADD</span> --checksum<span style="color:#f92672">=</span>sha256:<span style="color:#e6db74">${</span>FUNES_SHA256<span style="color:#e6db74">}</span> --chmod<span style="color:#f92672">=</span><span style="color:#ae81ff">0755</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>    https://github.com/huggingface/funes/releases/download/v<span style="color:#e6db74">${</span>FUNES_VERSION<span style="color:#e6db74">}</span>/funes-x86_64-linux /usr/local/bin/funes<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"># Bake embedder: et avvikende indeks + recall laster ned nøyaktig det funes trenger.</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">ARG</span> BAKE_RERANKER<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">ENV</span> HF_HOME<span style="color:#f92672">=</span>/opt/hf<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">RUN</span> mkdir -p /tmp/warm/src <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span> <span style="color:#f92672">&amp;&amp;</span> echo <span style="color:#e6db74">&#39;{&#34;session_id&#34;:&#34;warm&#34;,&#34;turn_uuid&#34;:&#34;t0&#34;,&#34;seq&#34;:0,&#34;ts&#34;:&#34;2026-01-01T00:00:00Z&#34;,&#34;role&#34;:&#34;user&#34;,&#34;harness&#34;:&#34;copilot&#34;,&#34;blocks&#34;:[{&#34;block_type&#34;:&#34;text&#34;,&#34;text&#34;:&#34;warm up&#34;}]}&#39;</span> &gt; /tmp/warm/src/w.funes.jsonl <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span> <span style="color:#f92672">&amp;&amp;</span> FUNES_HOME<span style="color:#f92672">=</span>/tmp/warm/home funes index --yes /tmp/warm/src <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span> <span style="color:#f92672">&amp;&amp;</span> FUNES_HOME<span style="color:#f92672">=</span>/tmp/warm/home funes recall -k <span style="color:#ae81ff">1</span> --candidates <span style="color:#ae81ff">2</span> warm <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> <span style="color:#e6db74">&#34;</span>$BAKE_RERANKER<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span> FUNES_HOME<span style="color:#f92672">=</span>/tmp/warm/home funes recall -k <span style="color:#ae81ff">1</span> --candidates <span style="color:#ae81ff">8</span> warm; <span style="color:#66d9ef">fi</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span> <span style="color:#f92672">&amp;&amp;</span> rm -rf /tmp/warm <span style="color:#f92672">&amp;&amp;</span> chmod -R a+rX /opt/hf<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">RUN</span> pip install --no-cache-dir fastmcp<span style="color:#f92672">==</span>4.1.0<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">WORKDIR</span> <span style="color:#e6db74">/app</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">COPY</span> recall_server.py .<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">RUN</span> useradd -u <span style="color:#ae81ff">10001</span> -m app <span style="color:#f92672">&amp;&amp;</span> mkdir -p /data/memories <span style="color:#f92672">&amp;&amp;</span> chown app /data/memories<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">USER</span> <span style="color:#e6db74">app</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">ENV</span> HF_HUB_OFFLINE<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">CMD</span> [<span style="color:#e6db74">&#34;python&#34;</span>, <span style="color:#e6db74">&#34;recall_server.py&#34;</span>]<span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">services</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">recall-mcp</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">build</span>: <span style="color:#ae81ff">.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>: [<span style="color:#e6db74">&#34;8000:8000&#34;</span>]
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">environment</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">INGEST_KEY</span>: <span style="color:#ae81ff">${INGEST_KEY:-demo-ingest-key}</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">RECALL_K</span>: <span style="color:#e6db74">&#34;3&#34;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">RECALL_CANDIDATES</span>: <span style="color:#e6db74">&#34;8&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">volumes</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">memories:/data/memories</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">volumes</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">memories</span>:
+</span></span></code></pre></div><p>Triksene som er verdt å kopiere er varmeopvarmingssteget. I stedet for å hardkode modelfiler, kjører bygget en liten indeks og ett recall, så funes laster ned nøyaktig de modellene det bruker inn i <code>HF_HOME</code>. Ved kjøretid kontakter containeren aldri Hugging Face Hub. Bildelagene er 218 MB for funes-binæren, 134 MB for embedderen og 119 MB for FastMCP. Å bake reranker ville legge til ytterligere 1,13 GB, som er én mer grunn til å holde den av. Bruk <code>ADD --chmod</code> heller enn en separat <code>RUN chmod</code>, som kopierer den 218 MB binære filen til et annet lag.</p>
+<h2 id="konfigurasjon">Konfigurasjon</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">services</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">recall-mcp</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">build</span>: <span style="color:#ae81ff">.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>: [<span style="color:#e6db74">&#34;8000:8000&#34;</span>]
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">environment</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">INGEST_KEY</span>: <span style="color:#ae81ff">${INGEST_KEY:-demo-ingest-key}</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">RECALL_K</span>: <span style="color:#e6db74">&#34;3&#34;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">RECALL_CANDIDATES</span>: <span style="color:#e6db74">&#34;8&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">volumes</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">memories:/data/memories</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">volumes</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">memories</span>:
+</span></span></code></pre></div><p>Trikset som er verdt å kopiere er varmeopvarmingssteget. I stedet for å hardkode modelfiler, kjører bygget en liten indeks og ett recall, så funes laster ned nøyaktig de modellene det bruker inn i <code>HF_HOME</code>. Ved kjøretid kontakter containeren aldri Hugging Face Hub. Bildelagene er 218 MB for funes-binæren, 134 MB for embedderen og 119 MB for FastMCP. Å bake reranker ville legge til ytterligere 1,13 GB, som er én mer grunn til å holde den av. Bruk <code>ADD --chmod</code> heller enn en separat <code>RUN chmod</code>, som kopierer den 218 MB binære filen til et annet lag.</p>
+<h2 id="sikkerhetssjekkliste">Sikkerhetssjekkliste</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Kjører uten <code>--allow-net</code>, <code>--allow-write</code>, <code>--allow-env</code>, <code>--allow-run</code></li>
+<li><input disabled="" type="checkbox"> Pyodide lastes fra lokal cache (<code>--allow-read</code> kun til cache-kart)</li>
+<li><input disabled="" type="checkbox"> Subprocess timeout (120s Deno + 125s Python)</li>
+<li><input disabled="" type="checkbox"> Output-cap (1 MB stdout/stderr)</li>
+<li><input disabled="" type="checkbox"> Ingen vertsfiler montert inn i sandboksen</li>
+<li><input disabled="" type="checkbox"> Docker: <code>--network=none</code>, <code>--read-only</code>, <code>--cpus</code>, <code>--memory</code>, <code>--tmpfs</code> kun for <code>/tmp</code></li>
+<li><input disabled="" type="checkbox"> MCP-serveren validerer input-størrelse (f.eks. maks 50 KB kode)</li>
+</ul>
+<h2 id="konklusjon">Konklusjon</h2>
+<p>Kjøre agent-kode trygt handler ikke om å bygge den perfekte sandboks én gang – det handler om å velge arkitekturen som gjør det vanskelig å gjøre feil. Deno + Pyodide gjør «ingen nettverk, ingen filer» til <em>opprinnelig tilstand</em>, ikke en konfigurasjon du husker å sette. For de aller fleste agent-oppgaver (dataanalyse, parsing, numerikk, logikk) er det raskere, enklere, og sikrere enn Docker. Hold Docker i reserve for de få tilfellene der du <em>trenger</em> native wheels eller tråder.</p>
+<hr>
+<p><em>Koden for denne artikkelen finnes i <a href="https://github.com/lynxline/python-mcp-sandbox">github.com/lynxline/python-mcp-sandbox</a>.</em></p>
+
+        </p>
+        
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

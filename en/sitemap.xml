@@ -314,6 +314,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/posts/local-rag-mcp/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/local-rag-mcp/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/python/</loc>
     <lastmod>2026-11-22T09:00:00+02:00</lastmod>
@@ -365,6 +370,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/rag/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/rag/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/data/</loc>
     <lastmod>2026-10-14T09:00:00+02:00</lastmod>
@@ -415,6 +425,11 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://lynxline.com/ru/posts/agent-recall-mcp/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/posts/agent-recall-mcp/"
                 />
   </url><url>
     <loc>https://lynxline.com/posts/agent-data-artifacts-mcp/</loc>

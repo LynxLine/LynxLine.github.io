@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Embedding on LynxLine</title>
+		<link>https://lynxline.com/ko/tags/embedding/</link>
+		<description>Recent content in Embedding on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 15 Nov 2015 18:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/ko/tags/embedding/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Inferno-Rpi: 프로젝트 이전</title>
+				<link>https://lynxline.com/ko/posts/inferno-rpi-project-moved/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ko/posts/inferno-rpi-project-moved/</guid>
+				<description>&lt;p&gt;Google Code 종료로 인해 프로젝트가 다음 위치로 이전되었습니다: &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

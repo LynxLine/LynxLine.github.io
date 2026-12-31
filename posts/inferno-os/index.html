@@ -44,9 +44,67 @@
     <link rel="canonical" href="https://lynxline.com/posts/inferno-os/" />
 
     
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/inferno-os/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/inferno-os/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/inferno-os/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/inferno-os/" />
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/inferno-os/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/inferno-os/" />
+    
+    
 
     
     
+    
+    <script>
+        (function () {
+            try {
+                var choice = localStorage.getItem("lang-choice");
+                if (choice === "en") return;
+                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+                if (choice === "ja" || new RegExp("^" + "ja" + "\\b", "i").test(lang)) location.replace("/ja/posts/inferno-os/");
+            } catch (e) {}
+        })();
+    </script>
+    
+    <script>
+        (function () {
+            try {
+                var choice = localStorage.getItem("lang-choice");
+                if (choice === "en") return;
+                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+                if (choice === "ko" || new RegExp("^" + "ko" + "\\b", "i").test(lang)) location.replace("/ko/posts/inferno-os/");
+            } catch (e) {}
+        })();
+    </script>
+    
+    <script>
+        (function () {
+            try {
+                var choice = localStorage.getItem("lang-choice");
+                if (choice === "en") return;
+                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+                if (choice === "ru" || new RegExp("^" + "ru" + "\\b", "i").test(lang)) location.replace("/ru/posts/inferno-os/");
+            } catch (e) {}
+        })();
+    </script>
+    
+    <script>
+        (function () {
+            try {
+                var choice = localStorage.getItem("lang-choice");
+                if (choice === "en") return;
+                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+                if (choice === "no" || new RegExp("^" + "no" + "\\b", "i").test(lang)) location.replace("/no/posts/inferno-os/");
+            } catch (e) {}
+        })();
+    </script>
     
     
 
@@ -119,6 +177,22 @@
         English
       </option>
     
+      <option value="/ja/posts/inferno-os/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/inferno-os/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/inferno-os/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/inferno-os/" >
+        Norsk
+      </option>
+    
   </select>
 </div>
 
@@ -173,6 +247,22 @@
         English
       </option>
     
+      <option value="/ja/posts/inferno-os/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/inferno-os/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/inferno-os/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/inferno-os/" >
+        Norsk
+      </option>
+    
   </select>
 </div>
                 </li>
@@ -204,8 +294,6 @@
             <li class="post-tag"><a href="https://lynxline.com/tags/research">Research</a></li>
         
         </ul>
-
-        
     </div>
 
     <div class="post-content">
@@ -214,29 +302,6 @@
 
         </p>
         
-        <div class="post-comments">
-            <div id="disqus_thread"></div>
-<script>
-    window.disqus_config = function () {
-    
-    
-    
-    };
-    (function() {
-        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
-            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
-            return;
-        }
-        var d = document, s = d.createElement('script'); s.async = true;
-        s.src = '//' + "lynxline" + '.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-    })();
-</script>
-		<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-		<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
-	
-        </div>
         
     </div>
 
@@ -248,7 +313,6 @@
     
     
 </div>
-
 
 
     

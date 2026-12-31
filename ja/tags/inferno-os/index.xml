@@ -20,5 +20,47 @@
 				<guid>https://lynxline.com/ja/posts/llm9p/</guid>
 				<description>&lt;p&gt;このブログではかつて、Inferno OS を Raspberry Pi に移植する長いラボ連載を書きました。それから何年も経った今、同じ「すべてはファイルである」という思想を言語モデルに持ち込んだ人が現れました。&lt;a href=&#34;https://github.com/NERVsystems/llm9p&#34;&gt;llm9p&lt;/a&gt; は LLM を 9P ファイルシステムとして公開します。&lt;code&gt;ask&lt;/code&gt; にプロンプトを書き込み、応答を読み出す。それだけです。モデル名、temperature、システムプロンプトもすべてファイルで、会話の状態はリセットするまで保持されます。&lt;/p&gt;&#xA;&lt;p&gt;Plan 9 らしさが本物なのはマウント方法です。plan9port の 9pfuse、Linux カーネル標準の 9P モジュール、そして何より嬉しいのが、ホスト型 Inferno OS である Infernode。SDK も API クライアントも要りません。ファイルとパイプだけで済みます。&lt;/p&gt;&#xA;&lt;p&gt;バックエンドは差し替え可能で（現在は Anthropic API、Claude Code CLI と Ollama は対応予定）、応答は &lt;code&gt;stream/&lt;/code&gt; ディレクトリを通じて逐次ストリーミングされます。&lt;/p&gt;</description>
 			</item>
+			<item>
+				<title>Inferno-Rpi: プロジェクト移転</title>
+				<link>https://lynxline.com/ja/posts/inferno-rpi-project-moved/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-rpi-project-moved/</guid>
+				<description>&lt;p&gt;Google Code の閉鎖により、プロジェクトは以下に移転しました： &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Labs: Porting Inferno OS to Raspberry Pi</title>
+				<link>https://lynxline.com/ja/posts/labs-portintg-inferno-os-to-raspberry-pi/</link>
+				<pubDate>Sun, 02 Mar 2014 10:14:13 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/labs-portintg-inferno-os-to-raspberry-pi/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://lynxline.com/posts/labs-portintg-inferno-os-to-raspberry-pi/img-1.png&#34; alt=&#34;fig1&#34;&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 6, Compile something</title>
+				<link>https://lynxline.com/ja/posts/lab-6-compile-something/</link>
+				<pubDate>Tue, 11 Dec 2012 22:05:20 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/lab-6-compile-something/</guid>
+				<description>&lt;p&gt;これでラボ6となり、「何か」をコンパイルする時が来ました – Infernoのカーネルですが、動作しない（リンクさえしない）ことを心配せずにコンパイルします。R-Piで大量のスタブを使ってコンパイルできるInfernoカーネルが必要なだけです。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 1, Compiler</title>
+				<link>https://lynxline.com/ja/posts/lab-1-compiler/</link>
+				<pubDate>Fri, 16 Nov 2012 21:18:41 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/lab-1-compiler/</guid>
+				<description>&lt;p&gt;ARM向けにOSをビルドするために必要なツールから始めましょう。まず、公式のInferno OSリポジトリをクローンします&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Porting Inferno OS to Raspberry Pi</title>
+				<link>https://lynxline.com/ja/posts/porting-inferno-os-to-raspberry-pi/</link>
+				<pubDate>Fri, 16 Nov 2012 12:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/porting-inferno-os-to-raspberry-pi/</guid>
+				<description>&lt;p&gt;私たちは「Raspberry PiへのInferno OS移植」という、ただの楽しみのための小さくエキサイティングなプロジェクトを始めました。もちろん、ホスト型ではなくネイティブでそこで動かしたいと考えています。このOSは新しいプラットフォームへの移植が非常に簡単だと常々宣言されてきたので、このことを研究し、システムプログラミングの新しい蒸留経験を得てみようとしました。また、このOSは非常に小さく、シンプルで、研究目的で調整しやすいものです。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno OS</title>
+				<link>https://lynxline.com/ja/posts/inferno-os/</link>
+				<pubDate>Sun, 11 Nov 2012 22:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-os/</guid>
+				<description>&lt;p&gt;Inferno オペレーティングシステムについての投稿をいくつか計画しています。お楽しみに！&lt;/p&gt;</description>
+			</item>
 	</channel>
 </rss>

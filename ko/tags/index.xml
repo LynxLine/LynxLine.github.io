@@ -111,5 +111,33 @@
 				<guid>https://lynxline.com/ko/tags/tools/</guid>
 				<description></description>
 			</item>
+			<item>
+				<title>Blog</title>
+				<link>https://lynxline.com/ko/tags/blog/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ko/tags/blog/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Embedding</title>
+				<link>https://lynxline.com/ko/tags/embedding/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ko/tags/embedding/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Raspberry Pi</title>
+				<link>https://lynxline.com/ko/tags/raspberry-pi/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ko/tags/raspberry-pi/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Research</title>
+				<link>https://lynxline.com/ko/tags/research/</link>
+				<pubDate>Sun, 02 Mar 2014 10:14:13 +0200</pubDate>
+				<guid>https://lynxline.com/ko/tags/research/</guid>
+				<description></description>
+			</item>
 	</channel>
 </rss>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Blog on LynxLine</title>
+		<link>https://lynxline.com/ja/tags/blog/</link>
+		<description>Recent content in Blog on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>ja</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 15 Nov 2015 18:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/ja/tags/blog/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Inferno-Rpi: プロジェクト移転</title>
+				<link>https://lynxline.com/ja/posts/inferno-rpi-project-moved/</link>
+				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-rpi-project-moved/</guid>
+				<description>&lt;p&gt;Google Code の閉鎖により、プロジェクトは以下に移転しました： &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Labs: Porting Inferno OS to Raspberry Pi</title>
+				<link>https://lynxline.com/ja/posts/labs-portintg-inferno-os-to-raspberry-pi/</link>
+				<pubDate>Sun, 02 Mar 2014 10:14:13 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/labs-portintg-inferno-os-to-raspberry-pi/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://lynxline.com/posts/labs-portintg-inferno-os-to-raspberry-pi/img-1.png&#34; alt=&#34;fig1&#34;&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 6, Compile something</title>
+				<link>https://lynxline.com/ja/posts/lab-6-compile-something/</link>
+				<pubDate>Tue, 11 Dec 2012 22:05:20 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/lab-6-compile-something/</guid>
+				<description>&lt;p&gt;これでラボ6となり、「何か」をコンパイルする時が来ました – Infernoのカーネルですが、動作しない（リンクさえしない）ことを心配せずにコンパイルします。R-Piで大量のスタブを使ってコンパイルできるInfernoカーネルが必要なだけです。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lab 1, Compiler</title>
+				<link>https://lynxline.com/ja/posts/lab-1-compiler/</link>
+				<pubDate>Fri, 16 Nov 2012 21:18:41 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/lab-1-compiler/</guid>
+				<description>&lt;p&gt;ARM向けにOSをビルドするために必要なツールから始めましょう。まず、公式のInferno OSリポジトリをクローンします&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Porting Inferno OS to Raspberry Pi</title>
+				<link>https://lynxline.com/ja/posts/porting-inferno-os-to-raspberry-pi/</link>
+				<pubDate>Fri, 16 Nov 2012 12:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/porting-inferno-os-to-raspberry-pi/</guid>
+				<description>&lt;p&gt;私たちは「Raspberry PiへのInferno OS移植」という、ただの楽しみのための小さくエキサイティングなプロジェクトを始めました。もちろん、ホスト型ではなくネイティブでそこで動かしたいと考えています。このOSは新しいプラットフォームへの移植が非常に簡単だと常々宣言されてきたので、このことを研究し、システムプログラミングの新しい蒸留経験を得てみようとしました。また、このOSは非常に小さく、シンプルで、研究目的で調整しやすいものです。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Inferno OS</title>
+				<link>https://lynxline.com/ja/posts/inferno-os/</link>
+				<pubDate>Sun, 11 Nov 2012 22:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-os/</guid>
+				<description>&lt;p&gt;Inferno オペレーティングシステムについての投稿をいくつか計画しています。お楽しみに！&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

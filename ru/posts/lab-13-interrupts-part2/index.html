@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Lab 13, прерывания, часть 2</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
+
+    <meta property="og:url" content="https://lynxline.com/ru/posts/lab-13-interrupts-part2/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lab 13, прерывания, часть 2">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lab 13, прерывания, часть 2">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/ru/posts/lab-13-interrupts-part2/">
+    <meta property="twitter:url" content="https://lynxline.com/ru/posts/lab-13-interrupts-part2/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/ru/posts/lab-13-interrupts-part2/" />
+
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/lab-13-interrupts-part2/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/lab-13-interrupts-part2/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/lab-13-interrupts-part2/" />
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/lab-13-interrupts-part2/" />
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/lab-13-interrupts-part2/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/lab-13-interrupts-part2/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Услуги </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ru/posts/"><span data-feather='layers'></span> Записи </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ru/tags/"><span data-feather='tag'></span> Теги </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Контакты </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-13-interrupts-part2/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-13-interrupts-part2/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-13-interrupts-part2/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-13-interrupts-part2/" selected>
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-13-interrupts-part2/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> Услуги </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ru/posts/"><span data-feather='layers'></span> Записи </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ru/tags/"><span data-feather='tag'></span> Теги </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> Контакты </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-13-interrupts-part2/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-13-interrupts-part2/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-13-interrupts-part2/" >
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-13-interrupts-part2/" selected>
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-13-interrupts-part2/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Lab 13, прерывания, часть 2</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">14.04.2013
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/blog">Blog</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/inferno-os">Inferno OS</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/research">Research</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>Настало время написать код для обработки прерываний.
+Все прерывания, происходящие в системе, используют вектор прерываний (8 штук), который находится по адресу <strong>0xffff0000</strong> (случай высокой памяти). Этот вектор содержит адреса, на которые CPU должен передать выполнение.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1.</td>
+					<td>+00</td>
+					<td>Reset</td>
+			</tr>
+			<tr>
+					<td>2.</td>
+					<td>+04</td>
+					<td>Undefined</td>
+			</tr>
+			<tr>
+					<td>3.</td>
+					<td>+08</td>
+					<td>SWI</td>
+			</tr>
+			<tr>
+					<td>4.</td>
+					<td>+0C</td>
+					<td>Prefetch abort</td>
+			</tr>
+			<tr>
+					<td>5.</td>
+					<td>+10</td>
+					<td>Data abort</td>
+			</tr>
+			<tr>
+					<td>6.</td>
+					<td>+14</td>
+					<td>Reserved</td>
+			</tr>
+			<tr>
+					<td>7.</td>
+					<td>+18</td>
+					<td>IRQ</td>
+			</tr>
+			<tr>
+					<td>8.</td>
+					<td>+1C</td>
+					<td>FIQ</td>
+			</tr>
+	</tbody>
+</table>
+<p>В <em>main()</em> мы должны вызвать функцию <code>trapinit()</code>, чтобы выполнить всю инициализацию обработки прерываний.</p>
+<p>Пример: когда происходит прерывание, скажем IRQ (номер 7), CPU передаёт выполнение на <strong>0xffff0000+18</strong>. Наша задача — инициализировать это место кодом, который передаст выполнение конкретным вызовам в ядре.</p>
+<p>Это делается так: в ассемблерном файле <strong>intr.s</strong> мы создаём две функции:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">vectors</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* reset */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* undefined */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* SWI */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* prefetch abort */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* data abort */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* reserved */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* IRQ */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* FIQ */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">vtable</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vsvc</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* reset, уже в svc mode */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vund</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* undefined, переключение в svc mode */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vsvc</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* swi, уже в svc mode */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vpab</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* prefetch abort, переключение в svc mode */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vdab</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* data abort, переключение в svc mode */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vsvc</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* reserved */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_virq</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* IRQ, переключение в svc mode */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vfiq</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* FIQ, переключение в svc mode */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_vund</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>	<span style="color:#a6e22e">...</span>
+</span></span></code></pre></div><p>Затем в <em>trapinit()</em> мы копируем байты этих функций в <strong>0xffff0000</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#66d9ef">enum</span> { Nvec <span style="color:#f92672">=</span> <span style="color:#ae81ff">8</span> }; <span style="color:#75715e">/* # of vectors */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#66d9ef">typedef</span> <span style="color:#66d9ef">struct</span> Vpage0 {
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>	<span style="color:#66d9ef">void</span>    (<span style="color:#f92672">*</span>vectors[Nvec])(<span style="color:#66d9ef">void</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>	u32int  vtable[Nvec];
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>} Vpage0;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">trapinit</span>(<span style="color:#66d9ef">void</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>	Vpage0 <span style="color:#f92672">*</span>vpage0;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>	<span style="color:#75715e">/* set up the exception vectors */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>	vpage0 <span style="color:#f92672">=</span> (Vpage0<span style="color:#f92672">*</span>)HVECTORS;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>	<span style="color:#a6e22e">memmove</span>(vpage0<span style="color:#f92672">-&gt;</span>vectors, vectors, <span style="color:#66d9ef">sizeof</span>(vpage0<span style="color:#f92672">-&gt;</span>vectors));
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>	<span style="color:#a6e22e">memmove</span>(vpage0<span style="color:#f92672">-&gt;</span>vtable,  vtable,  <span style="color:#66d9ef">sizeof</span>(vpage0<span style="color:#f92672">-&gt;</span>vtable));
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>	...
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>}
+</span></span></code></pre></div><p>Можете видеть, что когда выполнение переходит на <strong>0xffff0000+18</strong> (HVECTORS+IRQ), CPU выполняет <em>MOVW 0x18(PC), PC,</em> что означает переход по адресу, который находится в памяти сразу <strong>+0x18</strong> выше — там, где находится vtable с адресами наших ядерных рутин <em>_virq()</em></p>
+<p>Затем наши 8 ассемблерных рутины для начальной логики обработки прерываний:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_vund</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>	<span style="color:#a6e22e">MOVM.DB</span>	[<span style="color:#66d9ef">R0-R3</span>], (<span style="color:#66d9ef">SP</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">$PsrMund</span>, <span style="color:#66d9ef">R0</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>	<span style="color:#a6e22e">B</span>		<span style="color:#66d9ef">_vswitch</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_vsvc</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>	<span style="color:#a6e22e">MOVW.W</span>	<span style="color:#66d9ef">R14</span>, -<span style="color:#ae81ff">4</span>(<span style="color:#66d9ef">SP</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">CPSR</span>, <span style="color:#66d9ef">R14</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>	<span style="color:#a6e22e">MOVW.W</span>	<span style="color:#66d9ef">R14</span>, -<span style="color:#ae81ff">4</span>(<span style="color:#66d9ef">SP</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>	<span style="color:#a6e22e">BIC</span>		<span style="color:#66d9ef">$PsrMask</span>, <span style="color:#66d9ef">R14</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>	<span style="color:#a6e22e">ORR</span>		<span style="color:#66d9ef">$</span>(<span style="color:#66d9ef">PsrDirq</span><span style="color:#75715e">|PsrDfiq|PsrMsvc), R14
+</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">R14</span>, <span style="color:#66d9ef">CPSR</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">$PsrMsvc</span>, <span style="color:#66d9ef">R14</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>	<span style="color:#a6e22e">MOVW.W</span>	<span style="color:#66d9ef">R14</span>, -<span style="color:#ae81ff">4</span>(<span style="color:#66d9ef">SP</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>	<span style="color:#a6e22e">B</span>		<span style="color:#66d9ef">_vsaveu</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_vpab</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>	<span style="color:#a6e22e">MOVM.DB</span>	[<span style="color:#66d9ef">R0-R3</span>], (<span style="color:#66d9ef">R13</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">$PsrMabt</span>, <span style="color:#66d9ef">R0</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>	<span style="color:#a6e22e">B</span>		<span style="color:#66d9ef">_vswitch</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_vdab</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>	<span style="color:#a6e22e">MOVM.DB</span>	[<span style="color:#66d9ef">R0-R3</span>], (<span style="color:#66d9ef">R13</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">$</span>(<span style="color:#66d9ef">PsrMabt</span><span style="color:#960050;background-color:#1e0010">+</span><span style="color:#ae81ff">1</span>), <span style="color:#66d9ef">R0</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>	<span style="color:#a6e22e">B</span>		<span style="color:#66d9ef">_vswitch</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_vfiq</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>				<span style="color:#75715e">/* FIQ */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span>	<span style="color:#a6e22e">MOVM.DB</span>	[<span style="color:#66d9ef">R0-R3</span>], (<span style="color:#66d9ef">R13</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">$PsrMfiq</span>, <span style="color:#66d9ef">R0</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30</span><span>	<span style="color:#a6e22e">B</span>		<span style="color:#66d9ef">_vswitch</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_virq</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>				<span style="color:#75715e">/* IRQ */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33</span><span>	<span style="color:#a6e22e">MOVM.DB</span>	[<span style="color:#66d9ef">R0-R3</span>], (<span style="color:#66d9ef">R13</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">$PsrMirq</span>, <span style="color:#66d9ef">R0</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36</span><span>_vswitch: <span style="color:#75715e">/* switch to svc mode */</span>
+</span></span></code></pre></div><p>Видно, что они используют 4 слова стека <em>[R0-R3]</em>. Я покажу это позже в <em>trapinit()</em>, но идея в том, что мы можем установить разные адреса стека для каждого типа прерываний — это те массивы, которые мы добавили в <em>Mach: ulong fiqstack[4]; ulong irqstack[4]; ulong abtstack[4]; ulong undstack[4];</em></p>
+<p>Потом происходит переключение в <strong>svc</strong> режим и CPU получает стек с адресом, заданным для svc mode.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span>_vswitch:						<span style="color:#75715e">/* switch to svc mode */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">SPSR</span>,	<span style="color:#66d9ef">R1</span>		<span style="color:#75715e">/* состояние cpu, cpsr */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R14</span>,	<span style="color:#66d9ef">R2</span>		<span style="color:#75715e">/* return code */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">SP</span>,	<span style="color:#66d9ef">R3</span>			<span style="color:#75715e">/* stack */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">CPSR</span>,	<span style="color:#66d9ef">R14</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>	<span style="color:#a6e22e">BIC</span>			<span style="color:#66d9ef">$PsrMask</span>, <span style="color:#66d9ef">R14</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>	<span style="color:#a6e22e">ORR</span>			<span style="color:#66d9ef">$</span>(<span style="color:#66d9ef">PsrDirq</span><span style="color:#75715e">|PsrDfiq|PsrMsvc), R14
+</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R14</span>, <span style="color:#66d9ef">CPSR</span>		<span style="color:#75715e">/* switch! */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R0</span>, <span style="color:#66d9ef">R0</span>			<span style="color:#75715e">/* gratuitous noop */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>	<span style="color:#a6e22e">MOVM.DB.W</span>	[<span style="color:#66d9ef">R0-R2</span>], (<span style="color:#66d9ef">SP</span>)	<span style="color:#75715e">/* set ureg-&gt;{type, psr, pc}; */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>									<span style="color:#75715e">/* SP points to ureg-&gt;type  */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R3</span>, -<span style="color:#ae81ff">12</span>(<span style="color:#66d9ef">SP</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>	<span style="color:#a6e22e">MOVM.IA</span>		(<span style="color:#66d9ef">R3</span>), [<span style="color:#66d9ef">R0-R3</span>]	<span style="color:#75715e">/* restore [R0-R3] from previous mode */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>_vsaveu:
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>	<span style="color:#a6e22e">MOVW.W</span>		<span style="color:#66d9ef">R11</span>, -<span style="color:#ae81ff">4</span>(<span style="color:#66d9ef">SP</span>)		<span style="color:#75715e">/* save link */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>	<span style="color:#a6e22e">SUB</span>			<span style="color:#66d9ef">$8</span>, <span style="color:#66d9ef">SP</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>	<span style="color:#a6e22e">MOVM.DB.W</span>	[<span style="color:#66d9ef">R0-R12</span>], (<span style="color:#66d9ef">SP</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">$setR12</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">R12</span><span style="color:#75715e">/* Make sure we&#39;ve got the kernel&#39;s SB */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">SP</span>, <span style="color:#66d9ef">R0</span>			<span style="color:#75715e">/* first arg is pointer to ureg */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>	<span style="color:#a6e22e">SUB</span>			<span style="color:#66d9ef">$</span>(<span style="color:#ae81ff">4</span>*<span style="color:#ae81ff">2</span>), <span style="color:#66d9ef">SP</span>		<span style="color:#75715e">/* space for argument+link (for debugger) */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">$0xdeaddead</span>, <span style="color:#66d9ef">R11</span><span style="color:#75715e">/* marker */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span>	<span style="color:#a6e22e">BL</span>			<span style="color:#66d9ef">trap</span>(<span style="color:#66d9ef">SB</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30</span><span>_vrfe:							<span style="color:#75715e">/* Restore Regs */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">CPSR</span>, <span style="color:#66d9ef">R0</span>		<span style="color:#75715e">/* splhi on return */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32</span><span>	<span style="color:#a6e22e">ORR</span>			<span style="color:#66d9ef">$</span>(<span style="color:#66d9ef">PsrDirq</span><span style="color:#75715e">|PsrDfiq), R0, R1
+</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R1</span>, <span style="color:#66d9ef">CPSR</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34</span><span>	<span style="color:#a6e22e">ADD</span>			<span style="color:#66d9ef">$</span>(<span style="color:#ae81ff">8</span><span style="color:#960050;background-color:#1e0010">+</span><span style="color:#ae81ff">4</span>*<span style="color:#ae81ff">15</span>), <span style="color:#66d9ef">SP</span>	<span style="color:#75715e">/* [r0-R14]+argument+link */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35</span><span>	<span style="color:#a6e22e">MOVW</span>		(<span style="color:#66d9ef">SP</span>), <span style="color:#66d9ef">R14</span>		<span style="color:#75715e">/* restore link */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#ae81ff">8</span>(<span style="color:#66d9ef">SP</span>), <span style="color:#66d9ef">R0</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R0</span>, <span style="color:#66d9ef">SPSR</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38</span><span>	<span style="color:#a6e22e">MOVM.DB.S</span>   (<span style="color:#66d9ef">SP</span>), [<span style="color:#66d9ef">R0-R14</span>]	<span style="color:#75715e">/* restore user registers */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">39</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R0</span>, <span style="color:#66d9ef">R0</span>			<span style="color:#75715e">/* gratuitous noop */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">40</span><span>	<span style="color:#a6e22e">ADD</span>			<span style="color:#66d9ef">$12</span>, <span style="color:#66d9ef">SP</span>			<span style="color:#75715e">/* skip saved link+type+SPSR */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">41</span><span>	<span style="color:#a6e22e">RFE</span>							<span style="color:#75715e">/* MOVM.IA.S.W (SP), [PC] */</span>
+</span></span></code></pre></div><p>В коде выше мы можем использовать <em>R0-R3</em>, которые сохранили в объекте Mach. С 4 регистрами мы отключаем прерывания (svc), сохраняем состояние CPU в объект Ureg, корректируем <em>SB</em> и наконец передаём управление C-рутине ядра <em>trap()</em> для обработки исключения.</p>
+<p>При возврате из <em>trap()</em> – <strong>_vrfe</strong>, происходит обратное: восстанавливаются регистры из объекта Ureg, включаются прерывания и управление возвращается в точку, где выполнение было прервано.</p>
+<p>ФАЙЛЫ:</p>
+<ul>
+<li><a href="/posts/lab-13-interrupts-part2/intr.s">os/rpi/intr.s</a></li>
+<li><a href="/posts/lab-13-interrupts-part2/trap.c">os/rpi/trap.c</a></li>
+<li><a href="/posts/lab-13-interrupts-part2/mkfile">os/rpi/mkfile</a></li>
+</ul>
+
+        </p>
+        
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

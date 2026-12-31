@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>Lab 13, 인터럽트, 파트 2</title>
+    <meta name="description" content="">
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
+
+    <meta property="og:url" content="https://lynxline.com/ko/posts/lab-13-interrupts-part2/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lab 13, 인터럽트, 파트 2">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
+    <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lab 13, 인터럽트, 파트 2">
+    <meta name="twitter:description" content="">
+    <meta property="twitter:domain" content="https://lynxline.com/ko/posts/lab-13-interrupts-part2/">
+    <meta property="twitter:url" content="https://lynxline.com/ko/posts/lab-13-interrupts-part2/">
+    <meta name="twitter:image" content="https://lynxline.com/images/lynxline-logo.png">
+
+    
+    <link rel="canonical" href="https://lynxline.com/ko/posts/lab-13-interrupts-part2/" />
+
+    
+    <link rel="alternate" hreflang="ko" href="https://lynxline.com/ko/posts/lab-13-interrupts-part2/" />
+    
+    <link rel="alternate" hreflang="en" href="https://lynxline.com/posts/lab-13-interrupts-part2/" />
+    
+    <link rel="alternate" hreflang="ja" href="https://lynxline.com/ja/posts/lab-13-interrupts-part2/" />
+    
+    <link rel="alternate" hreflang="ru" href="https://lynxline.com/ru/posts/lab-13-interrupts-part2/" />
+    
+    <link rel="alternate" hreflang="no" href="https://lynxline.com/no/posts/lab-13-interrupts-part2/" />
+    
+    
+    <link rel="alternate" hreflang="x-default" href="https://lynxline.com/posts/lab-13-interrupts-part2/" />
+    
+    
+
+    
+    
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/site.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/site-dark.min.css">
+
+    
+    <script src="/js/bundle.min.23a6a54d1ecbde7842938a593a7a1fdb1ee63af6fe2d73cb4c81c05425de46c2.js" integrity="sha256-I6alTR7L3nhCk4pZOnof2x7mOvb&#43;LXPLTIHAVCXeRsI="></script>
+
+    
+    
+</head>
+<body>
+        <script type="text/javascript">
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://lynxline.com/">
+                <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/services/"><span data-feather='zap'></span> 서비스 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ko/posts/"><span data-feather='layers'></span> 게시물 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/ko/tags/"><span data-feather='tag'></span> 태그 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> 문의하기 </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://github.com"><span data-feather='github'></span>  </a>
+            </div>
+            
+
+            <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-13-interrupts-part2/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-13-interrupts-part2/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-13-interrupts-part2/" selected>
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-13-interrupts-part2/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-13-interrupts-part2/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span id="dark-theme-toggle-screen-reader-target" class="sr-only"></span>
+                <a>
+                    <span id="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span id="hamburger-menu-toggle-screen-reader-target" class="sr-only">menu</span>
+                <a>
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/services/"><span data-feather='zap'></span> 서비스 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ko/posts/"><span data-feather='layers'></span> 게시물 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/ko/tags/"><span data-feather='tag'></span> 태그 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://lynxline.com/contact/"><span data-feather='mail'></span> 문의하기 </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://github.com"><span data-feather='github'></span>  </a>
+                </li>
+                
+                <li class="nav-item">
+                    <div class="nav-link lang-switcher">
+  
+  
+  
+    
+  
+  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+    
+      <option value="/posts/lab-13-interrupts-part2/" >
+        English
+      </option>
+    
+      <option value="/ja/posts/lab-13-interrupts-part2/" >
+        日本語
+      </option>
+    
+      <option value="/ko/posts/lab-13-interrupts-part2/" selected>
+        한국어
+      </option>
+    
+      <option value="/ru/posts/lab-13-interrupts-part2/" >
+        Русский
+      </option>
+    
+      <option value="/no/posts/lab-13-interrupts-part2/" >
+        Norsk
+      </option>
+    
+  </select>
+</div>
+                </li>
+                <li class="nav-item dark-theme-toggle">
+                    <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
+                    <a>
+                        <span id="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header><main id="content">
+    <div class="post container">
+    <div class="post-header-section">
+        <h1>Lab 13, 인터럽트, 파트 2</h1>
+        <small role="doc-subtitle"></small>
+        <p class="post-date">2013년 4월 14일
+        
+        </p>
+
+        <ul class="post-tags">
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/blog">Blog</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/inferno-os">Inferno OS</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/research">Research</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <p>
+            <p>인터럽트 처리 코드를 작성할 시간입니다.
+시스템에서 발생하는 모든 인터럽트는 <strong>0xffff0000</strong>(하이 메모리 케이스)에 위치한 8개의 인터럽트 벡터를 사용합니다. 이 벡터에는 CPU가 실행을 이동해야 할 주소가 들어 있습니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1.</td>
+					<td>+00</td>
+					<td>Reset</td>
+			</tr>
+			<tr>
+					<td>2.</td>
+					<td>+04</td>
+					<td>Undefined</td>
+			</tr>
+			<tr>
+					<td>3.</td>
+					<td>+08</td>
+					<td>SWI</td>
+			</tr>
+			<tr>
+					<td>4.</td>
+					<td>+0C</td>
+					<td>Prefetch abort</td>
+			</tr>
+			<tr>
+					<td>5.</td>
+					<td>+10</td>
+					<td>Data abort</td>
+			</tr>
+			<tr>
+					<td>6.</td>
+					<td>+14</td>
+					<td>Reserved</td>
+			</tr>
+			<tr>
+					<td>7.</td>
+					<td>+18</td>
+					<td>IRQ</td>
+			</tr>
+			<tr>
+					<td>8.</td>
+					<td>+1C</td>
+					<td>FIQ</td>
+			</tr>
+	</tbody>
+</table>
+<p>*main()*에서 <code>trapinit()</code>이라는 함수를 호출해 인터럽트 처리의 모든 초기화를 수행합니다.</p>
+<p>예: 인터럽트가 발생하면, 예를 들어 IRQ(번호 7)가 발생하면 CPU는 <strong>0xffff0000+18</strong>로 실행을 이동시킵니다. 우리의 임무는 이 위치를 커널의 특정 루틴으로 실행을 이동시키는 코드로 초기화하는 것입니다.</p>
+<p>이는 어셈블러 파일 <strong>intr.s</strong>에서 두 함수를 생성해 수행합니다:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">vectors</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* reset */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* undefined */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* SWI */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* prefetch abort */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* data abort */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* reserved */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* IRQ */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>	<span style="color:#a6e22e">MOVW</span>    <span style="color:#ae81ff">0x18</span>(<span style="color:#66d9ef">PC</span>), <span style="color:#66d9ef">PC</span>	<span style="color:#75715e">/* FIQ */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">vtable</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vsvc</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* reset, 이미 svc 모드 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vund</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* undefined, svc 모드로 전환 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vsvc</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* swi, 이미 svc 모드 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vpab</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* prefetch abort, svc 모드로 전환 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vdab</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* data abort, svc 모드로 전환 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vsvc</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* reserved */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_virq</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* IRQ, svc 모드로 전환 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>	<span style="color:#a6e22e">WORD</span>	<span style="color:#66d9ef">$_vfiq</span>(<span style="color:#66d9ef">SB</span>)		<span style="color:#75715e">/* FIQ, svc 모드로 전환 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_vund</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>	<span style="color:#a6e22e">...</span>
+</span></span></code></pre></div><p>그리고 *trapinit()*에서 이 함수들의 바이트를 <strong>0xffff0000</strong>에 복사합니다:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#66d9ef">enum</span> { Nvec <span style="color:#f92672">=</span> <span style="color:#ae81ff">8</span> }; <span style="color:#75715e">/* 벡터의 수 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#66d9ef">typedef</span> <span style="color:#66d9ef">struct</span> Vpage0 {
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>	<span style="color:#66d9ef">void</span>    (<span style="color:#f92672">*</span>vectors[Nvec])(<span style="color:#66d9ef">void</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>	u32int  vtable[Nvec];
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>} Vpage0;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">trapinit</span>(<span style="color:#66d9ef">void</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>	Vpage0 <span style="color:#f92672">*</span>vpage0;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>	<span style="color:#75715e">/* 예외 벡터 설정 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>	vpage0 <span style="color:#f92672">=</span> (Vpage0<span style="color:#f92672">*</span>)HVECTORS;
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>	<span style="color:#a6e22e">memmove</span>(vpage0<span style="color:#f92672">-&gt;</span>vectors, vectors, <span style="color:#66d9ef">sizeof</span>(vpage0<span style="color:#f92672">-&gt;</span>vectors));
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>	<span style="color:#a6e22e">memmove</span>(vpage0<span style="color:#f92672">-&gt;</span>vtable,  vtable,  <span style="color:#66d9ef">sizeof</span>(vpage0<span style="color:#f92672">-&gt;</span>vtable));
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>	...
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>}
+</span></span></code></pre></div><p>실행이 <strong>0xffff0000+18</strong> (HVECTORS+IRQ)로 이동하면, CPU는 <em>MOVW 0x18(PC), PC</em>를 수행합니다. 이는 메모리 바로 <strong>+0x18</strong> 위에 있는 주소, 즉 카널 루틴 *_virq()의 주소가 들어 있는 vtable 위치로 점프한다는 뜻입니다.</p>
+<p>그다음, 인터럽트 처리의 초기 로직을 수행하는 8개의 어셈블러 루틴:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_vund</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>	<span style="color:#a6e22e">MOVM.DB</span>	[<span style="color:#66d9ef">R0-R3</span>], (<span style="color:#66d9ef">SP</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">$PsrMund</span>, <span style="color:#66d9ef">R0</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>	<span style="color:#a6e22e">B</span>		<span style="color:#66d9ef">_vswitch</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_vsvc</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>	<span style="color:#a6e22e">MOVW.W</span>	<span style="color:#66d9ef">R14</span>, -<span style="color:#ae81ff">4</span>(<span style="color:#66d9ef">SP</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">CPSR</span>, <span style="color:#66d9ef">R14</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>	<span style="color:#a6e22e">MOVW.W</span>	<span style="color:#66d9ef">R14</span>, -<span style="color:#ae81ff">4</span>(<span style="color:#66d9ef">SP</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>	<span style="color:#a6e22e">BIC</span>		<span style="color:#66d9ef">$PsrMask</span>, <span style="color:#66d9ef">R14</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>	<span style="color:#a6e22e">ORR</span>		<span style="color:#66d9ef">$</span>(<span style="color:#66d9ef">PsrDirq</span><span style="color:#75715e">|PsrDfiq|PsrMsvc), R14
+</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">R14</span>, <span style="color:#66d9ef">CPSR</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">$PsrMsvc</span>, <span style="color:#66d9ef">R14</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>	<span style="color:#a6e22e">MOVW.W</span>	<span style="color:#66d9ef">R14</span>, -<span style="color:#ae81ff">4</span>(<span style="color:#66d9ef">SP</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>	<span style="color:#a6e22e">B</span>		<span style="color:#66d9ef">_vsaveu</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_vpab</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>	<span style="color:#a6e22e">MOVM.DB</span>	[<span style="color:#66d9ef">R0-R3</span>], (<span style="color:#66d9ef">R13</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">$PsrMabt</span>, <span style="color:#66d9ef">R0</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>	<span style="color:#a6e22e">B</span>		<span style="color:#66d9ef">_vswitch</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_vdab</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>	<span style="color:#a6e22e">MOVM.DB</span>	[<span style="color:#66d9ef">R0-R3</span>], (<span style="color:#66d9ef">R13</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">$</span>(<span style="color:#66d9ef">PsrMabt</span><span style="color:#960050;background-color:#1e0010">+</span><span style="color:#ae81ff">1</span>), <span style="color:#66d9ef">R0</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>	<span style="color:#a6e22e">B</span>		<span style="color:#66d9ef">_vswitch</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_vfiq</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>				<span style="color:#75715e">/* FIQ */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span>	<span style="color:#a6e22e">MOVM.DB</span>	[<span style="color:#66d9ef">R0-R3</span>], (<span style="color:#66d9ef">R13</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">$PsrMfiq</span>, <span style="color:#66d9ef">R0</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30</span><span>	<span style="color:#a6e22e">B</span>		<span style="color:#66d9ef">_vswitch</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32</span><span><span style="color:#a6e22e">TEXT</span> <span style="color:#66d9ef">_virq</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">$-4</span>				<span style="color:#75715e">/* IRQ */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33</span><span>	<span style="color:#a6e22e">MOVM.DB</span>	[<span style="color:#66d9ef">R0-R3</span>], (<span style="color:#66d9ef">R13</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34</span><span>	<span style="color:#a6e22e">MOVW</span>	<span style="color:#66d9ef">$PsrMirq</span>, <span style="color:#66d9ef">R0</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36</span><span>_vswitch: <span style="color:#75715e">/* svc 모드로 전환 */</span>
+</span></span></code></pre></div><p>4워드 스택 *[R0-R3]*을 사용하는 것을 볼 수 있습니다. 이는 나중에 *trapinit()*에서 설명하겠지만, 각 인터럽트 타입마다 다른 스택 주소를 설정할 수 있다는 아이디어입니다. 이들은 Mach에 추가한 배열들입니다: <code>ulong fiqstack[4]; ulong irqstack[4]; ulong abtstack[4]; ulong undstack[4];</code></p>
+<p>그 후 <strong>svc</strong> 모드로 전환되고 CPU는 svc 모드용으로 설정된 스택 주소를 가진 스택을 얻습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span>_vswitch:						<span style="color:#75715e">/* svc 모드로 전환 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">SPSR</span>,	<span style="color:#66d9ef">R1</span>		<span style="color:#75715e">/* cpu 상태, cpsr */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R14</span>,	<span style="color:#66d9ef">R2</span>		<span style="color:#75715e">/* 리턴 코드 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">SP</span>,	<span style="color:#66d9ef">R3</span>			<span style="color:#75715e">/* 스택 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">CPSR</span>,	<span style="color:#66d9ef">R14</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>	<span style="color:#a6e22e">BIC</span>			<span style="color:#66d9ef">$PsrMask</span>, <span style="color:#66d9ef">R14</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>	<span style="color:#a6e22e">ORR</span>			<span style="color:#66d9ef">$</span>(<span style="color:#66d9ef">PsrDirq</span><span style="color:#75715e">|PsrDfiq|PsrMsvc), R14
+</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R14</span>, <span style="color:#66d9ef">CPSR</span>		<span style="color:#75715e">/* 전환! */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R0</span>, <span style="color:#66d9ef">R0</span>			<span style="color:#75715e">/* 불필요한 noop */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>	<span style="color:#a6e22e">MOVM.DB.W</span>	[<span style="color:#66d9ef">R0-R2</span>], (<span style="color:#66d9ef">SP</span>)	<span style="color:#75715e">/* ureg-&gt;{type, psr, pc} 설정; */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>									<span style="color:#75715e">/* SP가 ureg-&gt;type을 가리킴  */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R3</span>, -<span style="color:#ae81ff">12</span>(<span style="color:#66d9ef">SP</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>	<span style="color:#a6e22e">MOVM.IA</span>		(<span style="color:#66d9ef">R3</span>), [<span style="color:#66d9ef">R0-R3</span>]	<span style="color:#75715e">/* 이전 모드에서 [R0-R3] 복원 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>_vsaveu:
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>	<span style="color:#a6e22e">MOVW.W</span>		<span style="color:#66d9ef">R11</span>, -<span style="color:#ae81ff">4</span>(<span style="color:#66d9ef">SP</span>)		<span style="color:#75715e">/* 링크 저장 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>	<span style="color:#a6e22e">SUB</span>			<span style="color:#66d9ef">$8</span>, <span style="color:#66d9ef">SP</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>	<span style="color:#a6e22e">MOVM.DB.W</span>	[<span style="color:#66d9ef">R0-R12</span>], (<span style="color:#66d9ef">SP</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">$setR12</span>(<span style="color:#66d9ef">SB</span>), <span style="color:#66d9ef">R12</span><span style="color:#75715e">/* 커널의 SB 확보 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">SP</span>, <span style="color:#66d9ef">R0</span>			<span style="color:#75715e">/* 첫 번째 인자는 ureg 포인터 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>	<span style="color:#a6e22e">SUB</span>			<span style="color:#66d9ef">$</span>(<span style="color:#ae81ff">4</span>*<span style="color:#ae81ff">2</span>), <span style="color:#66d9ef">SP</span>		<span style="color:#75715e">/* 인자+링크(디버거용) 공간 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">$0xdeaddead</span>, <span style="color:#66d9ef">R11</span><span style="color:#75715e">/* 마커 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span>	<span style="color:#a6e22e">BL</span>			<span style="color:#66d9ef">trap</span>(<span style="color:#66d9ef">SB</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30</span><span>_vrfe:							<span style="color:#75715e">/* 레지스터 복원 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">CPSR</span>, <span style="color:#66d9ef">R0</span>		<span style="color:#75715e">/* 리턴 시 splhi */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32</span><span>	<span style="color:#a6e22e">ORR</span>			<span style="color:#66d9ef">$</span>(<span style="color:#66d9ef">PsrDirq</span><span style="color:#75715e">|PsrDfiq), R0, R1
+</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R1</span>, <span style="color:#66d9ef">CPSR</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34</span><span>	<span style="color:#a6e22e">ADD</span>			<span style="color:#66d9ef">$</span>(<span style="color:#ae81ff">8</span><span style="color:#960050;background-color:#1e0010">+</span><span style="color:#ae81ff">4</span>*<span style="color:#ae81ff">15</span>), <span style="color:#66d9ef">SP</span>	<span style="color:#75715e">/* [r0-R14]+인자+링크 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35</span><span>	<span style="color:#a6e22e">MOVW</span>		(<span style="color:#66d9ef">SP</span>), <span style="color:#66d9ef">R14</span>		<span style="color:#75715e">/* 링크 복원 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#ae81ff">8</span>(<span style="color:#66d9ef">SP</span>), <span style="color:#66d9ef">R0</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R0</span>, <span style="color:#66d9ef">SPSR</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38</span><span>	<span style="color:#a6e22e">MOVM.DB.S</span>   (<span style="color:#66d9ef">SP</span>), [<span style="color:#66d9ef">R0-R14</span>]	<span style="color:#75715e">/* 사용자 레지스터 복원 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">39</span><span>	<span style="color:#a6e22e">MOVW</span>		<span style="color:#66d9ef">R0</span>, <span style="color:#66d9ef">R0</span>			<span style="color:#75715e">/* 불필요한 noop */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">40</span><span>	<span style="color:#a6e22e">ADD</span>			<span style="color:#66d9ef">$12</span>, <span style="color:#66d9ef">SP</span>			<span style="color:#75715e">/* 저장된 link+type+SPSR 건너뛰기 */</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">41</span><span>	<span style="color:#a6e22e">RFE</span>							<span style="color:#75715e">/* MOVM.IA.S.W (SP), [PC] */</span>
+</span></span></code></pre></div><p>위 코드에서 <em>R0-R3</em>을 Mach 객체에 저장해둔 것을 사용할 수 있습니다. 4개의 레지스터로 인터럽트 비활성화(svc), CPU 상태를 Ureg 객체에 저장, <em>SB</em> 조정, 그리고 마지막으로 커널의 C 루틴 *trap()*에 제어를 넘겨 예외를 처리합니다.</p>
+<p>*trap()*에서 반환할 때 – <strong>_vrfe</strong>, 반대 작업을 수행합니다: Ureg 객체에서 레지스터를 복원하고, 인터럽트를 활성화하고, 실행이 중단된 지점으로 제어를 돌려줍니다.</p>
+<p>파일:</p>
+<ul>
+<li><a href="/posts/lab-13-interrupts-part2/intr.s">os/rpi/intr.s</a></li>
+<li><a href="/posts/lab-13-interrupts-part2/trap.c">os/rpi/trap.c</a></li>
+<li><a href="/posts/lab-13-interrupts-part2/mkfile">os/rpi/mkfile</a></li>
+</ul>
+
+        </p>
+        
+        
+    </div>
+
+    <div class="prev-next">
+        
+    </div>
+
+    
+    
+    
+</div>
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+    <span>
+        Made using <a target="_blank" href="https://gohugo.io/">HUGO</a>
+    </span>
+</footer>
+</body>
+</html>

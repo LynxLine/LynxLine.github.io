@@ -22,19 +22,19 @@
     
 
     
-    <title>JIT 활성화</title>
+    <title>JIT가 켜졌다</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ko/posts/jit-is-on/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="JIT 활성화">
+    <meta property="og:title" content="JIT가 켜졌다">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="JIT 활성화">
+    <meta name="twitter:title" content="JIT가 켜졌다">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ko/posts/jit-is-on/">
     <meta property="twitter:url" content="https://lynxline.com/ko/posts/jit-is-on/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>JIT 활성화</h1>
+        <h1>JIT가 켜졌다</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015년 11월 15일
+        <p class="post-date">2015년 11월 18일
         
         </p>
 
@@ -217,12 +217,17 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ko/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>JIT 컴파일러를 활성화했을 때 Inferno OS의 동작에 대해. JIT를 활성화하면 실행 속도가 크게 향상되지만, 메모리 사용량이 증가하고 디버깅이 어려워집니다. 프로덕션 환경에서는 JIT 활성화가 권장됩니다.</p>
+            <p>inferno-rpi의 JIT에 대한 조사가 끝났습니다. 원인은 명백했지만, 그것을 알지 못한 채 소스를 뒤지고 디버깅하고 추적하고 실험하기 전까지는 무엇이 문제인지 알 수 없는 법입니다.</p>
+<p>원리는 간단합니다. DIS 오퍼코드가 ARM 기계어 루틴으로 컴파일되고, 컴파일이 끝나면 CPU 실행을 그 ARM 코드가 위치한 주소로 넘깁니다. 하지만 이 SoC에서는 실행하려는 코드가 아마 쓰기 버퍼에 남아 있어 RAM과 동기화되지 않았다는 사실이 명령어 캐시에 자동으로 알려지지 않습니다.</p>
+<p>따라서 제가 구현한 <code>cachedwbinvse(pos,n)</code>로 쓰기 버퍼를 비우고 데이터 캐시를 무효화한 다음, <code>cacheiinvse(pos,n)</code>로 명령어 캐시를 무효화해야 합니다. 이 두 호출은 <code>segflush()</code> 안에 배치되며, 컴파일러는 컴파일을 마치고 해당 주소로 실행을 넘기기 전에 이 함수를 호출합니다.</p>
+<p>이제 JIT가 켜졌습니다.</p>
 
         </p>
         

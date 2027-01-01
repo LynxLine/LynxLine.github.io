@@ -22,19 +22,19 @@
     
 
     
-    <title>パフォーマンスループ 3</title>
+    <title>パフォーマンス、ループ3</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ja/posts/performance-loop-3/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="パフォーマンスループ 3">
+    <meta property="og:title" content="パフォーマンス、ループ3">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="パフォーマンスループ 3">
+    <meta name="twitter:title" content="パフォーマンス、ループ3">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ja/posts/performance-loop-3/">
     <meta property="twitter:url" content="https://lynxline.com/ja/posts/performance-loop-3/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>パフォーマンスループ 3</h1>
+        <h1>パフォーマンス、ループ3</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015年11月15日
+        <p class="post-date">2015年12月6日
         
         </p>
 
@@ -217,12 +217,26 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ja/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>パフォーマンス測定ループの第3弾。メモリ割り当てパターンとGCの影響を測定しました。</p>
+            <p><code>print()</code> が呼び出されたときに何が起きているのか、さらに深くトレースして調べてみました。</p>
+<p>すべてのコードを最小限に抑えるため、sieve のコードを <code>rpiinit.b</code> にコピーして余計なものをすべて削除し、Raspberry Pi の起動全体で math/sieve のみを実行するようにしました。</p>
+<p>そこで ^T^Tp（Ctrl+T、Ctrl+T、p）を押すと、コンソールにプロセスの一覧が表示されます（Dis プログラムではなくプロセスです）：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>idleticks:0
+</span></span><span style="display:flex;"><span>f3e148:  1:        interp    0:09.580 pc 0004ef18 New/Ready qpc <span style="color:#ae81ff">00000000</span> pri <span style="color:#ae81ff">7</span>
+</span></span><span style="display:flex;"><span>f3e5b8:  2:       consdbg    0:00.080 pc 000083e4 kproc/Running qpc <span style="color:#ae81ff">00000000</span> pri <span style="color:#ae81ff">3</span>
+</span></span><span style="display:flex;"><span>f3ea28:  3:           dis    0:33.250 pc 0007b364 kproc/Ready qpc <span style="color:#ae81ff">00000000</span> pri <span style="color:#ae81ff">7</span>
+</span></span></code></pre></div><p>さらに、プロセスごとの CPU 時間の計測も実装したので、3列目にそれが表示されています。</p>
+<p><code>interp</code> は sieve を起動する <code>rpiinit.b</code> ですが、何らかの理由で別の <code>dis</code> プロセスに非常に多くの時間が費やされていることがわかります。</p>
+<p>プロセススケジューリングのバグのように見えます。</p>
+<p>コードをさらに深く見てみましょう。たとえば（print が行き着く先の）<code>kwrite()</code> システムコールは <code>acquire()</code> で終わっており、そのため実行が次のプロセスに渡されます。</p>
+<p>次のプロセス（プロセス番号 3）ではやることが何もないため、<code>execatidle()</code> を実行します（<strong>os/port/dis.c</strong> のコードを参照してください）。これがガベージコレクションを開始します。</p>
+<p>math/sieve は大量の print 出力を行うため、<code>print()</code> システムコールが呼ばれるたびにガベージコレクションが強制実行されてしまうのです！</p>
 
         </p>
         

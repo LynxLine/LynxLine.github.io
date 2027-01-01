@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Ideas on LynxLine</title>
+		<link>https://lynxline.com/ru/tags/ideas/</link>
+		<description>Recent content in Ideas on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>ru</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 25 Dec 2015 18:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/ru/tags/ideas/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Размышления о пользовательских интерфейсах, часть 3</title>
+				<link>https://lynxline.com/ru/posts/thinking-about-user-interfaces-part-3/</link>
+				<pubDate>Fri, 25 Dec 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/thinking-about-user-interfaces-part-3/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;http://lynxline.com/thinking-about-user-interfaces/&#34;&gt;Часть 1&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;http://lynxline.com/thinking-about-user-interfaces-part-2/&#34;&gt;Часть 2&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;А теперь интересный вопрос: существуют ли пользовательские интерфейсы, основанные на «глаголах»?&lt;/p&gt;&#xA;&lt;p&gt;Что ж, я знаю как минимум один — он называется drakon-editor: &lt;a href=&#34;http://drakon-editor.sourceforge.net/&#34;&gt;http://drakon-editor.sourceforge.net/&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;Это чрезвычайно мощный инструмент, или пользовательский интерфейс, который позволяет проектировать алгоритмы:&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;http://lynxline.com/wp-content/uploads/2015/12/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0-2015-12-25-%D0%B2-17.28.59.png&#34;&gt;&lt;img src=&#34;https://lynxline.com/posts/thinking-about-user-interfaces-part-3/2015-12-25--17.28.59.png&#34; alt=&#34;Снимок экрана 2015-12-25 в 17.28.59&#34;&gt;&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;Как видите, это выглядит как действительно полностью глагольный пользовательский интерфейс. Он очень эффективен, но в то же время ограничен, поскольку не предоставляет способа определять структуры обрабатываемых данных. То есть «объектной» функциональности в нём при этом нет.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Размышления о пользовательских интерфейсах, часть 2</title>
+				<link>https://lynxline.com/ru/posts/thinking-about-user-interfaces-part-2/</link>
+				<pubDate>Mon, 21 Dec 2015 23:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/thinking-about-user-interfaces-part-2/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;http://lynxline.com/thinking-about-user-interfaces/&#34;&gt;Часть 1&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;А теперь посмотрите на существующий интерфейс командной строки:&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;http://s0.cyberciti.org/images/faq/2013/04/cat-append.text.example.png&#34; alt=&#34;terminal&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;Что на самом деле видит человек на экране?&lt;/p&gt;&#xA;&lt;p&gt;Специалист сказал бы, что снизу (от строки ввода/курсора) вверх человек видит историю операций компьютера.&lt;/p&gt;&#xA;&lt;p&gt;Моя поправка состоит в том, что человек видит историю своей собственной ментальной деятельности, отображённую на экране. Эта деятельность представлена результатами вычислений, но главная суть в том, что на экране вы видите сюжетную линию ваших ментальных действий :)&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Размышления о пользовательских интерфейсах</title>
+				<link>https://lynxline.com/ru/posts/thinking-about-user-interfaces/</link>
+				<pubDate>Sun, 20 Dec 2015 22:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/thinking-about-user-interfaces/</guid>
+				<description>&lt;p&gt;Появилось немного времени заглянуть в реализацию GUI в Inferno и собрать некоторые мысли.&lt;/p&gt;&#xA;&lt;p&gt;Сначала, пожалуй, об истории графических пользовательских интерфейсов и о том, как они привели нас к нынешней ситуации.&lt;/p&gt;&#xA;&lt;p&gt;Как компьютер взаимодействует с пользователем?&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Selectric_II.jpg/220px-Selectric_II.jpg&#34; alt=&#34;typewriter&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;Самые первые реализации представляли собой просто клоны процесса печати на пишущей машинке — пользователь печатает на клавиатуре, и в то же время компьютер печатает результаты действий на бумажном рулоне. Из-за этого первые команды были довольно короткими, вроде «&lt;strong&gt;ls&lt;/strong&gt;», «&lt;strong&gt;ps&lt;/strong&gt;», «&lt;strong&gt;cd&lt;/strong&gt;» и т. д. Также по этой причине все современные оболочки (shell) наследуют парадигму пишущей машинки: пользователь видит эхо того, что он печатает, а между своими вводами видит «ответы» компьютера. Идеальное представление этой парадигмы — «чат»: пользователь отправляет «вопросы» и получает «ответы». Вот и всё, ничего больше. Вся мощь командной строки Unix-систем основана на идее «чата» с компьютером. Чем лучше вы знаете язык «вопросов», тем более сложную логику можно запустить внутри компьютера, и тем более крутым вы выглядите в глазах начальника :)&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -259,7 +259,14 @@
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">+#include &#34;../port/netif.h&#34;
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+#include &#34;etherif.h&#34;
-</span></span></span><span style="display:flex;"><span> 
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+
+</span></span></span><span style="display:flex;"><span> static void
+</span></span><span style="display:flex;"><span> linkproc(void)
+</span></span><span style="display:flex;"><span> {
+</span></span><span style="display:flex;"><span>...
+</span></span><span style="display:flex;"><span> void
+</span></span><span style="display:flex;"><span> validaddr(void*, ulong, int) {}
+</span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">+int
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+archether(unsigned ctlrno, Ether *ether)
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+{
@@ -291,11 +298,6 @@
 <li>Plan 9의 Raspberry Pi USB 드라이버(C 언어)를 Limbo로 이식</li>
 <li>Plan 9의 Raspberry Pi USB 드라이버(C 언어)를 그대로 파일 서버로 사용하고, USB Limbo 레이아웃(어떤 /dev/usb 파일을 읽기/쓰기할지 등)에서 초기화</li>
 </ol>
-<p>기대해 주세요!</p>
-<p>파일:</p>
-<ul>
-<li><a href="rpi-lab24.zip">rpi-lab24.zip</a></li>
-</ul>
 
         </p>
         

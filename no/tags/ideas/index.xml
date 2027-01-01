@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Ideas on LynxLine</title>
+		<link>https://lynxline.com/no/tags/ideas/</link>
+		<description>Recent content in Ideas on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>no</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 25 Dec 2015 18:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/no/tags/ideas/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Tanker om brukergrensesnitt, del 3</title>
+				<link>https://lynxline.com/no/posts/thinking-about-user-interfaces-part-3/</link>
+				<pubDate>Fri, 25 Dec 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/thinking-about-user-interfaces-part-3/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;http://lynxline.com/thinking-about-user-interfaces/&#34;&gt;Del 1&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;http://lynxline.com/thinking-about-user-interfaces-part-2/&#34;&gt;Del 2&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;Nå et interessant spørsmål: finnes det brukergrensesnitt som er basert på «verb»?&lt;/p&gt;&#xA;&lt;p&gt;Vel, jeg kjenner til minst ett som heter drakon-editor: &lt;a href=&#34;http://drakon-editor.sourceforge.net/&#34;&gt;http://drakon-editor.sourceforge.net/&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;Det er et ekstremt kraftig verktøy, eller brukergrensesnitt, som lar deg designe algoritmer:&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;http://lynxline.com/wp-content/uploads/2015/12/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0-2015-12-25-%D0%B2-17.28.59.png&#34;&gt;&lt;img src=&#34;https://lynxline.com/posts/thinking-about-user-interfaces-part-3/2015-12-25--17.28.59.png&#34; alt=&#34;Снимок экрана 2015-12-25 в 17.28.59&#34;&gt;&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;Så som du ser, fremstår dette som et helt og holdent verbbasert brukergrensesnitt. Det er svært effektivt, men samtidig også begrenset ettersom det ikke gir noen måte å definere strukturene til dataene som behandles. Altså ingen «objekt»-funksjonalitet samtidig.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Tanker om brukergrensesnitt, del 2</title>
+				<link>https://lynxline.com/no/posts/thinking-about-user-interfaces-part-2/</link>
+				<pubDate>Mon, 21 Dec 2015 23:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/thinking-about-user-interfaces-part-2/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;http://lynxline.com/thinking-about-user-interfaces/&#34;&gt;Del 1&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;Ta nå en titt på et eksisterende kommandolinjegrensesnitt:&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;http://s0.cyberciti.org/images/faq/2013/04/cat-append.text.example.png&#34; alt=&#34;terminal&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;Hva ser egentlig et menneske på skjermen?&lt;/p&gt;&#xA;&lt;p&gt;En spesialist ville sagt at fra bunnen (fra inndata/markøren) og oppover ser mennesket en historie om datamaskinens operasjoner.&lt;/p&gt;&#xA;&lt;p&gt;Min korreksjon vil være at mennesket ser en historie om sine egne mentale aktiviteter vist på skjermen. Disse aktivitetene representeres av resultatene av beregninger, men hovedpoenget er at det du ser på skjermen er en handlingslinje av dine mentale handlinger :)&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Tanker om brukergrensesnitt</title>
+				<link>https://lynxline.com/no/posts/thinking-about-user-interfaces/</link>
+				<pubDate>Sun, 20 Dec 2015 22:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/thinking-about-user-interfaces/</guid>
+				<description>&lt;p&gt;Hadde litt tid til å se på implementasjonen av GUI i Inferno og gjøre meg noen tanker.&lt;/p&gt;&#xA;&lt;p&gt;Først kanskje litt om historien til grafiske brukergrensesnitt og hvordan de førte oss til dagens situasjon.&lt;/p&gt;&#xA;&lt;p&gt;Hvordan samhandler en datamaskin med en bruker?&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Selectric_II.jpg/220px-Selectric_II.jpg&#34; alt=&#34;typewriter&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;De aller første implementasjonene er bare kloner av skrivemaskinprosessen – brukeren skriver på tastaturet, og samtidig skriver datamaskinen ut handlinger på en papirrull. På grunn av dette er de første kommandoene ganske korte, som «&lt;strong&gt;ls&lt;/strong&gt;», «&lt;strong&gt;ps&lt;/strong&gt;», «&lt;strong&gt;cd&lt;/strong&gt;» osv. Av samme grunn arver alle dagens skall paradigmet fra skrivemaskinen: brukeren ser ekkoet av det han skriver, og mellom det han skriver ser han «svarene» fra datamaskinen. Den ideelle representasjonen av paradigmet er «pratsom» (som en chat) – brukeren sender «spørsmål» og mottar «svar». Det er alt, ingenting annet. All kraften i kommandolinjene til Unix-systemer er basert på ideen om «chatter» med en datamaskin. Jo mer du kan om språket for «spørsmål», desto mer komplisert logikk kan startes inne i en datamaskin, og desto kraftigere ser du ut for sjefen din :)&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

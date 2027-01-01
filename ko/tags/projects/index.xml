@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Projects on LynxLine</title>
+		<link>https://lynxline.com/ko/tags/projects/</link>
+		<description>Recent content in Projects on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 08 Feb 2016 21:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/ko/tags/projects/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Inferno-rpi-0.6 릴리스</title>
+				<link>https://lynxline.com/ko/posts/inferno-rpi-0-6-release/</link>
+				<pubDate>Mon, 08 Feb 2016 21:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ko/posts/inferno-rpi-0-6-release/</guid>
+				<description>&lt;p&gt;&lt;strong&gt;Inferno-rpi-0.6&lt;/strong&gt;을 릴리스합니다.&lt;/p&gt;&#xA;&lt;p&gt;변경 사항:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;devi2c 추가&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;devspi 추가&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;devgpio(GPIO) 추가&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;소소한 변경 및 조정&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;기본적으로 kernel-nogui.bin으로 부팅. config.txt를 수정하거나 &lt;code&gt;; wm/wm&lt;/code&gt;을 입력하세요&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;다운로드:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://github.com/yshurik/inferno-rpi/releases/download/v0.6/inferno-rpi-0.6.zip&#34;&gt;https://github.com/yshurik/inferno-rpi/releases/download/v0.6/inferno-rpi-0.6.zip&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;설치 방법:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/yshurik/inferno-rpi/releases&#34;&gt;https://github.com/yshurik/inferno-rpi/releases&lt;/a&gt;에서 최신 zip 패키지를 다운로드합니다&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;첫 번째 DOS 파티션 크기가 250 MB 미만인 SD 카드를 준비합니다(vfat32 지원이 아직 완전하지 않습니다)&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;모든 파일의 압축을 SD 카드에 풉니다(boot.scr, kernel.bin 등 — SD 카드의 루트에 위치해야 합니다)&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Raspberry Pi를 부팅합니다&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;기본적으로 &lt;code&gt;styxlisten -A tcp!*!564 export /&lt;/code&gt;가 시작되므로, 다른 호스트에서 &lt;code&gt;mount -A tcp!10.0.56.101!564 /n/remote/rpi&lt;/code&gt; 명령으로 마운트할 수 있습니다(-A는 인증 없음을 의미하며, IP는 예시이므로 DHCP로 할당받은 주소를 확인하세요)&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;GUI(wm/wm)로 부팅하여 시작하려면 &lt;code&gt;config.txt&lt;/code&gt;를 편집해 &lt;code&gt;kernel-nogui.bin&lt;/code&gt;을 &lt;code&gt;kernel.bin&lt;/code&gt;으로 바꾸세요&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+			<item>
+				<title>Inferno-rpi-0.5 릴리스</title>
+				<link>https://lynxline.com/ko/posts/inferno-rpi-0-5-release/</link>
+				<pubDate>Sat, 09 Jan 2016 17:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ko/posts/inferno-rpi-0-5-release/</guid>
+				<description>&lt;p&gt;&lt;strong&gt;Inferno-rpi-0.5&lt;/strong&gt;를 릴리스합니다.&lt;/p&gt;&#xA;&lt;p&gt;변경 사항:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;잘못된 메모리 풀 크기 계산 수정.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;512MB RAM을 탑재한 Pi-1 모델 지원.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;9pi 프로젝트의 소스 업데이트: usbdwc, emmc, etherusb.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;9pi에서 uartmini 모듈 추가.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;/n, /n/local, /n/remote에 기본적으로 Mntgen 사용&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;기본적으로 kernel-nogui.bin으로 부팅. config.txt를 수정하거나 &lt;code&gt;; wm/wm&lt;/code&gt;을 입력하세요&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;다운로드:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;inferno-rpi-0.5.zip — 더 이상 사용할 수 없음&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;설치 방법:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/yshurik/inferno-rpi/releases&#34;&gt;https://github.com/yshurik/inferno-rpi/releases&lt;/a&gt;에서 최신 zip 패키지를 다운로드합니다&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;첫 번째 DOS 파티션 크기가 250 MB 미만인 SD 카드를 준비합니다(vfat32 지원이 아직 완전하지 않습니다)&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;모든 파일의 압축을 SD 카드에 풉니다(boot.scr, kernel.bin 등 — SD 카드의 루트에 위치해야 합니다)&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Raspberry Pi를 부팅합니다&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;기본적으로 &lt;code&gt;styxlisten -A tcp!*!564 export /&lt;/code&gt;가 시작되므로, 다른 호스트에서 &lt;code&gt;mount -A tcp!10.0.56.101!564 /n/remote/rpi&lt;/code&gt; 명령으로 마운트할 수 있습니다(-A는 인증 없음을 의미하며, IP는 예시이므로 DHCP로 할당받은 주소를 확인하세요)&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;GUI(wm/wm)로 부팅하여 시작하려면 &lt;code&gt;config.txt&lt;/code&gt;를 편집해 &lt;code&gt;kernel-nogui.bin&lt;/code&gt;을 &lt;code&gt;kernel.bin&lt;/code&gt;으로 바꾸세요&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+			<item>
+				<title>Inferno-rpi-0.3 릴리스</title>
+				<link>https://lynxline.com/ko/posts/inferno-rpi-0-3-release/</link>
+				<pubDate>Thu, 19 Nov 2015 22:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ko/posts/inferno-rpi-0-3-release/</guid>
+				<description>&lt;p&gt;&lt;strong&gt;Inferno-rpi-0.3&lt;/strong&gt;을 릴리스합니다.&lt;/p&gt;&#xA;&lt;p&gt;변경 사항:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;JIT 활성화&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Inferno OS의 최신 업데이트 포함&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;메모리 분할 240/16&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;devcons 추가&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;다운로드:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;inferno-rpi-0.3.zip — 더 이상 사용할 수 없음&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;설치 방법:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/yshurik/inferno-rpi/releases&#34;&gt;https://github.com/yshurik/inferno-rpi/releases&lt;/a&gt;에서 최신 zip 패키지를 다운로드합니다&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;DOS 파티션이 하나만 있는 SD 카드를 준비합니다(그냥 DOS로 포맷하면 됩니다)&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;모든 파일의 압축을 SD 카드에 풉니다(boot.scr, kernel.bin 등 — SD 카드의 루트에 위치해야 합니다)&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Raspberry Pi를 부팅합니다&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;기본적으로 &lt;code&gt;styxlisten -A tcp!*!564 export /&lt;/code&gt;가 시작되므로, 다른 호스트에서 &lt;code&gt;mount -A tcp!10.0.56.101!564 /n/remote/rpi&lt;/code&gt; 명령으로 마운트할 수 있습니다(-A는 인증 없음을 의미하며, IP는 예시이므로 DHCP로 할당받은 주소를 확인하세요)&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;GUI(wm/wm)를 시작하지 않으려면 &lt;code&gt;config.txt&lt;/code&gt;를 편집해 &lt;code&gt;kernel.bin&lt;/code&gt;을 &lt;code&gt;kernel-nogui.bin&lt;/code&gt;으로 바꾸세요&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+			<item>
+				<title>Inferno Raspberry Pi 이미지 – 알파 릴리스 (alpha1)</title>
+				<link>https://lynxline.com/ko/posts/inferno-raspberry-pi-image-alpha-release1/</link>
+				<pubDate>Sun, 02 Mar 2014 21:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ko/posts/inferno-raspberry-pi-image-alpha-release1/</guid>
+				<description>&lt;p&gt;드디어 작은 배포판을 패키징할 수 있는 단계에 도달했습니다.&lt;/p&gt;&#xA;&lt;p&gt;가능한 기능:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;커널 부팅&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;파일 시스템(kfs) 마운트&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;USB 서브시스템 초기화&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;키보드 드라이버(USB) 로드&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;이더넷 드라이버(USB) 로드&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;네트워크 서브시스템 초기화 및 DHCP를 통한 IP 할당&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;ndb/cs 시작&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;셸(콘솔) 실행&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;아직 불가능한 기능:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;마우스 드라이버 미구현&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;wm/wm 실행 불가(아마도 마우스 때문일 수 있음)&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;다운로드 링크(~18MB) — 더 이상 사용할 수 없음&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

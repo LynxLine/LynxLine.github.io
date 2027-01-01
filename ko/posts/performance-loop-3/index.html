@@ -22,19 +22,19 @@
     
 
     
-    <title>성능 루프 3</title>
+    <title>성능, 루프 3</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ko/posts/performance-loop-3/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="성능 루프 3">
+    <meta property="og:title" content="성능, 루프 3">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="성능 루프 3">
+    <meta name="twitter:title" content="성능, 루프 3">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ko/posts/performance-loop-3/">
     <meta property="twitter:url" content="https://lynxline.com/ko/posts/performance-loop-3/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>성능 루프 3</h1>
+        <h1>성능, 루프 3</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015년 11월 15일
+        <p class="post-date">2015년 12월 6일
         
         </p>
 
@@ -217,12 +217,26 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ko/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>성능 측정 루프의 3탄. 메모리 할당 패턴과 GC의 영향을 측정했습니다.</p>
+            <p><code>print()</code>가 호출될 때 무슨 일이 일어나는지 더 깊이 추적해 보았습니다.</p>
+<p>모든 코드를 최소화하기 위해 sieve 코드를 <code>rpiinit.b</code>로 복사하고 불필요한 부분을 모두 제거하여, 라즈베리 파이 전체 부팅 과정이 오직 math/sieve만 실행하도록 만들었습니다.</p>
+<p>그런 다음 ^T^Tp (Ctrl+T, Ctrl+T, p)를 누르면 콘솔에 프로세스 목록이 표시됩니다(Dis 프로그램이 아니라 프로세스입니다):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>idleticks:0
+</span></span><span style="display:flex;"><span>f3e148:  1:        interp    0:09.580 pc 0004ef18 New/Ready qpc <span style="color:#ae81ff">00000000</span> pri <span style="color:#ae81ff">7</span>
+</span></span><span style="display:flex;"><span>f3e5b8:  2:       consdbg    0:00.080 pc 000083e4 kproc/Running qpc <span style="color:#ae81ff">00000000</span> pri <span style="color:#ae81ff">3</span>
+</span></span><span style="display:flex;"><span>f3ea28:  3:           dis    0:33.250 pc 0007b364 kproc/Ready qpc <span style="color:#ae81ff">00000000</span> pri <span style="color:#ae81ff">7</span>
+</span></span></code></pre></div><p>추가로 프로세스별 CPU 시간 측정 기능도 구현하여 세 번째 열에서 확인할 수 있게 했습니다.</p>
+<p><code>interp</code>는 sieve를 시작하는 <code>rpiinit.b</code>이지만, 어떤 이유에서인지 다른 <code>dis</code> 프로세스에서 매우 많은 시간이 소비되고 있음을 알 수 있습니다.</p>
+<p>프로세스 스케줄링 버그처럼 보입니다.</p>
+<p>코드를 좀 더 깊이 들여다봅시다. 예를 들어 (print 호출이 이어지는) <code>kwrite()</code> 시스템 콜은 <code>acquire()</code>로 끝나기 때문에 실행권이 다음 프로세스로 넘어갑니다.</p>
+<p>다음 프로세스(3번 프로세스)에서는 할 일이 없으므로 <code>execatidle()</code>을 실행하며(<strong>os/port/dis.c</strong>의 코드 참고), 이것이 가비지 컬렉션을 시작합니다.</p>
+<p>math/sieve가 수많은 print를 발생시키기 때문에, 모든 <code>print()</code> 시스템 콜마다 가비지 컬렉션이 강제로 실행되는 것입니다!</p>
 
         </p>
         

@@ -22,19 +22,19 @@
     
 
     
-    <title>dossrvの問題</title>
+    <title>dossrv の問題について</title>
     <meta name="description" content="">
     <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
 
     <meta property="og:url" content="https://lynxline.com/ja/posts/problem-with-dossrv/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="dossrvの問題">
+    <meta property="og:title" content="dossrv の問題について">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="dossrvの問題">
+    <meta name="twitter:title" content="dossrv の問題について">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ja/posts/problem-with-dossrv/">
     <meta property="twitter:url" content="https://lynxline.com/ja/posts/problem-with-dossrv/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>dossrvの問題</h1>
+        <h1>dossrv の問題について</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015年11月15日
+        <p class="post-date">2015年11月24日
         
         </p>
 
@@ -222,7 +222,10 @@
 
     <div class="post-content">
         <p>
-            <p>dossrv（DOSファイルシステムサーバー）に関する既知の問題について。ファイル名の大文字小文字の扱い、長いファイル名のサポート、フラッシュメモリでの書き込み性能などの課題があります。</p>
+            <p>新しい SD カードで改めて試してみたところ、デフォルト設定（SD カード全体を 4GB の DOS でフォーマットした状態）では起動時にマウントされないことが分かりました。kernel-nogui.img で起動してコンソールを開き、状況を確認しました。</p>
+<p>どうやら dossrv は大きなパーティションのサポートに問題があるようです。</p>
+<p>そのため当面、0.3 リリースを起動したい場合は、先頭に 100MB 程度の小さな DOS パーティションを作成し、そこにディストリビューションのファイルを書き込んでください。</p>
+<p>後ほど dossrv の不具合を調べる必要があるかもしれません。</p>
 
         </p>
         

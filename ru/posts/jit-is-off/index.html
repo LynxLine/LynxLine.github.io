@@ -24,7 +24,7 @@
     
     <title>JIT выключен</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ru/posts/jit-is-off/">
     <meta property="og:type" content="website">
@@ -205,7 +205,7 @@
     <div class="post-header-section">
         <h1>JIT выключен</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">15.11.2015
+        <p class="post-date">17.11.2015
         
         </p>
 
@@ -217,12 +217,21 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ru/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>О работе Inferno OS с отключенным JIT-компилятором. При отключении JIT время загрузки увеличивается, но отладка упрощается, а потребление памяти уменьшается. Для разработки рекомендуется отключать JIT.</p>
+            <p>Я решил разобраться с проблемой скорости — действительно заметно, что Inferno OS на Raspberry работает медленно. Моё первое предположение было, что, вероятно, отключены кэши, но я ошибся — они работают нормально.</p>
+<p>Продолжив поиски, я понял, что в Inferno-Rpi на самом деле выключен JIT. Упс!</p>
+<p>Этим управляет строка «int cflag =0» в конфигурации rpi, которая была скопирована, кажется, из конфигурации «ipiaq» или похожей. Поэтому я и не подозревал, что Dis работает в режиме интерпретации.</p>
+<p>Но когда я установил cflag в «1», система просто падает… Исключение Mabt на ARM, так что похоже, сгенерированный код чему-то не соответствует или…</p>
+<p>В любом случае, нужно провести дальнейшее исследование.</p>
+<p>`</p>
+<p>[Fdisk] Broken:  &ldquo;sys: trap: fault pc=0106cf90&rdquo;</p>
+<p>`</p>
 
         </p>
         

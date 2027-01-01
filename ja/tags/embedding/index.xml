@@ -14,11 +14,11 @@
 		
 			<atom:link href="https://lynxline.com/ja/tags/embedding/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Inferno-Rpi: プロジェクト移転</title>
+				<title>Inferno-Rpi：プロジェクトを移転しました</title>
 				<link>https://lynxline.com/ja/posts/inferno-rpi-project-moved/</link>
 				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
 				<guid>https://lynxline.com/ja/posts/inferno-rpi-project-moved/</guid>
-				<description>&lt;p&gt;Google Code の閉鎖により、プロジェクトは以下に移転しました： &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;</description>
+				<description>&lt;p&gt;Google Code の閉鎖に伴い、プロジェクトを以下に移転しました：&lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;また、いくつかの細かな変更を加え、最新の inferno-os コードベースの変更をマージしました。プロジェクトの活動に少し戻りつつあり、デモ目的で非常にシンプルになる DOS パーティションベースの構成を維持していこうと考えています。&lt;/p&gt;&#xA;&lt;p&gt;また、GitHub 上のリポジトリも同期し続けるつもりです：&lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

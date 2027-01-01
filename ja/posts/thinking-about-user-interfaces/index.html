@@ -24,7 +24,7 @@
     
     <title>ユーザーインターフェースについて考える</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Ideas, Inferno OS, Misc, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ja/posts/thinking-about-user-interfaces/">
     <meta property="og:type" content="website">
@@ -205,7 +205,7 @@
     <div class="post-header-section">
         <h1>ユーザーインターフェースについて考える</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015年11月15日
+        <p class="post-date">2015年12月20日
         
         </p>
 
@@ -213,16 +213,38 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ja/tags/blog">Blog</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/ideas">Ideas</a></li>
+        
             <li class="post-tag"><a href="https://lynxline.com/ja/tags/inferno-os">Inferno OS</a></li>
         
-            <li class="post-tag"><a href="https://lynxline.com/ja/tags/raspberry-pi">Raspberry Pi</a></li>
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/misc">Misc</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/research">Research</a></li>
         
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>ユーザーインターフェースの設計について考える。Inferno OSのStyxプロトコルとファイルシステムベースのUIアプローチから学べること。</p>
+            <p>InfernoのGUI実装を調べる時間が少し取れたので、いくつか考えたことをまとめてみます。</p>
+<p>まずは、グラフィカルユーザーインターフェースの歴史と、それがどのように私たちを現在の状況へと導いたのかについて考えてみましょう。</p>
+<p>コンピュータはどのようにユーザーとやり取りするのでしょうか？</p>
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Selectric_II.jpg/220px-Selectric_II.jpg" alt="typewriter"></p>
+<p>ごく初期の実装は、タイプライターの工程をそのまま模倣したものでした。ユーザーがキーボードで入力すると、同時にコンピュータがロール紙に処理結果を印字します。このため、初期のコマンドは「<strong>ls</strong>」「<strong>ps</strong>」「<strong>cd</strong>」などのように非常に短いものになっています。また同じ理由から、現在のすべてのシェルはタイプライターのパラダイムを受け継いでいます。ユーザーは自分が入力した内容のエコーを目にし、入力と入力の間にコンピュータからの「答え」を見ます。このパラダイムの理想的な表現は「チャット的（対話的）」なものです。ユーザーが「質問」を送り、「答え」を受け取る。それだけで、それ以外の何ものでもありません。Unix系システムのコマンドラインの力はすべて、コンピュータとの「チャット」という考え方に基づいています。「質問」の言語を多く知っていればいるほど、コンピュータの中でより複雑なロジックを実行でき、上司の目にもより有能に映るというわけです :)</p>
+<p>同時に、このパラダイムが非常に限定的であることも明らかです。「質問」でシステム内の何かをカバーできなければ、ユーザーは無力になってしまいます… Photoshopのユーザーインターフェースを見てみれば、同じことをコマンドラインで同じ労力で行うのは不可能だとすぐに分かります…</p>
+<p>さらに深く掘り下げて、なぜタイプライターというアイデアが使われたのでしょうか？それは純粋に歴史的な理由にすぎません。当時、思考上の対象（メンタルマター）を記憶媒体へと変換できる手段が他にほとんどなかったと言えるでしょう。古来、人間には次のようなプロセスが存在してきました。</p>
+<ol>
+<li>
+<p>描くこと（Drawing） – 思考上の対象を、物理的な存在の「イメージ」へと変換すること</p>
+</li>
+<li>
+<p>書くこと（Writing） – 思考上の対象を、精神的な記号体系を用いて物理的な存在の「イメージ」へと変換すること</p>
+</li>
+</ol>
+<p>こうして、私たちのコンピュータは私たち自身の記号体系を受け継いでいるのです…</p>
+<p>ひとつ例を挙げてみましょう…</p>
+<p>ルートフォルダのファイル一覧を取得したいとします。（ところで、「ファイル」とは何でしょうか？ – 私たちの記号体系におけるひとつの概念ですね :) フォルダについても同様です。）私はキーボードで「<strong>l</strong>」、「<strong>s</strong>」、「<strong>enter</strong>」と入力します（なぜでしょうか？それは「list（リスト）」の「同義語」であり、私たちの記号体系において何かの…一覧を意味するからです :) ）。すると画面上に、名前が並んだ数行のテキストが表示され、私はそれを読んで自分の意識の中の思考上の対象へと翻訳し、そこで操作できるようになります…</p>
+<p>では、これらのファイルは実際にどこに存在しているのでしょうか？（ハードドライブの上でしょうか？）へへ、実のところ、学校で刷り込まれ、親や社会環境から教えられた私たちの記号体系によって構造化された、私たちの**精神的な領域（あるいは空間）**の中にのみ存在しているのです…</p>
 
         </p>
         

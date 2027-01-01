@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Web on LynxLine</title>
+		<link>https://lynxline.com/ru/tags/web/</link>
+		<description>Recent content in Web on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>ru</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 10 Dec 2013 00:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/ru/tags/web/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Небольшие новости об Inferno-Rpi Labs</title>
+				<link>https://lynxline.com/ru/posts/small-news-about-inferno-rpi-labs/</link>
+				<pubDate>Tue, 10 Dec 2013 00:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ru/posts/small-news-about-inferno-rpi-labs/</guid>
+				<description>&lt;p&gt;&lt;em&gt;Небольшое обновление:&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Чтобы отслеживать кодовую базу «Inferno OS on Raspberry Pi Labs», мы создали проект на Google Code для хранения репозитория и других задач, связанных с ведением лабораторных работ:&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;Все коммиты лабораторных работ:&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/yshurik/inferno-rpi/commits/master&#34;&gt;https://github.com/yshurik/inferno-rpi/commits/master&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

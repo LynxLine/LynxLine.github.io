@@ -22,19 +22,19 @@
     
 
     
-    <title>Цикл производительности 2</title>
+    <title>Производительность, цикл 2</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ru/posts/performance-loop-2/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Цикл производительности 2">
+    <meta property="og:title" content="Производительность, цикл 2">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Цикл производительности 2">
+    <meta name="twitter:title" content="Производительность, цикл 2">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ru/posts/performance-loop-2/">
     <meta property="twitter:url" content="https://lynxline.com/ru/posts/performance-loop-2/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Цикл производительности 2</h1>
+        <h1>Производительность, цикл 2</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">15.11.2015
+        <p class="post-date">06.12.2015
         
         </p>
 
@@ -217,12 +217,19 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ru/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Вторая итерация цикла измерений производительности. На основе предыдущих результатов детально измерены различия в производительности с включенным и выключенным JIT-компилятором.</p>
+            <p>Проблема с производительностью всё ещё сохраняется; после нескольких экспериментов я свёл её к следующему случаю:</p>
+<p>Выполнение</p>
+<p><code>time math/sieve 1000000 &gt;/dev/null</code></p>
+<p>занимает около 170 секунд</p>
+<p>Выполнение модифицированного <code>math/sieve</code> с закомментированным <code>print()</code> занимает всего около 3 секунд.</p>
+<p>Таким образом, существует реальная проблема при использовании системных вызовов, работающих с файловыми системами (поскольку даже <code>print()/fprint()</code> приводит к системному вызову <code>kwrite()</code>).</p>
 
         </p>
         

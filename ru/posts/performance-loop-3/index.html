@@ -22,19 +22,19 @@
     
 
     
-    <title>Цикл производительности 3</title>
+    <title>Производительность, цикл 3</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ru/posts/performance-loop-3/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Цикл производительности 3">
+    <meta property="og:title" content="Производительность, цикл 3">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Цикл производительности 3">
+    <meta name="twitter:title" content="Производительность, цикл 3">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ru/posts/performance-loop-3/">
     <meta property="twitter:url" content="https://lynxline.com/ru/posts/performance-loop-3/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Цикл производительности 3</h1>
+        <h1>Производительность, цикл 3</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">15.11.2015
+        <p class="post-date">06.12.2015
         
         </p>
 
@@ -217,12 +217,26 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ru/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Третья итерация цикла измерений производительности. Измерено влияние паттернов выделения памяти и работы GC.</p>
+            <p>Я решил глубже отследить, что именно происходит при вызове <code>print()</code>.</p>
+<p>Я постарался максимально минимизировать весь код — скопировал код sieve в <code>rpiinit.b</code>, убрал всё лишнее, так что вся загрузка rpi выполняет только math/sieve.</p>
+<p>Затем, если нажать ^T^Tp (Ctrl+T, Ctrl+T, p), я вижу в консоли список процессов (не Dis-программ, а именно процессов):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>idleticks:0
+</span></span><span style="display:flex;"><span>f3e148:  1:        interp    0:09.580 pc 0004ef18 New/Ready qpc <span style="color:#ae81ff">00000000</span> pri <span style="color:#ae81ff">7</span>
+</span></span><span style="display:flex;"><span>f3e5b8:  2:       consdbg    0:00.080 pc 000083e4 kproc/Running qpc <span style="color:#ae81ff">00000000</span> pri <span style="color:#ae81ff">3</span>
+</span></span><span style="display:flex;"><span>f3ea28:  3:           dis    0:33.250 pc 0007b364 kproc/Ready qpc <span style="color:#ae81ff">00000000</span> pri <span style="color:#ae81ff">7</span>
+</span></span></code></pre></div><p>Кроме того, я реализовал подсчёт процессорного времени для процессов, так что вы можете видеть его в третьем столбце.</p>
+<p><code>interp</code> — это <code>rpiinit.b</code>, который запускает sieve, но мы видим, что по какой-то причине очень много времени тратится в другом процессе <code>dis</code>.</p>
+<p>Это похоже на ошибку в планировании процессов.</p>
+<p>Давайте заглянем глубже в код — например, системный вызов <code>kwrite()</code> (к которому приводят вызовы print) завершается вызовом <code>acquire()</code>, поэтому управление передаётся следующему процессу.</p>
+<p>В следующем процессе (процесс номер 3) делать нечего, поэтому он выполняет <code>execatidle()</code> (см. код в <strong>os/port/dis.c</strong>), которая запускает сборку мусора.</p>
+<p>Поскольку math/sieve выполняет огромное количество выводов print, каждый системный вызов <code>print()</code> принудительно запускает сборку мусора!</p>
 
         </p>
         

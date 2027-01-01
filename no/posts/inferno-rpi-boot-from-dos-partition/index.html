@@ -22,19 +22,19 @@
     
 
     
-    <title>Inferno-Rpi oppstart fra DOS-partisjon</title>
+    <title>Inferno-Rpi: oppstart fra DOS-partisjon</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Release'>
 
     <meta property="og:url" content="https://lynxline.com/no/posts/inferno-rpi-boot-from-dos-partition/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Inferno-Rpi oppstart fra DOS-partisjon">
+    <meta property="og:title" content="Inferno-Rpi: oppstart fra DOS-partisjon">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inferno-Rpi oppstart fra DOS-partisjon">
+    <meta name="twitter:title" content="Inferno-Rpi: oppstart fra DOS-partisjon">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/no/posts/inferno-rpi-boot-from-dos-partition/">
     <meta property="twitter:url" content="https://lynxline.com/no/posts/inferno-rpi-boot-from-dos-partition/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Inferno-Rpi oppstart fra DOS-partisjon</h1>
+        <h1>Inferno-Rpi: oppstart fra DOS-partisjon</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">15.11.2015
+        <p class="post-date">13.05.2014
         
         </p>
 
@@ -217,19 +217,17 @@
         
             <li class="post-tag"><a href="https://lynxline.com/no/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/release">Release</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Inferno Raspberry Pi kan nå starte fra en DOS-partisjon. Dette gjør det mulig å sameksistere med NOOBS og andre multiboot-loadere.</p>
-<p>Endringer:</p>
-<ul>
-<li>Støtte for MBR-partisjonstabell</li>
-<li>Støtte for oppstart fra DOS/FAT32-partisjon</li>
-<li>Konfigurasjon av oppstartsparametere via config.txt</li>
-</ul>
-<p>Detaljer og nedlasting på <a href="https://github.com/yshurik/inferno-rpi">GitHub</a>.</p>
+            <p>Bare for å forenkle installasjonen bestemte jeg meg for å legge alle nødvendige filer på en FAT-partisjon og binde dem i init-skriptet.</p>
+<p>Dermed blir alt mye enklere ettersom alle filene dine ligger på FAT-partisjonen og er lett tilgjengelige hvis du setter SD-kortet inn i en annen datamaskin for å kopiere, flytte filer osv. Du trenger ikke å styre med partisjoner eller bruke kfs-filsystemet.</p>
+<p>Lag et SD-kort med en FAT-oppstartspartisjon (for eksempel 100 MB), pakk ut filene der og start RPi.</p>
+<p>Nedlastingslenke (~17 MB Zip) — ikke lenger tilgjengelig</p>
 
         </p>
         

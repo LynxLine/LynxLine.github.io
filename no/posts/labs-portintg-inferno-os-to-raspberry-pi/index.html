@@ -22,19 +22,19 @@
     
 
     
-    <title>Labs: Porting Inferno OS to Raspberry Pi</title>
+    <title>Labber: Porting av Inferno OS til Raspberry Pi</title>
     <meta name="description" content="">
     <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/no/posts/labs-portintg-inferno-os-to-raspberry-pi/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Labs: Porting Inferno OS to Raspberry Pi">
+    <meta property="og:title" content="Labber: Porting av Inferno OS til Raspberry Pi">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Labs: Porting Inferno OS to Raspberry Pi">
+    <meta name="twitter:title" content="Labber: Porting av Inferno OS til Raspberry Pi">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/no/posts/labs-portintg-inferno-os-to-raspberry-pi/">
     <meta property="twitter:url" content="https://lynxline.com/no/posts/labs-portintg-inferno-os-to-raspberry-pi/">
@@ -203,7 +203,7 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Labs: Porting Inferno OS to Raspberry Pi</h1>
+        <h1>Labber: Porting av Inferno OS til Raspberry Pi</h1>
         <small role="doc-subtitle"></small>
         <p class="post-date">02.03.2014
         
@@ -225,6 +225,136 @@
     <div class="post-content">
         <p>
             <p><img src="/posts/labs-portintg-inferno-os-to-raspberry-pi/img-1.png" alt="fig1"></p>
+<p>Dette er et lite og spennende prosjekt bare for moro skyld: «Porting av Inferno OS til Raspberry Pi». Selvsagt for å kjøre det der som native, ikke hosted. Det har alltid blitt hevdet at dette operativsystemet er svært enkelt å porte til nye plattformer, så la oss utforske det og få ny, destillert erfaring med systemprogrammering. Dessuten er dette operativsystemet veldig lite, enkelt og lett å tilpasse for forskningsformål.</p>
+<p>Det er organisert som en rekke små labber med svært detaljerte steg for hva som er gjort for å oppnå resultatene, slik at alt er enkelt å reprodusere.</p>
+<p>For å holde oversikt over kodebasen til Inferno OS på Raspberry Pi-labbene opprettet vi et Google Code-prosjekt for å ta vare på repositoriet og håndtere andre ting knyttet til labbene:</p>
+<p>Lenker: <a href="https://github.com/yshurik/inferno-rpi">https://github.com/yshurik/inferno-rpi</a></p>
+<p><em>Sesong 1: Veien til oppstart…</em></p>
+<table>
+	<thead>
+			<tr>
+					<th>N</th>
+					<th>Navn</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1.</td>
+					<td><a href="../lab-1-compiler">Lab 1, Kompilator</a></td>
+			</tr>
+			<tr>
+					<td>2.</td>
+					<td><a href="../lab-2-hardware">Lab 2, Maskinvare</a></td>
+			</tr>
+			<tr>
+					<td>3.</td>
+					<td><a href="../lab-3-r-pi-booting-process">Lab 3, Oppstartsprosessen på R-Pi</a></td>
+			</tr>
+			<tr>
+					<td>4.</td>
+					<td><a href="../lab-4-loading-kernel">Lab 4, Lasting av kjernen</a></td>
+			</tr>
+			<tr>
+					<td>5.</td>
+					<td><a href="../lab-5-hello-world">Lab 5, Hello World</a></td>
+			</tr>
+			<tr>
+					<td>6.</td>
+					<td><a href="../lab-6-compile-something">Lab 6, Kompiler noe</a></td>
+			</tr>
+			<tr>
+					<td>7.</td>
+					<td><a href="../lab-7-linking-more-initialization">Lab 7, Lenking, planlegging videre</a></td>
+			</tr>
+			<tr>
+					<td>8.</td>
+					<td><a href="../lab-8-memory-model">Lab 8, Minnemodell</a></td>
+			</tr>
+			<tr>
+					<td>9.</td>
+					<td><a href="../lab-9-coding-assembler-part">Lab 9, Koding av assembler-delen</a></td>
+			</tr>
+			<tr>
+					<td>10.</td>
+					<td><a href="../lab-10-bss-menpools-malloc">Lab 10, Bss, minnepooler, malloc</a></td>
+			</tr>
+			<tr>
+					<td>11.</td>
+					<td><a href="../lab-11-_div-testing-print">Lab 11, _div, testing av print</a></td>
+			</tr>
+			<tr>
+					<td>12.</td>
+					<td><a href="../lab-12-interrupts-part-1">Lab 12, Avbrudd, del 1</a></td>
+			</tr>
+			<tr>
+					<td>13.</td>
+					<td><a href="../lab-13-interrupts-part2">Lab 13, Avbrudd, del 2</a></td>
+			</tr>
+			<tr>
+					<td>14.</td>
+					<td><a href="../lab-14-interrupts-part-3">Lab 14, Avbrudd, del 3</a></td>
+			</tr>
+			<tr>
+					<td>15.</td>
+					<td><a href="../lab-15-eve-hello-world-from-limbo">Lab 15, Eve, Hello World fra Limbo!</a></td>
+			</tr>
+	</tbody>
+</table>
+<p><em>Sesong 2: Nært maskinvaren…</em></p>
+<table>
+	<thead>
+			<tr>
+					<th>N</th>
+					<th>Navn</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>16.</td>
+					<td><a href="../lab-16">Lab 16, Legge til klokker, timere, tilnærming til 9pi-kode</a></td>
+			</tr>
+			<tr>
+					<td>17.</td>
+					<td><a href="../lab-17-mmu-init">Lab 17, Initialisering av MMU</a></td>
+			</tr>
+			<tr>
+					<td>18.</td>
+					<td><a href="../lab-18-we-have-a-screen">Lab 18, Vi har skjerm!</a></td>
+			</tr>
+			<tr>
+					<td>19.</td>
+					<td><a href="../lab-19-keyboard-through-serial-fixes-to-get-ls">Lab 19, Tastatur via seriellport, fikser for å få Ls</a></td>
+			</tr>
+			<tr>
+					<td>20.</td>
+					<td><a href="../lab-20-devusb-usbdwc-and-firq-first-step-to-usb">Lab 20, devusb, usbdwc og firq, første steg mot USB</a></td>
+			</tr>
+			<tr>
+					<td>21.</td>
+					<td><a href="../lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions">Lab 21, Porting av usbd, fikser i allocb, se USB i aksjon</a></td>
+			</tr>
+			<tr>
+					<td>22.</td>
+					<td><a href="../lab-22-usb-keyboard">Lab 22, USB-tastatur</a></td>
+			</tr>
+			<tr>
+					<td>23.</td>
+					<td><a href="../lab-23-hard-disk-or-sd-card">Lab 23, Harddisk eller SD-kort</a></td>
+			</tr>
+			<tr>
+					<td>24.</td>
+					<td><a href="../lab-24-network-part-1">Lab 24, Nettverk, del 1</a></td>
+			</tr>
+			<tr>
+					<td>25.</td>
+					<td><a href="../lab-25-network-part-2">Lab 25, Nettverk, del 2</a></td>
+			</tr>
+			<tr>
+					<td>26.</td>
+					<td><a href="../lab-26-floating-point">Lab 26, Flyttall</a></td>
+			</tr>
+	</tbody>
+</table>
 
         </p>
         

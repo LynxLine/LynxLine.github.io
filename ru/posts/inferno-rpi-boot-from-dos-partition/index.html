@@ -22,19 +22,19 @@
     
 
     
-    <title>Inferno-Rpi загрузка с DOS-раздела</title>
+    <title>Inferno-Rpi: загрузка с раздела DOS</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Release'>
 
     <meta property="og:url" content="https://lynxline.com/ru/posts/inferno-rpi-boot-from-dos-partition/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Inferno-Rpi загрузка с DOS-раздела">
+    <meta property="og:title" content="Inferno-Rpi: загрузка с раздела DOS">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inferno-Rpi загрузка с DOS-раздела">
+    <meta name="twitter:title" content="Inferno-Rpi: загрузка с раздела DOS">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ru/posts/inferno-rpi-boot-from-dos-partition/">
     <meta property="twitter:url" content="https://lynxline.com/ru/posts/inferno-rpi-boot-from-dos-partition/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Inferno-Rpi загрузка с DOS-раздела</h1>
+        <h1>Inferno-Rpi: загрузка с раздела DOS</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">15.11.2015
+        <p class="post-date">13.05.2014
         
         </p>
 
@@ -217,19 +217,17 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ru/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/release">Release</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Inferno Raspberry Pi теперь может загружаться с DOS-раздела. Это позволяет сосуществовать с NOOBS и другими мультизагрузчиками.</p>
-<p>Изменения:</p>
-<ul>
-<li>Поддержка таблицы разделов MBR</li>
-<li>Поддержка загрузки с DOS/FAT32 раздела</li>
-<li>Настройка параметров загрузки через config.txt</li>
-</ul>
-<p>Подробности и загрузка на <a href="https://github.com/yshurik/inferno-rpi">GitHub</a>.</p>
+            <p>Просто чтобы упростить установку, я решил поместить все необходимые файлы на раздел FAT и привязывать (bind) их в скрипте init.</p>
+<p>Таким образом, всё становится намного проще: все ваши файлы находятся на разделе FAT и легко доступны, если вставить SD-карту в другой компьютер для копирования, перемещения и т. д. Нет необходимости возиться с разделами и использовать файловую систему kfs.</p>
+<p>Создайте на SD-карте загрузочный раздел FAT (скажем, 100 МБ), распакуйте туда файлы и загрузите RPi.</p>
+<p>Ссылка для скачивания (~17 МБ Zip) — больше недоступна</p>
 
         </p>
         

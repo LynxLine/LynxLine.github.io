@@ -22,19 +22,19 @@
     
 
     
-    <title>Inferno RPI 0.3 utgivelse</title>
+    <title>Utgivelse av Inferno-rpi-0.3</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Projects, Raspberry Pi, Release'>
 
     <meta property="og:url" content="https://lynxline.com/no/posts/inferno-rpi-0-3-release/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Inferno RPI 0.3 utgivelse">
+    <meta property="og:title" content="Utgivelse av Inferno-rpi-0.3">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inferno RPI 0.3 utgivelse">
+    <meta name="twitter:title" content="Utgivelse av Inferno-rpi-0.3">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/no/posts/inferno-rpi-0-3-release/">
     <meta property="twitter:url" content="https://lynxline.com/no/posts/inferno-rpi-0-3-release/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Inferno RPI 0.3 utgivelse</h1>
+        <h1>Utgivelse av Inferno-rpi-0.3</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">15.11.2015
+        <p class="post-date">19.11.2015
         
         </p>
 
@@ -215,22 +215,58 @@
         
             <li class="post-tag"><a href="https://lynxline.com/no/tags/inferno-os">Inferno OS</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/projects">Projects</a></li>
+        
             <li class="post-tag"><a href="https://lynxline.com/no/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/release">Release</a></li>
         
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Vi utgir Inferno Raspberry Pi 0.3. Hovedendringer:</p>
+            <p>Vi slipper <strong>Inferno-rpi-0.3</strong></p>
+<p>Endringer:</p>
 <ul>
-<li>Første implementasjon av nettverksstak (smc91x-driver)</li>
-<li>Forbedret USB-vertkontrollerstøtte</li>
-<li>Forbedret SD-kortdriverstabilitet</li>
-<li>Feilrettinger i Limbo-kompilatoren</li>
-<li>Forbedret kjernelminnehåndtering</li>
+<li>
+<p>Aktivert JIT</p>
+</li>
+<li>
+<p>Inkludert nylige oppdateringer fra Inferno OS</p>
+</li>
+<li>
+<p>Minnefordeling 240/16</p>
+</li>
+<li>
+<p>devcons er lagt til</p>
+</li>
 </ul>
-<p>Detaljer og nedlasting på <a href="https://github.com/yshurik/inferno-rpi">GitHub</a>.</p>
+<p>Nedlasting:</p>
+<ul>
+<li>inferno-rpi-0.3.zip — ikke lenger tilgjengelig</li>
+</ul>
+<p>Installasjon:</p>
+<ol>
+<li>
+<p>Last ned den nyeste zip-pakken fra <a href="https://github.com/yshurik/inferno-rpi/releases">https://github.com/yshurik/inferno-rpi/releases</a></p>
+</li>
+<li>
+<p>Klargjør et SD-kort med bare én DOS-partisjon (bare formater det til DOS)</p>
+</li>
+<li>
+<p>Pakk ut alle filene til SD-kortet (boot.scr, kernel.bin, … – skal ligge i roten av SD-kortet)</p>
+</li>
+<li>
+<p>Start Raspberry Pi</p>
+</li>
+<li>
+<p>Som standard starter den <code>styxlisten -A tcp!*!564 export /</code>, slik at du kan montere den på en annen vert med <code>mount -A tcp!10.0.56.101!564 /n/remote/rpi</code> (-A betyr ingen autentisering, IP-adressen er bare et eksempel — sjekk hvilken adresse den fikk fra DHCP)</p>
+</li>
+<li>
+<p>Hvis du ikke vil at GUI (wm/wm) skal startes, redigerer du bare <code>config.txt</code> og erstatter <code>kernel.bin</code> med <code>kernel-nogui.bin</code></p>
+</li>
+</ol>
 
         </p>
         

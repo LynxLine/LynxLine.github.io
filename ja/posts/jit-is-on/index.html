@@ -22,19 +22,19 @@
     
 
     
-    <title>JIT有効</title>
+    <title>JIT がオンになった</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ja/posts/jit-is-on/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="JIT有効">
+    <meta property="og:title" content="JIT がオンになった">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="JIT有効">
+    <meta name="twitter:title" content="JIT がオンになった">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ja/posts/jit-is-on/">
     <meta property="twitter:url" content="https://lynxline.com/ja/posts/jit-is-on/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>JIT有効</h1>
+        <h1>JIT がオンになった</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015年11月15日
+        <p class="post-date">2015年11月18日
         
         </p>
 
@@ -217,12 +217,17 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ja/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>JITコンパイラを有効にした場合のInferno OSの動作について。JITを有効にすると、実行速度が大幅に向上しますが、メモリ使用量が増加し、デバッグが困難になります。本番環境ではJIT有効が推奨されます。</p>
+            <p>inferno-rpi における JIT の調査が完了しました。原因は明白なものでしたが、そのことを知らずにソースコードを探り、デバッグやトレース、実験を繰り返すまでは、何が原因なのかわからないものです。</p>
+<p>仕組みは単純です。DIS のオペコードが ARM のマシン語ルーチンにコンパイルされ、コンパイルが終わると、CPU の実行をその ARM コードが配置されたアドレスへ移します。ところがこの SoC では、これから実行しようとするコードがおそらくライトバッファに残っていて RAM と同期していないことが、命令キャッシュに自動的には通知されないのです。</p>
+<p>そのため、私が実装した <code>cachedwbinvse(pos,n)</code> でライトバッファをフラッシュしてデータキャッシュを無効化し、続いて <code>cacheiinvse(pos,n)</code> で命令キャッシュを無効化する必要があります。これら 2 つの呼び出しは <code>segflush()</code> の中に配置されており、コンパイラはコンパイル終了時にそこへ実行を移す前にこの関数を呼び出します。</p>
+<p>これで JIT がオンになりました。</p>
 
         </p>
         

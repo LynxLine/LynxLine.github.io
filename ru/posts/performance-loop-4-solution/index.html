@@ -22,19 +22,19 @@
     
 
     
-    <title>Цикл производительности 4: решение</title>
+    <title>Производительность, цикл 4, решение</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ru/posts/performance-loop-4-solution/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Цикл производительности 4: решение">
+    <meta property="og:title" content="Производительность, цикл 4, решение">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Цикл производительности 4: решение">
+    <meta name="twitter:title" content="Производительность, цикл 4, решение">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ru/posts/performance-loop-4-solution/">
     <meta property="twitter:url" content="https://lynxline.com/ru/posts/performance-loop-4-solution/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Цикл производительности 4: решение</h1>
+        <h1>Производительность, цикл 4, решение</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">15.11.2015
+        <p class="post-date">06.12.2015
         
         </p>
 
@@ -217,12 +217,104 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ru/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Четвертая итерация цикла измерений производительности: решение. Реализованы решения для выявленных на предыдущих этапах узких мест и проверена их эффективность.</p>
+            <p>Я решил сделать простое и временное решение (а может быть, и постоянное? :) ).</p>
+<p>В <strong>os/port/dis.c</strong> в <em>vmachine()</em> заведём статическую переменную, указывающую, когда сборка мусора (GC) завершилась в последний раз, и будем запускать новый цикл GC только если прошло не менее 500 мс:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">vmachine</span>(<span style="color:#66d9ef">void</span><span style="color:#f92672">*</span>)
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>        Prog <span style="color:#f92672">*</span>r;
+</span></span><span style="display:flex;"><span>        Osenv <span style="color:#f92672">*</span>o;
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">int</span> cycles;
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">static</span> ulong lastgcmsec <span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        startup();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">while</span>(waserror()) {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span>(up<span style="color:#f92672">-&gt;</span>type <span style="color:#f92672">!=</span> Interp)
+</span></span><span style="display:flex;"><span>                        panic(<span style="color:#e6db74">&#34;vmachine: non-interp kproc&#34;</span>);
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span>(up<span style="color:#f92672">-&gt;</span>iprog <span style="color:#f92672">!=</span> nil)
+</span></span><span style="display:flex;"><span>                        acquire();
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span>(handler(up<span style="color:#f92672">-&gt;</span>env<span style="color:#f92672">-&gt;</span>errstr) <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex;"><span>                        propex(currun(), up<span style="color:#f92672">-&gt;</span>env<span style="color:#f92672">-&gt;</span>errstr);
+</span></span><span style="display:flex;"><span>                        progexit();
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>                up<span style="color:#f92672">-&gt;</span>env <span style="color:#f92672">=</span> <span style="color:#f92672">&amp;</span>up<span style="color:#f92672">-&gt;</span>defenv;
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        cycles <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span>(;;) {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span>(tready(nil) <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex;"><span>                        ulong now <span style="color:#f92672">=</span> TK2MS(MACHP(<span style="color:#ae81ff">0</span>)<span style="color:#f92672">-&gt;</span>ticks);
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">if</span> ((now <span style="color:#f92672">-</span> lastgcmsec) <span style="color:#f92672">&gt;</span><span style="color:#ae81ff">500</span> <span style="color:#75715e">/* || lowmem() */</span>) {
+</span></span><span style="display:flex;"><span>                                strcpy(up<span style="color:#f92672">-&gt;</span>text, <span style="color:#e6db74">&#34;gc&#34;</span>);
+</span></span><span style="display:flex;"><span>                                execatidle();
+</span></span><span style="display:flex;"><span>                                lastgcmsec <span style="color:#f92672">=</span> TK2MS(MACHP(<span style="color:#ae81ff">0</span>)<span style="color:#f92672">-&gt;</span>ticks);
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>                        strcpy(up<span style="color:#f92672">-&gt;</span>text, <span style="color:#e6db74">&#34;idle&#34;</span>);
+</span></span><span style="display:flex;"><span>                        sleep(<span style="color:#f92672">&amp;</span>isched.irend, tready, <span style="color:#ae81ff">0</span>);
+</span></span><span style="display:flex;"><span>                        strcpy(up<span style="color:#f92672">-&gt;</span>text, <span style="color:#e6db74">&#34;dis&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span>(isched.vmq <span style="color:#f92672">!=</span> nil <span style="color:#f92672">&amp;&amp;</span> (isched.runhd <span style="color:#f92672">==</span> nil <span style="color:#f92672">||</span> <span style="color:#f92672">++</span>cycles <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">2</span>)){
+</span></span><span style="display:flex;"><span>                        iyield();
+</span></span><span style="display:flex;"><span>                        cycles <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                r <span style="color:#f92672">=</span> isched.runhd;
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span>(r <span style="color:#f92672">!=</span> nil) {
+</span></span><span style="display:flex;"><span>                        o <span style="color:#f92672">=</span> r<span style="color:#f92672">-&gt;</span>osenv;
+</span></span><span style="display:flex;"><span>                        up<span style="color:#f92672">-&gt;</span>env <span style="color:#f92672">=</span> o;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        FPrestore(<span style="color:#f92672">&amp;</span>o<span style="color:#f92672">-&gt;</span>fpu);
+</span></span><span style="display:flex;"><span>                        r<span style="color:#f92672">-&gt;</span>xec(r);
+</span></span><span style="display:flex;"><span>                        FPsave(<span style="color:#f92672">&amp;</span>o<span style="color:#f92672">-&gt;</span>fpu);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">if</span>(isched.runhd <span style="color:#f92672">!=</span> nil)
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span>(r <span style="color:#f92672">==</span> isched.runhd)
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">if</span>(isched.runhd <span style="color:#f92672">!=</span> isched.runtl) {
+</span></span><span style="display:flex;"><span>                                                isched.runhd <span style="color:#f92672">=</span> r<span style="color:#f92672">-&gt;</span>link;
+</span></span><span style="display:flex;"><span>                                                r<span style="color:#f92672">-&gt;</span>link <span style="color:#f92672">=</span> nil;
+</span></span><span style="display:flex;"><span>                                                isched.runtl<span style="color:#f92672">-&gt;</span>link <span style="color:#f92672">=</span> r;
+</span></span><span style="display:flex;"><span>                                                isched.runtl <span style="color:#f92672">=</span> r;
+</span></span><span style="display:flex;"><span>                                        }
+</span></span><span style="display:flex;"><span>                        up<span style="color:#f92672">-&gt;</span>env <span style="color:#f92672">=</span> <span style="color:#f92672">&amp;</span>up<span style="color:#f92672">-&gt;</span>defenv;
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">if</span>(isched.runhd <span style="color:#f92672">!=</span> nil) {
+</span></span><span style="display:flex;"><span>                                ulong now <span style="color:#f92672">=</span> TK2MS(MACHP(<span style="color:#ae81ff">0</span>)<span style="color:#f92672">-&gt;</span>ticks);
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span> ((now <span style="color:#f92672">-</span> lastgcmsec) <span style="color:#f92672">&gt;</span><span style="color:#ae81ff">500</span> <span style="color:#75715e">/* || lowmem() */</span>) {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">if</span> (up<span style="color:#f92672">-&gt;</span>iprog <span style="color:#f92672">==</span> nil) {
+</span></span><span style="display:flex;"><span>                                                strcpy(up<span style="color:#f92672">-&gt;</span>text, <span style="color:#e6db74">&#34;gc&#34;</span>);
+</span></span><span style="display:flex;"><span>                                                up<span style="color:#f92672">-&gt;</span>type <span style="color:#f92672">=</span> BusyGC;
+</span></span><span style="display:flex;"><span>                                                pushrun(up<span style="color:#f92672">-&gt;</span>prog);
+</span></span><span style="display:flex;"><span>                                                rungc(isched.head);
+</span></span><span style="display:flex;"><span>                                                up<span style="color:#f92672">-&gt;</span>type <span style="color:#f92672">=</span> Interp;
+</span></span><span style="display:flex;"><span>                                                delrunq(up<span style="color:#f92672">-&gt;</span>prog);
+</span></span><span style="display:flex;"><span>                                                strcpy(up<span style="color:#f92672">-&gt;</span>text, <span style="color:#e6db74">&#34;dis&#34;</span>);
+</span></span><span style="display:flex;"><span>                                                lastgcmsec <span style="color:#f92672">=</span> TK2MS(MACHP(<span style="color:#ae81ff">0</span>)<span style="color:#f92672">-&gt;</span>ticks);
+</span></span><span style="display:flex;"><span>                                        } <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>                                                print(<span style="color:#e6db74">&#34;up-&gt;iprog not nil (%lux)</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>, up<span style="color:#f92672">-&gt;</span>iprog);
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Это сработало!</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>; time math/sieve <span style="color:#ae81ff">1000000</span> &gt;/dev/null
+</span></span><span style="display:flex;"><span>0.01l 3.13r 3.14t
+</span></span></code></pre></div><p>(3.14 — просто потому что это запущено на Pi :) )</p>
+<p>Что действительно поражает, так это производительность по сравнению со старым Core2 на 3.3 ГГц:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>Linux mur 4.1.6-hardened <span style="color:#75715e">#3 SMP Sun Sep 27 11:44:36 CEST 2015 i686 Intel(R) Core(TM)2 Duo CPU E8600 @ 3.33GHz GenuineIntel GNU/Linux</span>
+</span></span><span style="display:flex;"><span>alex@mur ~/work/pi/bb-inf-rpi/os/rpi $ emu
+</span></span><span style="display:flex;"><span>; time math/sieve <span style="color:#ae81ff">1000000</span> &gt; /dev/null
+</span></span><span style="display:flex;"><span>0.014l 0.793r 0.807t
+</span></span></code></pre></div><p>Скоро выйдет новый релиз! <em>(осталось лишь немного протестировать)</em></p>
 
         </p>
         

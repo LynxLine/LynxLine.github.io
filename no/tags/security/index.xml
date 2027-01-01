@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Security on LynxLine</title>
+		<link>https://lynxline.com/no/tags/security/</link>
+		<description>Recent content in Security on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>no</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 11 Sep 2026 09:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/no/tags/security/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Gi AI-agenten din en trygg Python-lekeplass: Kjøring av kode i sandkasse over MCP</title>
+				<link>https://lynxline.com/no/posts/sandboxed-python-mcp/</link>
+				<pubDate>Fri, 11 Sep 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/sandboxed-python-mcp/</guid>
+				<description>&lt;p&gt;LLM-agenter er bemerkelsesverdig flinke til å &lt;em&gt;skrive&lt;/em&gt; kode og bemerkelsesverdig uheldige når de skal &lt;em&gt;kjøre&lt;/em&gt; den. I det øyeblikket du lar en modell kjøre vilkårlig Python på den samme maskinen som inneholder SSH-nøklene dine, &lt;code&gt;.env&lt;/code&gt;-filene dine og produksjonens kubeconfig, har du bygget en svært høflig tjeneste for ekstern kodekjøring. Likevel er kodekjøring et av de mest slagkraftige verktøyene du kan gi en agent: databehandling, raske numeriske kontroller, parsing av sære filformater, validering av egne hypoteser – alt fungerer dramatisk mye bedre når modellen faktisk kan kjøre det den skriver.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

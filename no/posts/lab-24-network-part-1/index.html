@@ -259,7 +259,14 @@
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">+#include &#34;../port/netif.h&#34;
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+#include &#34;etherif.h&#34;
-</span></span></span><span style="display:flex;"><span> 
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+
+</span></span></span><span style="display:flex;"><span> static void
+</span></span><span style="display:flex;"><span> linkproc(void)
+</span></span><span style="display:flex;"><span> {
+</span></span><span style="display:flex;"><span>...
+</span></span><span style="display:flex;"><span> void
+</span></span><span style="display:flex;"><span> validaddr(void*, ulong, int) {}
+</span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">+int
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+archether(unsigned ctlrno, Ether *ether)
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">+{
@@ -291,11 +298,6 @@ Som neste steg ser jeg to måter å implementere/porte det på.</p>
 <li>Raspberry Pi USB-driver for Plan 9 skrevet i C, portet til Limbo</li>
 <li>Raspberry Pi USB-driver for Plan 9 skrevet i C brukt bare som filserver initialisert fra USB Limbo-layout (hvilke /dev/usb-filer som skal leses/skrives til, osv.)</li>
 </ol>
-<p>Vent på neste del!</p>
-<p>FILER:</p>
-<ul>
-<li><a href="rpi-lab24.zip">rpi-lab24.zip</a></li>
-</ul>
 
         </p>
         

@@ -22,19 +22,19 @@
     
 
     
-    <title>Inferno RPI 0.5 utgivelse</title>
+    <title>Utgivelse av Inferno-rpi-0.5</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Projects, Raspberry Pi, Release'>
 
     <meta property="og:url" content="https://lynxline.com/no/posts/inferno-rpi-0-5-release/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Inferno RPI 0.5 utgivelse">
+    <meta property="og:title" content="Utgivelse av Inferno-rpi-0.5">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inferno RPI 0.5 utgivelse">
+    <meta name="twitter:title" content="Utgivelse av Inferno-rpi-0.5">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/no/posts/inferno-rpi-0-5-release/">
     <meta property="twitter:url" content="https://lynxline.com/no/posts/inferno-rpi-0-5-release/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Inferno RPI 0.5 utgivelse</h1>
+        <h1>Utgivelse av Inferno-rpi-0.5</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">15.11.2015
+        <p class="post-date">09.01.2016
         
         </p>
 
@@ -215,22 +215,64 @@
         
             <li class="post-tag"><a href="https://lynxline.com/no/tags/inferno-os">Inferno OS</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/projects">Projects</a></li>
+        
             <li class="post-tag"><a href="https://lynxline.com/no/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/no/tags/release">Release</a></li>
         
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Vi utgir Inferno Raspberry Pi 0.5. Hovedendringer:</p>
+            <p>Vi slipper <strong>Inferno-rpi-0.5</strong></p>
+<p>Endringer:</p>
 <ul>
-<li>Lagt til Ethernet-driver (smsc951x)</li>
-<li>Lagt til USB-masselagringsdriver</li>
-<li>Første implementasjon av GPIO-driver</li>
-<li>Erhebredlig redusert oppstartstid</li>
-<li>Optimalisert minnebruk</li>
+<li>
+<p>Rettet feil beregning av størrelsen på minnepooler.</p>
+</li>
+<li>
+<p>Støtte for Pi-1-modeller med 512 MB RAM.</p>
+</li>
+<li>
+<p>Oppdatert kildekode fra 9pi-prosjektet: usbdwc, emmc, etherusb.</p>
+</li>
+<li>
+<p>Lagt til uartmini-modulen fra 9pi.</p>
+</li>
+<li>
+<p>Bruker Mntgen som standard for /n, /n/local, /n/remote</p>
+</li>
+<li>
+<p>Starter med kernel-nogui.bin som standard. Endre config.txt eller skriv inn <code>; wm/wm</code></p>
+</li>
 </ul>
-<p>Detaljer og nedlasting på <a href="https://github.com/yshurik/inferno-rpi">GitHub</a>.</p>
+<p>Nedlasting:</p>
+<ul>
+<li>inferno-rpi-0.5.zip — ikke lenger tilgjengelig</li>
+</ul>
+<p>Installasjon:</p>
+<ol>
+<li>
+<p>Last ned den nyeste zip-pakken fra <a href="https://github.com/yshurik/inferno-rpi/releases">https://github.com/yshurik/inferno-rpi/releases</a></p>
+</li>
+<li>
+<p>Klargjør et SD-kort med en første DOS-partisjon på mindre enn 250 MB (støtten for vfat32 er ikke fullstendig)</p>
+</li>
+<li>
+<p>Pakk ut alle filene til SD-kortet (boot.scr, kernel.bin, … – skal ligge i roten av SD-kortet)</p>
+</li>
+<li>
+<p>Start Raspberry Pi</p>
+</li>
+<li>
+<p>Som standard starter den <code>styxlisten -A tcp!*!564 export /</code>, slik at du kan montere den på en annen vert med <code>mount -A tcp!10.0.56.101!564 /n/remote/rpi</code> (-A betyr ingen autentisering, IP-adressen er bare et eksempel — sjekk hvilken adresse den fikk fra DHCP)</p>
+</li>
+<li>
+<p>Hvis du vil at den skal starte med GUI (wm/wm), redigerer du bare <code>config.txt</code> og erstatter <code>kernel-nogui.bin</code> med <code>kernel.bin</code></p>
+</li>
+</ol>
 
         </p>
         

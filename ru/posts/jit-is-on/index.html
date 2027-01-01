@@ -22,19 +22,19 @@
     
 
     
-    <title>JIT включен</title>
+    <title>JIT ВКЛЮЧЁН</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ru/posts/jit-is-on/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="JIT включен">
+    <meta property="og:title" content="JIT ВКЛЮЧЁН">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="JIT включен">
+    <meta name="twitter:title" content="JIT ВКЛЮЧЁН">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ru/posts/jit-is-on/">
     <meta property="twitter:url" content="https://lynxline.com/ru/posts/jit-is-on/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>JIT включен</h1>
+        <h1>JIT ВКЛЮЧЁН</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">15.11.2015
+        <p class="post-date">18.11.2015
         
         </p>
 
@@ -217,12 +217,17 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ru/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>О работе Inferno OS с включенным JIT-компилятором. При включении JIT скорость выполнения значительно возрастает, но потребление памяти увеличивается, а отладка усложняется. Для продакшена рекомендуется включать JIT.</p>
+            <p>Моё исследование JIT в inferno-rpi завершено. Причина была очевидной, но пока ты о ней не знаешь и не пройдёшься по исходникам с отладкой, трассировкой и экспериментами — не узнаешь, в чём именно дело.</p>
+<p>Всё просто: опкоды DIS компилируются в машинные подпрограммы ARM, и когда компиляция завершена, управление процессора передаётся по адресу, где теперь находится этот ARM-код. Но на данной SoC кэш инструкций не получает автоматического уведомления о том, что код, который сейчас будет выполняться, вероятно, всё ещё находится в буферах записи и не синхронизирован с ОЗУ.</p>
+<p>Для этого необходимо сбросить буферы записи и инвалидировать кэш данных с помощью <code>cachedwbinvse(pos,n)</code>, а затем инвалидировать кэш инструкций с помощью <code>cacheiinvse(pos,n)</code>, которые я реализовал. Эти два вызова помещены в <code>segflush()</code>, которую компилятор вызывает в конце компиляции перед передачей управления туда.</p>
+<p>Теперь JIT ВКЛЮЧЁН.</p>
 
         </p>
         

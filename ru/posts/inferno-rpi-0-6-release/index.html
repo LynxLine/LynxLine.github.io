@@ -22,19 +22,19 @@
     
 
     
-    <title>Inferno RPI 0.6 релиз</title>
+    <title>Релиз Inferno-rpi-0.6</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Projects, Raspberry Pi, Release'>
 
     <meta property="og:url" content="https://lynxline.com/ru/posts/inferno-rpi-0-6-release/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Inferno RPI 0.6 релиз">
+    <meta property="og:title" content="Релиз Inferno-rpi-0.6">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inferno RPI 0.6 релиз">
+    <meta name="twitter:title" content="Релиз Inferno-rpi-0.6">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ru/posts/inferno-rpi-0-6-release/">
     <meta property="twitter:url" content="https://lynxline.com/ru/posts/inferno-rpi-0-6-release/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Inferno RPI 0.6 релиз</h1>
+        <h1>Релиз Inferno-rpi-0.6</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">15.11.2015
+        <p class="post-date">08.02.2016
         
         </p>
 
@@ -215,22 +215,61 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ru/tags/inferno-os">Inferno OS</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/projects">Projects</a></li>
+        
             <li class="post-tag"><a href="https://lynxline.com/ru/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/release">Release</a></li>
         
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Выпускаем Inferno Raspberry Pi 0.6. Основные изменения:</p>
+            <p>Выпускаем <strong>Inferno-rpi-0.6</strong></p>
+<p>Изменения:</p>
 <ul>
-<li>Начальная поддержка драйвера WiFi (brcmfmac)</li>
-<li>Начальная реализация аудио-драйвера (BCM2835)</li>
-<li>Улучшена система загрузочных скриптов</li>
-<li>Вывод отладочной информации при панике ядра</li>
-<li>Повышена производительность рантайма Limbo</li>
+<li>
+<p>Добавлен devi2c</p>
+</li>
+<li>
+<p>Добавлен devspi</p>
+</li>
+<li>
+<p>Добавлен devgpio (GPIO)</p>
+</li>
+<li>
+<p>Незначительные изменения и доработки</p>
+</li>
+<li>
+<p>По умолчанию загружается kernel-nogui.bin. Измените config.txt или введите <code>; wm/wm</code></p>
+</li>
 </ul>
-<p>Подробности и загрузка на <a href="https://github.com/yshurik/inferno-rpi">GitHub</a>.</p>
+<p>Скачать:</p>
+<ul>
+<li><a href="https://github.com/yshurik/inferno-rpi/releases/download/v0.6/inferno-rpi-0.6.zip">https://github.com/yshurik/inferno-rpi/releases/download/v0.6/inferno-rpi-0.6.zip</a></li>
+</ul>
+<p>Установка:</p>
+<ol>
+<li>
+<p>Скачайте последний zip-архив со страницы <a href="https://github.com/yshurik/inferno-rpi/releases">https://github.com/yshurik/inferno-rpi/releases</a></p>
+</li>
+<li>
+<p>Подготовьте SD-карту с первым разделом DOS размером менее 250 МБ (поддержка vfat32 неполная)</p>
+</li>
+<li>
+<p>Распакуйте все файлы на SD-карту (boot.scr, kernel.bin, … — должны находиться в корне SD-карты)</p>
+</li>
+<li>
+<p>Загрузите Raspberry Pi</p>
+</li>
+<li>
+<p>По умолчанию запускается <code>styxlisten -A tcp!*!564 export /</code>, поэтому вы можете смонтировать её на другом хосте командой <code>mount -A tcp!10.0.56.101!564 /n/remote/rpi</code> (-A означает без аутентификации, IP указан для примера — посмотрите, какой адрес был получен по DHCP)</p>
+</li>
+<li>
+<p>Если вы хотите загружаться с запуском GUI (wm/wm), просто отредактируйте <code>config.txt</code> и замените <code>kernel-nogui.bin</code> на <code>kernel.bin</code></p>
+</li>
+</ol>
 
         </p>
         

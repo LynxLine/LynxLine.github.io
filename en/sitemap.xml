@@ -288,6 +288,31 @@
   </url><url>
     <loc>https://lynxline.com/tags/release/</loc>
     <lastmod>2026-12-16T10:00:00+01:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://lynxline.com/tags/release/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://lynxline.com/ja/tags/release/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://lynxline.com/ko/tags/release/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/tags/release/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/release/"
+                />
   </url><url>
     <loc>https://lynxline.com/posts/ynotbit-0-9-0/</loc>
     <lastmod>2026-12-16T10:00:00+01:00</lastmod>
@@ -510,6 +535,11 @@
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/machine-learning/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/machine-learning/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/cryptography/</loc>
     <lastmod>2026-09-21T09:00:00+02:00</lastmod>
@@ -566,6 +596,11 @@
                 rel="alternate"
                 hreflang="ru"
                 href="https://lynxline.com/ru/tags/security/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/security/"
                 />
   </url><url>
     <loc>https://lynxline.com/tags/claude/</loc>
@@ -829,9 +864,59 @@
   </url><url>
     <loc>https://lynxline.com/tags/ideas/</loc>
     <lastmod>2016-06-03T22:13:05+02:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://lynxline.com/tags/ideas/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://lynxline.com/ja/tags/ideas/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://lynxline.com/ko/tags/ideas/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/tags/ideas/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/ideas/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/misc/</loc>
     <lastmod>2016-06-03T22:13:05+02:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://lynxline.com/tags/misc/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://lynxline.com/ja/tags/misc/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://lynxline.com/ko/tags/misc/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/tags/misc/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/misc/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/research/</loc>
     <lastmod>2016-06-03T22:13:05+02:00</lastmod>
@@ -900,6 +985,31 @@
   </url><url>
     <loc>https://lynxline.com/tags/projects/</loc>
     <lastmod>2016-02-08T21:00:00+02:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://lynxline.com/tags/projects/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://lynxline.com/ja/tags/projects/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://lynxline.com/ko/tags/projects/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/tags/projects/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/projects/"
+                />
   </url><url>
     <loc>https://lynxline.com/tags/raspberry-pi/</loc>
     <lastmod>2016-02-08T21:00:00+02:00</lastmod>
@@ -1640,6 +1750,31 @@
   </url><url>
     <loc>https://lynxline.com/tags/web/</loc>
     <lastmod>2013-12-10T00:00:00+02:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://lynxline.com/tags/web/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://lynxline.com/ja/tags/web/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://lynxline.com/ko/tags/web/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru"
+                href="https://lynxline.com/ru/tags/web/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="no"
+                href="https://lynxline.com/no/tags/web/"
+                />
   </url><url>
     <loc>https://lynxline.com/posts/lab-20-devusb-usbdwc-and-firq-first-step-to-usb/</loc>
     <lastmod>2013-12-09T12:02:49+02:00</lastmod>

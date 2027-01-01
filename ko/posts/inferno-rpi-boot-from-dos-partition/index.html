@@ -22,19 +22,19 @@
     
 
     
-    <title>Inferno-Rpi DOS 파티션에서 부팅</title>
+    <title>Inferno-Rpi: DOS 파티션에서 부팅하기</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Release'>
 
     <meta property="og:url" content="https://lynxline.com/ko/posts/inferno-rpi-boot-from-dos-partition/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Inferno-Rpi DOS 파티션에서 부팅">
+    <meta property="og:title" content="Inferno-Rpi: DOS 파티션에서 부팅하기">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inferno-Rpi DOS 파티션에서 부팅">
+    <meta name="twitter:title" content="Inferno-Rpi: DOS 파티션에서 부팅하기">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ko/posts/inferno-rpi-boot-from-dos-partition/">
     <meta property="twitter:url" content="https://lynxline.com/ko/posts/inferno-rpi-boot-from-dos-partition/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Inferno-Rpi DOS 파티션에서 부팅</h1>
+        <h1>Inferno-Rpi: DOS 파티션에서 부팅하기</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015년 11월 15일
+        <p class="post-date">2014년 5월 13일
         
         </p>
 
@@ -217,19 +217,17 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ko/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/release">Release</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Inferno Raspberry Pi가 이제 DOS 파티션에서 부팅할 수 있게 되었습니다. 이를 통해 NOOBS나 다른 멀티 부트로더와의 공존이 가능해집니다.</p>
-<p>변경 사항:</p>
-<ul>
-<li>MBR 파티션 테이블 지원</li>
-<li>DOS/FAT32 파티션에서 부팅 지원</li>
-<li>config.txt를 통한 부팅 파라미터 설정</li>
-</ul>
-<p>자세한 내용과 다운로드는 <a href="https://github.com/yshurik/inferno-rpi">GitHub</a>에서 확인하세요.</p>
+            <p>설치를 간단하게 하기 위해 필요한 모든 파일을 FAT 파티션에 두고 init 스크립트에서 바인드하기로 했습니다.</p>
+<p>모든 파일이 FAT 파티션에 있으므로 SD 카드를 다른 컴퓨터에 꽂아 파일을 복사하거나 이동하는 등의 작업을 손쉽게 할 수 있어 훨씬 단순해집니다. 파티션을 복잡하게 다루거나 kfs 파일 시스템을 사용할 필요가 없습니다.</p>
+<p>FAT 부트 파티션(예를 들어 100MB)이 있는 SD 카드를 만들고, 그곳에 파일 압축을 푼 뒤 RPi를 부팅하세요.</p>
+<p>다운로드 링크(~17MB Zip) — 더 이상 사용할 수 없음</p>
 
         </p>
         

@@ -22,19 +22,19 @@
     
 
     
-    <title>Labs: Porting Inferno OS to Raspberry Pi</title>
+    <title>랩: Inferno OS를 Raspberry Pi로 포팅하기</title>
     <meta name="description" content="">
     <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ko/posts/labs-portintg-inferno-os-to-raspberry-pi/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Labs: Porting Inferno OS to Raspberry Pi">
+    <meta property="og:title" content="랩: Inferno OS를 Raspberry Pi로 포팅하기">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Labs: Porting Inferno OS to Raspberry Pi">
+    <meta name="twitter:title" content="랩: Inferno OS를 Raspberry Pi로 포팅하기">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ko/posts/labs-portintg-inferno-os-to-raspberry-pi/">
     <meta property="twitter:url" content="https://lynxline.com/ko/posts/labs-portintg-inferno-os-to-raspberry-pi/">
@@ -203,7 +203,7 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Labs: Porting Inferno OS to Raspberry Pi</h1>
+        <h1>랩: Inferno OS를 Raspberry Pi로 포팅하기</h1>
         <small role="doc-subtitle"></small>
         <p class="post-date">2014년 3월 2일
         
@@ -225,6 +225,136 @@
     <div class="post-content">
         <p>
             <p><img src="/posts/labs-portintg-inferno-os-to-raspberry-pi/img-1.png" alt="fig1"></p>
+<p>재미로 진행하는 작고 흥미진진한 프로젝트인 &ldquo;Inferno OS를 Raspberry Pi로 포팅하기&quot;입니다. 물론 호스티드(hosted) 방식이 아니라 네이티브로 실행하는 것입니다. 이 OS는 새로운 플랫폼으로 포팅하기 매우 간단하다고 항상 알려져 왔으므로, 이를 직접 탐구하고 시스템 프로그래밍의 농축된 새로운 경험을 얻어 보고자 합니다. 또한 이 OS는 매우 작고 단순하며 연구 목적으로 수정하기에도 쉽습니다.</p>
+<p>결과에 도달하기 위해 수행한 작업을 매우 상세한 단계로 정리하고 모든 과정을 쉽게 재현할 수 있도록, 일련의 작은 랩(lab)들로 구성했습니다.</p>
+<p>Inferno OS on Raspberry Pi 랩의 코드베이스를 추적하고 저장소를 유지하며 랩 관리와 관련된 기타 작업을 수행하기 위해 Google Code 프로젝트를 만들었습니다:</p>
+<p>링크: <a href="https://github.com/yshurik/inferno-rpi">https://github.com/yshurik/inferno-rpi</a></p>
+<p><em>시즌 1: 부팅까지의 여정…</em></p>
+<table>
+	<thead>
+			<tr>
+					<th>N</th>
+					<th>이름</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1.</td>
+					<td><a href="../lab-1-compiler">Lab 1, 컴파일러</a></td>
+			</tr>
+			<tr>
+					<td>2.</td>
+					<td><a href="../lab-2-hardware">Lab 2, 하드웨어</a></td>
+			</tr>
+			<tr>
+					<td>3.</td>
+					<td><a href="../lab-3-r-pi-booting-process">Lab 3, R-Pi 부팅 프로세스</a></td>
+			</tr>
+			<tr>
+					<td>4.</td>
+					<td><a href="../lab-4-loading-kernel">Lab 4, 커널 로딩</a></td>
+			</tr>
+			<tr>
+					<td>5.</td>
+					<td><a href="../lab-5-hello-world">Lab 5, Hello World</a></td>
+			</tr>
+			<tr>
+					<td>6.</td>
+					<td><a href="../lab-6-compile-something">Lab 6, 무언가 컴파일하기</a></td>
+			</tr>
+			<tr>
+					<td>7.</td>
+					<td><a href="../lab-7-linking-more-initialization">Lab 7, 링킹, 다음 계획</a></td>
+			</tr>
+			<tr>
+					<td>8.</td>
+					<td><a href="../lab-8-memory-model">Lab 8, 메모리 모델</a></td>
+			</tr>
+			<tr>
+					<td>9.</td>
+					<td><a href="../lab-9-coding-assembler-part">Lab 9, 어셈블러 부분 코딩</a></td>
+			</tr>
+			<tr>
+					<td>10.</td>
+					<td><a href="../lab-10-bss-menpools-malloc">Lab 10, Bss, 메모리 풀, malloc</a></td>
+			</tr>
+			<tr>
+					<td>11.</td>
+					<td><a href="../lab-11-_div-testing-print">Lab 11, _div, print 테스트</a></td>
+			</tr>
+			<tr>
+					<td>12.</td>
+					<td><a href="../lab-12-interrupts-part-1">Lab 12, 인터럽트, 파트 1</a></td>
+			</tr>
+			<tr>
+					<td>13.</td>
+					<td><a href="../lab-13-interrupts-part2">Lab 13, 인터럽트, 파트 2</a></td>
+			</tr>
+			<tr>
+					<td>14.</td>
+					<td><a href="../lab-14-interrupts-part-3">Lab 14, 인터럽트, 파트 3</a></td>
+			</tr>
+			<tr>
+					<td>15.</td>
+					<td><a href="../lab-15-eve-hello-world-from-limbo">Lab 15, Eve, Limbo에서 Hello World!</a></td>
+			</tr>
+	</tbody>
+</table>
+<p><em>시즌 2: 하드웨어에 더 가까이…</em></p>
+<table>
+	<thead>
+			<tr>
+					<th>N</th>
+					<th>이름</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>16.</td>
+					<td><a href="../lab-16">Lab 16, 클럭, 타이머 추가 및 9pi 코드로 수렴</a></td>
+			</tr>
+			<tr>
+					<td>17.</td>
+					<td><a href="../lab-17-mmu-init">Lab 17, MMU 초기화</a></td>
+			</tr>
+			<tr>
+					<td>18.</td>
+					<td><a href="../lab-18-we-have-a-screen">Lab 18, 화면이 떴습니다!</a></td>
+			</tr>
+			<tr>
+					<td>19.</td>
+					<td><a href="../lab-19-keyboard-through-serial-fixes-to-get-ls">Lab 19, 시리얼 키보드, ls 실행을 위한 수정</a></td>
+			</tr>
+			<tr>
+					<td>20.</td>
+					<td><a href="../lab-20-devusb-usbdwc-and-firq-first-step-to-usb">Lab 20, devusb, usbdwc 및 firq, USB를 향한 첫걸음</a></td>
+			</tr>
+			<tr>
+					<td>21.</td>
+					<td><a href="../lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions">Lab 21, usbd 포팅, allocb 수정, USB 동작 확인</a></td>
+			</tr>
+			<tr>
+					<td>22.</td>
+					<td><a href="../lab-22-usb-keyboard">Lab 22, USB 키보드</a></td>
+			</tr>
+			<tr>
+					<td>23.</td>
+					<td><a href="../lab-23-hard-disk-or-sd-card">Lab 23, 하드 디스크 또는 SD 카드</a></td>
+			</tr>
+			<tr>
+					<td>24.</td>
+					<td><a href="../lab-24-network-part-1">Lab 24, 네트워크, 파트 1</a></td>
+			</tr>
+			<tr>
+					<td>25.</td>
+					<td><a href="../lab-25-network-part-2">Lab 25, 네트워크, 파트 2</a></td>
+			</tr>
+			<tr>
+					<td>26.</td>
+					<td><a href="../lab-26-floating-point">Lab 26, 부동 소수점</a></td>
+			</tr>
+	</tbody>
+</table>
 
         </p>
         

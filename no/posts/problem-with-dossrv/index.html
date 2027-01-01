@@ -205,7 +205,7 @@
     <div class="post-header-section">
         <h1>Problem med dossrv</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">15.11.2015
+        <p class="post-date">24.11.2015
         
         </p>
 
@@ -222,7 +222,10 @@
 
     <div class="post-content">
         <p>
-            <p>Kjente problemer med dossrv (DOS-filsystemserver). Det er utfordringer med håndtering av store/små bokstaver i filnavn, støtte for lange filnavn, skriveytelse på flash-minne og andre.</p>
+            <p>Jeg gjorde nettopp et nytt forsøk med et nytt SD-kort og fant ut at standardoppsettet – et 4 GB DOS-formatert kort (hele SD-kortet) – ikke blir montert under oppstart. Ved å starte opp kernel-nogui.img fikk jeg opp en konsoll og tok en titt.</p>
+<p>Det ser ut til at dossrv har problemer med å støtte store partisjoner.</p>
+<p>Så inntil videre, hvis du vil starte 0.3-utgivelsen, vennligst lag en liten første DOS-partisjon på 100 MB og legg distribusjonsfilene der.</p>
+<p>Jeg må kanskje se nærmere på denne feilen i dossrv senere.</p>
 
         </p>
         

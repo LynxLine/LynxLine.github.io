@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Machine Learning on LynxLine</title>
+		<link>https://lynxline.com/no/tags/machine-learning/</link>
+		<description>Recent content in Machine Learning on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>no</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 28 Sep 2026 09:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/no/tags/machine-learning/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Fra spørsmål til tabellnavn: å prøve en liten beslutningsmodell der alle griper etter en LLM</title>
+				<link>https://lynxline.com/no/posts/laya-decision-model/</link>
+				<pubDate>Mon, 28 Sep 2026 09:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/no/posts/laya-decision-model/</guid>
+				<description>&lt;p&gt;Vi trengte å koble et fritt formulert brukerspørsmål til ett av omtrent 1 000 databasetabellnavn, raskt og på vår egen maskinvare. Vi prøvde &lt;a href=&#34;https://github.com/NandhaKishorM/laya&#34;&gt;Laya&lt;/a&gt;, den åpen kildekode-baserte «System-1-beslutningsmodellen», fra ende til annen: zero-shot, med hybrid gjenfinning, og til slutt finjustert på syntetiske data. Her er hva som fungerte, hva som feilet i stillhet, og hva vi ville gjort annerledes.&lt;/p&gt;&#xA;&lt;h2 id=&#34;problemet&#34;&gt;Problemet&lt;/h2&gt;&#xA;&lt;p&gt;Dataplattformen vår eksponerer grovt regnet 1 000 logiske tabeller. Brukere stiller spørsmål som &lt;em&gt;«hva var totalt daglig salg per butikk i januar, dag for dag?»&lt;/em&gt;, og et sted oppstrøms for all SQL-generering må noe avgjøre at dette spørsmålet handler om &lt;code&gt;XQR7_DTV_AGG&lt;/code&gt; og ikke om de førti andre tabellene som også nevner butikker, dager eller totaler. En stor LLM gjør dette godt, men vi ønsket at oppslaget skulle være en billig, lokal primitiv: kalt på hver eneste brukertur, med et tillegg på titalls millisekunder i stedet for sekunder, og uten noen gang å sende skjemametadata til et eksternt API.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

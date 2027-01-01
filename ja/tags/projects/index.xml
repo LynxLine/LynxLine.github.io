@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Projects on LynxLine</title>
+		<link>https://lynxline.com/ja/tags/projects/</link>
+		<description>Recent content in Projects on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>ja</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 08 Feb 2016 21:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/ja/tags/projects/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Inferno-rpi-0.6 リリース</title>
+				<link>https://lynxline.com/ja/posts/inferno-rpi-0-6-release/</link>
+				<pubDate>Mon, 08 Feb 2016 21:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-rpi-0-6-release/</guid>
+				<description>&lt;p&gt;&lt;strong&gt;Inferno-rpi-0.6&lt;/strong&gt; をリリースします。&lt;/p&gt;&#xA;&lt;p&gt;変更点：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;devi2c を追加&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;devspi を追加&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;devgpio（GPIO）を追加&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;細かな変更・調整&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;デフォルトで kernel-nogui.bin で起動。config.txt を変更するか、&lt;code&gt;; wm/wm&lt;/code&gt; と入力してください&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;ダウンロード：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://github.com/yshurik/inferno-rpi/releases/download/v0.6/inferno-rpi-0.6.zip&#34;&gt;https://github.com/yshurik/inferno-rpi/releases/download/v0.6/inferno-rpi-0.6.zip&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;インストール手順：&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/yshurik/inferno-rpi/releases&#34;&gt;https://github.com/yshurik/inferno-rpi/releases&lt;/a&gt; から最新の zip パッケージをダウンロードします&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;先頭の DOS パーティションのサイズが 250 MB 未満の SD カードを用意します（vfat32 のサポートはまだ完全ではありません）&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;すべてのファイルを SD カードに展開します（boot.scr、kernel.bin など — SD のルート直下に配置します）&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Raspberry Pi を起動します&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;デフォルトで &lt;code&gt;styxlisten -A tcp!*!564 export /&lt;/code&gt; が起動するため、他のホストから &lt;code&gt;mount -A tcp!10.0.56.101!564 /n/remote/rpi&lt;/code&gt; でマウントできます（-A は認証なしを意味し、IP アドレスは例なので DHCP で割り当てられたアドレスを確認してください）&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;GUI（wm/wm）を起動したい場合は、&lt;code&gt;config.txt&lt;/code&gt; を編集して &lt;code&gt;kernel-nogui.bin&lt;/code&gt; を &lt;code&gt;kernel.bin&lt;/code&gt; に置き換えてください&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+			<item>
+				<title>Inferno-rpi-0.5 リリース</title>
+				<link>https://lynxline.com/ja/posts/inferno-rpi-0-5-release/</link>
+				<pubDate>Sat, 09 Jan 2016 17:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-rpi-0-5-release/</guid>
+				<description>&lt;p&gt;&lt;strong&gt;Inferno-rpi-0.5&lt;/strong&gt; をリリースします。&lt;/p&gt;&#xA;&lt;p&gt;変更点：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;メモリプールサイズの誤った計算を修正。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;512MB RAM を搭載した Pi-1 モデルに対応。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;9pi プロジェクトからソースを更新：usbdwc、emmc、etherusb。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;9pi から uartmini モジュールを追加。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;/n、/n/local、/n/remote にデフォルトで Mntgen を使用&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;デフォルトで kernel-nogui.bin で起動。config.txt を変更するか、&lt;code&gt;; wm/wm&lt;/code&gt; と入力してください&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;ダウンロード：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;inferno-rpi-0.5.zip — 現在利用できません&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;インストール手順：&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/yshurik/inferno-rpi/releases&#34;&gt;https://github.com/yshurik/inferno-rpi/releases&lt;/a&gt; から最新の zip パッケージをダウンロードします&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;先頭の DOS パーティションのサイズが 250 MB 未満の SD カードを用意します（vfat32 のサポートはまだ完全ではありません）&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;すべてのファイルを SD カードに展開します（boot.scr、kernel.bin など — SD のルート直下に配置します）&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Raspberry Pi を起動します&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;デフォルトで &lt;code&gt;styxlisten -A tcp!*!564 export /&lt;/code&gt; が起動するため、他のホストから &lt;code&gt;mount -A tcp!10.0.56.101!564 /n/remote/rpi&lt;/code&gt; でマウントできます（-A は認証なしを意味し、IP アドレスは例なので DHCP で割り当てられたアドレスを確認してください）&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;GUI（wm/wm）を起動したい場合は、&lt;code&gt;config.txt&lt;/code&gt; を編集して &lt;code&gt;kernel-nogui.bin&lt;/code&gt; を &lt;code&gt;kernel.bin&lt;/code&gt; に置き換えてください&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+			<item>
+				<title>Inferno-rpi-0.3 リリース</title>
+				<link>https://lynxline.com/ja/posts/inferno-rpi-0-3-release/</link>
+				<pubDate>Thu, 19 Nov 2015 22:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-rpi-0-3-release/</guid>
+				<description>&lt;p&gt;&lt;strong&gt;Inferno-rpi-0.3&lt;/strong&gt; をリリースします。&lt;/p&gt;&#xA;&lt;p&gt;変更点：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;JIT を有効化&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Inferno OS の最近のアップデートを取り込み&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;メモリ分割 240/16&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;devcons を追加&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;ダウンロード：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;inferno-rpi-0.3.zip — 現在利用できません&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;インストール手順：&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/yshurik/inferno-rpi/releases&#34;&gt;https://github.com/yshurik/inferno-rpi/releases&lt;/a&gt; から最新の zip パッケージをダウンロードします&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;DOS パーティションを 1 つだけ持つ SD カードを用意します（DOS 形式でフォーマットするだけです）&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;すべてのファイルを SD カードに展開します（boot.scr、kernel.bin など — SD のルート直下に配置します）&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Raspberry Pi を起動します&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;デフォルトで &lt;code&gt;styxlisten -A tcp!*!564 export /&lt;/code&gt; が起動するため、他のホストから &lt;code&gt;mount -A tcp!10.0.56.101!564 /n/remote/rpi&lt;/code&gt; でマウントできます（-A は認証なしを意味し、IP アドレスは例なので DHCP で割り当てられたアドレスを確認してください）&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;GUI（wm/wm）を起動したくない場合は、&lt;code&gt;config.txt&lt;/code&gt; を編集して &lt;code&gt;kernel.bin&lt;/code&gt; を &lt;code&gt;kernel-nogui.bin&lt;/code&gt; に置き換えてください&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+			<item>
+				<title>Inferno Raspberry Pi イメージ – アルファリリース (alpha1)</title>
+				<link>https://lynxline.com/ja/posts/inferno-raspberry-pi-image-alpha-release1/</link>
+				<pubDate>Sun, 02 Mar 2014 21:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/inferno-raspberry-pi-image-alpha-release1/</guid>
+				<description>&lt;p&gt;ついに小さなディストリビューションをパッケージできる段階に到達しました。&lt;/p&gt;&#xA;&lt;p&gt;できること：&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;カーネルの起動&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;ファイルシステム（kfs）のマウント&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;USB サブシステムの初期化&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;キーボードドライバ（USB）の読み込み&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Ethernet ドライバ（USB）の読み込み&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;ネットワークサブシステムの初期化、DHCP による IP アドレス取得&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;ndb/cs の起動&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;シェル（コンソール）の起動&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;できないこと：&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;マウスドライバはまだありません&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;wm/wm を起動できません（マウスが原因かもしれません）&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;ダウンロードリンク（約 18MB）— 現在利用できません&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

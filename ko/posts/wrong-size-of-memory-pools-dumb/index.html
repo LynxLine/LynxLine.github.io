@@ -22,19 +22,19 @@
     
 
     
-    <title>잘못된 메모리 풀 크기: 어리석은 실수</title>
+    <title>잘못된 메모리 풀 크기 – 어처구니없는 실수</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Misc, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ko/posts/wrong-size-of-memory-pools-dumb/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="잘못된 메모리 풀 크기: 어리석은 실수">
+    <meta property="og:title" content="잘못된 메모리 풀 크기 – 어처구니없는 실수">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="잘못된 메모리 풀 크기: 어리석은 실수">
+    <meta name="twitter:title" content="잘못된 메모리 풀 크기 – 어처구니없는 실수">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ko/posts/wrong-size-of-memory-pools-dumb/">
     <meta property="twitter:url" content="https://lynxline.com/ko/posts/wrong-size-of-memory-pools-dumb/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>잘못된 메모리 풀 크기: 어리석은 실수</h1>
+        <h1>잘못된 메모리 풀 크기 – 어처구니없는 실수</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015년 11월 15일
+        <p class="post-date">2016년 1월 7일
         
         </p>
 
@@ -215,15 +215,49 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ko/tags/inferno-os">Inferno OS</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/misc">Misc</a></li>
+        
             <li class="post-tag"><a href="https://lynxline.com/ko/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/research">Research</a></li>
         
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>설정 파일의 단위(KB vs 바이트)를 잘못 지정해서 메모리 풀 크기를 잘못 설정한 어리석은 실수에 대해. 단위를 잘못 지정하면 메모리 부족이나 커널 패닉의 원인이 됩니다. 설정값의 단위를 꼭 확인하세요.</p>
-
+            <p>우연히 <code>/dev/memory</code>를 들여다보게 되었습니다:</p>
+<p>거기서 무엇을 보았을까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>; cat /dev/memory
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">2282656</span>    <span style="color:#ae81ff">14018478</span>     <span style="color:#ae81ff">2314496</span>       <span style="color:#ae81ff">14149</span>        <span style="color:#ae81ff">6246</span>          <span style="color:#ae81ff">18</span>    <span style="color:#ae81ff">11735810</span> main
+</span></span><span style="display:flex;"><span>     <span style="color:#ae81ff">492768</span>     <span style="color:#ae81ff">7009239</span>      <span style="color:#ae81ff">499488</span>      <span style="color:#ae81ff">110133</span>      <span style="color:#ae81ff">106946</span>           <span style="color:#ae81ff">4</span>     <span style="color:#ae81ff">6516459</span> heap
+</span></span><span style="display:flex;"><span>       <span style="color:#ae81ff">4960</span>    <span style="color:#ae81ff">14018478</span>        <span style="color:#ae81ff">4960</span>           <span style="color:#ae81ff">8</span>           <span style="color:#ae81ff">1</span>           <span style="color:#ae81ff">1</span>    <span style="color:#ae81ff">14013506</span> image
+</span></span><span style="display:flex;"><span>;
+</span></span></code></pre></div><p>뭐라고요? 제가 Inferno를 고작 14+7+14 = 33MB 메모리로 돌리고 있었다고요? (네, 그런데도 여전히 잘 돌아가네요 ;) )</p>
+<p>메모리 풀의 크기를 정의하는 코드는 다른 포트에서 그대로 복사해 온 것이었습니다:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>	ulong nb;
+</span></span><span style="display:flex;"><span>	ulong mpb,hpb,ipb;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	nb <span style="color:#f92672">=</span> conf.npage<span style="color:#f92672">*</span>BY2PG;
+</span></span><span style="display:flex;"><span>	mpb <span style="color:#f92672">=</span> (nb<span style="color:#f92672">*</span>main_pool_pcnt)<span style="color:#f92672">/</span><span style="color:#ae81ff">100</span>;
+</span></span><span style="display:flex;"><span>	hpb <span style="color:#f92672">=</span> (nb<span style="color:#f92672">*</span>heap_pool_pcnt)<span style="color:#f92672">/</span><span style="color:#ae81ff">100</span>;
+</span></span><span style="display:flex;"><span>	ipb <span style="color:#f92672">=</span> (nb<span style="color:#f92672">*</span>image_pool_pcnt)<span style="color:#f92672">/</span><span style="color:#ae81ff">100</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	poolsize(mainmem, mpb, <span style="color:#ae81ff">0</span>);
+</span></span><span style="display:flex;"><span>	poolsize(heapmem, hpb, <span style="color:#ae81ff">0</span>);
+</span></span><span style="display:flex;"><span>	poolsize(imagmem, ipb, <span style="color:#ae81ff">0</span>);
+</span></span></code></pre></div><p>어처구니없는 부분이 보이시나요? :)</p>
+<p><strong>ulong</strong>은 4GB에서 쉽게 오버플로가 발생하기 때문에 240MB 메모리를 계산에 그대로 사용하는 것은 안전하지 않습니다 :)</p>
+<p>그렇습니다 – 240MB * 50 (%) = 12 000 000 000입니다.</p>
+<p><strong>이런, 지금까지의 모든 inferno-rpi 릴리스에는 RAM이 33MB밖에 없었습니다. 죄송합니다 :)</strong></p>
+<p>당연히 수정했으며 곧 나올 다음 릴리스에 포함됩니다…</p>
+<p>이제 제대로 표시됩니다:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>; cat /dev/memory
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">2400480</span>    <span style="color:#ae81ff">99917824</span>     <span style="color:#ae81ff">2434464</span>       <span style="color:#ae81ff">14596</span>        <span style="color:#ae81ff">6408</span>          <span style="color:#ae81ff">18</span>    <span style="color:#ae81ff">97517332</span> main
+</span></span><span style="display:flex;"><span>     <span style="color:#ae81ff">498688</span>    <span style="color:#ae81ff">49958912</span>      <span style="color:#ae81ff">500576</span>      <span style="color:#ae81ff">110906</span>      <span style="color:#ae81ff">107649</span>           <span style="color:#ae81ff">4</span>    <span style="color:#ae81ff">49460212</span> heap
+</span></span><span style="display:flex;"><span>       <span style="color:#ae81ff">4960</span>    <span style="color:#ae81ff">99917824</span>        <span style="color:#ae81ff">4960</span>           <span style="color:#ae81ff">8</span>           <span style="color:#ae81ff">1</span>           <span style="color:#ae81ff">1</span>    <span style="color:#ae81ff">99912852</span> image
+</span></span><span style="display:flex;"><span>; 
+</span></span></code></pre></div>
         </p>
         
         <div class="post-comments">

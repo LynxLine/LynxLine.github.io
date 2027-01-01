@@ -22,19 +22,19 @@
     
 
     
-    <title>Inferno Raspberry Pi イメージ Alpha リリース1</title>
+    <title>Inferno Raspberry Pi イメージ – アルファリリース (alpha1)</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Misc, Projects, Raspberry Pi, Release, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ja/posts/inferno-raspberry-pi-image-alpha-release1/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Inferno Raspberry Pi イメージ Alpha リリース1">
+    <meta property="og:title" content="Inferno Raspberry Pi イメージ – アルファリリース (alpha1)">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inferno Raspberry Pi イメージ Alpha リリース1">
+    <meta name="twitter:title" content="Inferno Raspberry Pi イメージ – アルファリリース (alpha1)">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ja/posts/inferno-raspberry-pi-image-alpha-release1/">
     <meta property="twitter:url" content="https://lynxline.com/ja/posts/inferno-raspberry-pi-image-alpha-release1/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Inferno Raspberry Pi イメージ Alpha リリース1</h1>
+        <h1>Inferno Raspberry Pi イメージ – アルファリリース (alpha1)</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015年11月15日
+        <p class="post-date">2014年3月2日
         
         </p>
 
@@ -215,28 +215,59 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ja/tags/inferno-os">Inferno OS</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/misc">Misc</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/projects">Projects</a></li>
+        
             <li class="post-tag"><a href="https://lynxline.com/ja/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/release">Release</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/research">Research</a></li>
         
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Raspberry Pi向けInferno OSの最初のAlphaイメージをリリースします。Google CodeからGitHubへの移行に伴い、<a href="https://github.com/yshurik/inferno-rpi">こちら</a>で利用可能になりました。</p>
-<p>このAlphaリリースには以下が含まれます：</p>
-<ul>
-<li>Raspberry Pi Model B/B+向けのブート可能なSDカードイメージ</li>
-<li>ネイティブARMポート（ホスト型ではありません）</li>
-<li>基本的なドライバ（フレームバッファ、SDカード、UART、USB）</li>
-<li>Limboアプリケーション開発環境</li>
-</ul>
-<p>既知の問題：</p>
-<ul>
-<li>ネットワークドライバはまだ実装されていません</li>
-<li>USBキーボード/マウスのサポートは実験的です</li>
-<li>オーディオは未サポート</li>
-</ul>
-<p>インストール手順と既知の問題の完全なリストはGitHubリポジトリをご覧ください。フィードバックとパッチを歓迎します！</p>
+            <p>ついに小さなディストリビューションをパッケージできる段階に到達しました。</p>
+<p>できること：</p>
+<ol>
+<li>
+<p>カーネルの起動</p>
+</li>
+<li>
+<p>ファイルシステム（kfs）のマウント</p>
+</li>
+<li>
+<p>USB サブシステムの初期化</p>
+</li>
+<li>
+<p>キーボードドライバ（USB）の読み込み</p>
+</li>
+<li>
+<p>Ethernet ドライバ（USB）の読み込み</p>
+</li>
+<li>
+<p>ネットワークサブシステムの初期化、DHCP による IP アドレス取得</p>
+</li>
+<li>
+<p>ndb/cs の起動</p>
+</li>
+<li>
+<p>シェル（コンソール）の起動</p>
+</li>
+</ol>
+<p>できないこと：</p>
+<ol>
+<li>
+<p>マウスドライバはまだありません</p>
+</li>
+<li>
+<p>wm/wm を起動できません（マウスが原因かもしれません）</p>
+</li>
+</ol>
+<p>ダウンロードリンク（約 18MB）— 現在利用できません</p>
 
         </p>
         

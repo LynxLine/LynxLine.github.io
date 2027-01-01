@@ -22,19 +22,19 @@
     
 
     
-    <title>Inferno RPI 0.4 릴리스</title>
+    <title>Inferno-rpi-0.4 릴리스</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Release'>
 
     <meta property="og:url" content="https://lynxline.com/ko/posts/inferno-rpi-0-4-release/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Inferno RPI 0.4 릴리스">
+    <meta property="og:title" content="Inferno-rpi-0.4 릴리스">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inferno RPI 0.4 릴리스">
+    <meta name="twitter:title" content="Inferno-rpi-0.4 릴리스">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ko/posts/inferno-rpi-0-4-release/">
     <meta property="twitter:url" content="https://lynxline.com/ko/posts/inferno-rpi-0-4-release/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Inferno RPI 0.4 릴리스</h1>
+        <h1>Inferno-rpi-0.4 릴리스</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015년 11월 15일
+        <p class="post-date">2015년 12월 7일
         
         </p>
 
@@ -217,20 +217,48 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ko/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/release">Release</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Inferno Raspberry Pi 0.4를 릴리스합니다. 주요 변경 사항:</p>
+            <p><strong>Inferno-rpi-0.4</strong>를 릴리스합니다.</p>
+<p>변경 사항:</p>
 <ul>
-<li>USB 키보드/마우스 드라이버 추가</li>
-<li>프레임버퍼 콘솔 개선</li>
-<li>타이머 인터럽트 처리 수정</li>
-<li>파일 시스템 (KFS) 안정성 향상</li>
-<li>새로운 Limbo 라이브러리 추가</li>
+<li>
+<p>프로세스 스케줄링/유휴(idle) 처리 오류 수정으로 인한 대폭적인 성능 향상</p>
+</li>
+<li>
+<p>부팅 시간은 약 1초입니다 :)</p>
+</li>
 </ul>
-<p>자세한 내용과 다운로드는 <a href="https://github.com/yshurik/inferno-rpi">GitHub</a>에서 확인하세요.</p>
+<p>다운로드:</p>
+<ul>
+<li>inferno-rpi-0.4.zip — 더 이상 사용할 수 없음</li>
+</ul>
+<p>설치 방법:</p>
+<ol>
+<li>
+<p><a href="https://github.com/yshurik/inferno-rpi/releases">https://github.com/yshurik/inferno-rpi/releases</a>에서 최신 zip 패키지를 다운로드합니다</p>
+</li>
+<li>
+<p>첫 번째 DOS 파티션 크기가 250 MB 미만인 SD 카드를 준비합니다(vfat32 지원이 아직 완전하지 않습니다)</p>
+</li>
+<li>
+<p>모든 파일의 압축을 SD 카드에 풉니다(boot.scr, kernel.bin 등 — SD 카드의 루트에 위치해야 합니다)</p>
+</li>
+<li>
+<p>Raspberry Pi를 부팅합니다</p>
+</li>
+<li>
+<p>기본적으로 <code>styxlisten -A tcp!*!564 export /</code>가 시작되므로, 다른 호스트에서 <code>mount -A tcp!10.0.56.101!564 /n/remote/rpi</code> 명령으로 마운트할 수 있습니다(-A는 인증 없음을 의미하며, IP는 예시이므로 DHCP로 할당받은 주소를 확인하세요)</p>
+</li>
+<li>
+<p>GUI(wm/wm)를 시작하지 않으려면 <code>config.txt</code>를 편집해 <code>kernel.bin</code>을 <code>kernel-nogui.bin</code>으로 바꾸세요</p>
+</li>
+</ol>
 
         </p>
         

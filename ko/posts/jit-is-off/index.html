@@ -22,19 +22,19 @@
     
 
     
-    <title>JIT 비활성화</title>
+    <title>JIT가 꺼져 있다</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ko/posts/jit-is-off/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="JIT 비활성화">
+    <meta property="og:title" content="JIT가 꺼져 있다">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="JIT 비활성화">
+    <meta name="twitter:title" content="JIT가 꺼져 있다">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ko/posts/jit-is-off/">
     <meta property="twitter:url" content="https://lynxline.com/ko/posts/jit-is-off/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>JIT 비활성화</h1>
+        <h1>JIT가 꺼져 있다</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015년 11월 15일
+        <p class="post-date">2015년 11월 17일
         
         </p>
 
@@ -217,12 +217,21 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ko/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>JIT 컴파일러를 비활성화했을 때 Inferno OS의 동작에 대해. JIT를 비활성화하면 부팅 시간이 길어지지만, 디버깅이 용이해지고 메모리 사용량이 감소합니다. 개발 시에는 JIT 비활성화가 권장됩니다.</p>
+            <p>속도 문제를 살펴보기로 했습니다. 라즈베리 파이 위의 Inferno OS가 느리다는 것이 눈에 띄게 느껴졌기 때문입니다. 처음에는 캐시가 비활성화되어 있을 것이라 생각했지만, 틀렸습니다. 캐시는 정상적으로 작동하고 있었습니다.</p>
+<p>계속 찾아보다가 Inferno-Rpi에서 실제로 JIT가 꺼져 있다는 사실을 깨달았습니다. 이런!</p>
+<p>이것은 rpi 설정의 “int cflag =0”으로 제어되는데, 아마 “ipiaq” 설정이나 비슷한 곳에서 복사해 온 것 같습니다. 그래서 Dis가 인터프리터 모드로 실행되고 있으리라고는 전혀 의심하지 못했습니다.</p>
+<p>그런데 cflag를 “1”로 설정하면 그대로 충돌해 버립니다… ARM에서 Mabt 예외가 발생하는데, 생성된 코드가 무언가와 맞지 않는 것처럼 보입니다…</p>
+<p>어쨌든 추가 조사가 필요합니다.</p>
+<p>`</p>
+<p>[Fdisk] Broken:  &ldquo;sys: trap: fault pc=0106cf90&rdquo;</p>
+<p>`</p>
 
         </p>
         

@@ -22,19 +22,19 @@
     
 
     
-    <title>ユーザーインターフェースについて考える その2</title>
+    <title>ユーザーインターフェースについて考える パート2</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Ideas, Inferno OS, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ja/posts/thinking-about-user-interfaces-part-2/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="ユーザーインターフェースについて考える その2">
+    <meta property="og:title" content="ユーザーインターフェースについて考える パート2">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ユーザーインターフェースについて考える その2">
+    <meta name="twitter:title" content="ユーザーインターフェースについて考える パート2">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ja/posts/thinking-about-user-interfaces-part-2/">
     <meta property="twitter:url" content="https://lynxline.com/ja/posts/thinking-about-user-interfaces-part-2/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>ユーザーインターフェースについて考える その2</h1>
+        <h1>ユーザーインターフェースについて考える パート2</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015年11月15日
+        <p class="post-date">2015年12月21日
         
         </p>
 
@@ -213,16 +213,39 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ja/tags/blog">Blog</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/ideas">Ideas</a></li>
+        
             <li class="post-tag"><a href="https://lynxline.com/ja/tags/inferno-os">Inferno OS</a></li>
         
-            <li class="post-tag"><a href="https://lynxline.com/ja/tags/raspberry-pi">Raspberry Pi</a></li>
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/research">Research</a></li>
         
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>ユーザーインターフェースの設計について考えるシリーズ第2弾。声認識とジェスチャー操作の統合について考えます。</p>
+            <p><a href="http://lynxline.com/thinking-about-user-interfaces/">パート1</a></p>
+<p>それでは、既存のコマンドラインインターフェースを見てみましょう。</p>
+<p><img src="http://s0.cyberciti.org/images/faq/2013/04/cat-append.text.example.png" alt="terminal"></p>
+<p>人間は画面上で実際に何を見ているのでしょうか？</p>
+<p>専門家なら、下（入力／カーソル）から上に向かって、コンピュータの操作履歴（ストーリー）を見ていると言うでしょう。</p>
+<p>私なりの訂正を加えるなら、人間が見ているのは画面上に映し出された自身の精神的活動のストーリーです。これらの活動は計算の結果として表現されていますが、重要なのは、画面上に表示されているものがあなたの精神的な行動のストーリーラインであるという点です :)</p>
+<p>このシステムにおいて、ユーザーは名詞（オブジェクト）と動詞（アクション、コマンド）を目にします。</p>
+<p>興味深い効果として、ユーザーが**「動詞」<strong>に近い「質問」を送る一方で、コンピュータが示す「答え」は</strong>「名詞」**であるという点が挙げられます。</p>
+<p>おそらくこれが、コマンドラインインターフェースが非常に強力であり得る理由の答えでしょう。ユーザーは自分の行動の履歴を目にし、画面上に表示されている（さらにスクロールもできる）これまでの結果をもとに、コンピュータへの次の質問を組み立てる必要があります。ユーザーは「現実」の状態を本当の意味で知っているわけではありません。フォルダ内のファイル一覧を知るにはコンピュータに**「ls」**と尋ねなければなりませんが、それが出力された時点では、時間が経過しているためすでに過去のものになっているのです…</p>
+<p>しかし同時に、コンソールを使うことで過去の行動のメンタルイメージを構築することができます。</p>
+<p>別の例を見てみましょう。</p>
+<p><img src="http://www.kompx.com/en/static/posts/2011/12/111211/file-commander-1-b.gif" alt="commander"></p>
+<p>いわゆる「コマンダー」系のツールです。</p>
+<p>これはまったく異なるコンセプトです。ここでは、あなたの記号体系における<em>利用可能なオブジェクト</em>を表示するユーザーインターフェースになっています :)。</p>
+<p>目に見える「履歴」はありません。過去の状態を見たり再構築したりする手段も、アクションや動詞を見る手段もありません。</p>
+<p>動詞のない、むき出しの名詞のシステムです。</p>
+<p>しかし同時にこれも強力です。ユーザーには「コピー」「移動」「削除」…といった、小さく限定された「動詞」のセットが用意されています。</p>
+<p>ユーザーは補助となる手がかりなしに、自分の頭の中の世界で過去の状態を記憶し、将来の状態の計画を組み立てなければなりません。</p>
+<p>興味深いことに、こうしたインターフェースの発展の次の段階でも、まったく同じアイデアが使われています。</p>
+<p>Windows エクスプローラー：</p>
+<p><img src="/posts/thinking-about-user-interfaces-part-2/thinking-about-user-interfaces-part-2-embedded-1.jpg" alt="explorer"></p>
+<p>File Commander、Mac Finder、そして同じようなものが何千も…</p>
 
         </p>
         

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Web on LynxLine</title>
+		<link>https://lynxline.com/ja/tags/web/</link>
+		<description>Recent content in Web on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>ja</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 10 Dec 2013 00:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/ja/tags/web/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Inferno-Rpi Labs についてのちょっとしたお知らせ</title>
+				<link>https://lynxline.com/ja/posts/small-news-about-inferno-rpi-labs/</link>
+				<pubDate>Tue, 10 Dec 2013 00:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/small-news-about-inferno-rpi-labs/</guid>
+				<description>&lt;p&gt;&lt;em&gt;ちょっとしたアップデートです：&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Inferno OS on Raspberry Pi Labs のコードベースを追跡し、リポジトリの保管やラボ管理に関連するその他の作業を行うために Google Code プロジェクトを作成しました：&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;すべてのラボのコミット一覧：&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/yshurik/inferno-rpi/commits/master&#34;&gt;https://github.com/yshurik/inferno-rpi/commits/master&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

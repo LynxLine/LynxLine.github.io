@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Ideas on LynxLine</title>
+		<link>https://lynxline.com/ja/tags/ideas/</link>
+		<description>Recent content in Ideas on LynxLine</description>
+		<generator>Hugo</generator>
+		<language>ja</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 25 Dec 2015 18:00:00 +0200</lastBuildDate>
+		
+			<atom:link href="https://lynxline.com/ja/tags/ideas/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ユーザーインターフェースについて考える パート3</title>
+				<link>https://lynxline.com/ja/posts/thinking-about-user-interfaces-part-3/</link>
+				<pubDate>Fri, 25 Dec 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/thinking-about-user-interfaces-part-3/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;http://lynxline.com/thinking-about-user-interfaces/&#34;&gt;パート1&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;http://lynxline.com/thinking-about-user-interfaces-part-2/&#34;&gt;パート2&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;さて、ここで興味深い疑問があります。「動詞」に基づいたユーザーインターフェースというものは存在するのでしょうか？&lt;/p&gt;&#xA;&lt;p&gt;そうですね、私は少なくとも1つ知っています。drakon-editor と呼ばれるものです：&lt;a href=&#34;http://drakon-editor.sourceforge.net/&#34;&gt;http://drakon-editor.sourceforge.net/&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;これはアルゴリズムを設計できる、極めて強力なツール、あるいはユーザーインターフェースです。&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;http://lynxline.com/wp-content/uploads/2015/12/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0-2015-12-25-%D0%B2-17.28.59.png&#34;&gt;&lt;img src=&#34;https://lynxline.com/posts/thinking-about-user-interfaces-part-3/2015-12-25--17.28.59.png&#34; alt=&#34;Снимок экрана 2015-12-25 в 17.28.59&#34;&gt;&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;ご覧のとおり、これはまさに完全に動詞ベースのユーザーインターフェースに見えます。非常に効率的ですが、同時に処理対象となるデータ構造を定義する方法を提供していないという制限もあります。つまり、「オブジェクト」の機能が備わっていないのです。&lt;/p&gt;&#xA;&lt;p&gt;これらを統合（シンセシス）したものはあるのでしょうか？&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>ユーザーインターフェースについて考える パート2</title>
+				<link>https://lynxline.com/ja/posts/thinking-about-user-interfaces-part-2/</link>
+				<pubDate>Mon, 21 Dec 2015 23:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/thinking-about-user-interfaces-part-2/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;http://lynxline.com/thinking-about-user-interfaces/&#34;&gt;パート1&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;それでは、既存のコマンドラインインターフェースを見てみましょう。&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;http://s0.cyberciti.org/images/faq/2013/04/cat-append.text.example.png&#34; alt=&#34;terminal&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;人間は画面上で実際に何を見ているのでしょうか？&lt;/p&gt;&#xA;&lt;p&gt;専門家なら、下（入力／カーソル）から上に向かって、コンピュータの操作履歴（ストーリー）を見ていると言うでしょう。&lt;/p&gt;&#xA;&lt;p&gt;私なりの訂正を加えるなら、人間が見ているのは画面上に映し出された自身の精神的活動のストーリーです。これらの活動は計算の結果として表現されていますが、重要なのは、画面上に表示されているものがあなたの精神的な行動のストーリーラインであるという点です :)&lt;/p&gt;&#xA;&lt;p&gt;このシステムにおいて、ユーザーは名詞（オブジェクト）と動詞（アクション、コマンド）を目にします。&lt;/p&gt;&#xA;&lt;p&gt;興味深い効果として、ユーザーが**「動詞」&lt;strong&gt;に近い「質問」を送る一方で、コンピュータが示す「答え」は&lt;/strong&gt;「名詞」**であるという点が挙げられます。&lt;/p&gt;&#xA;&lt;p&gt;おそらくこれが、コマンドラインインターフェースが非常に強力であり得る理由の答えでしょう。ユーザーは自分の行動の履歴を目にし、画面上に表示されている（さらにスクロールもできる）これまでの結果をもとに、コンピュータへの次の質問を組み立てる必要があります。ユーザーは「現実」の状態を本当の意味で知っているわけではありません。フォルダ内のファイル一覧を知るにはコンピュータに**「ls」**と尋ねなければなりませんが、それが出力された時点では、時間が経過しているためすでに過去のものになっているのです…&lt;/p&gt;&#xA;&lt;p&gt;しかし同時に、コンソールを使うことで過去の行動のメンタルイメージを構築することができます。&lt;/p&gt;&#xA;&lt;p&gt;別の例を見てみましょう。&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;http://www.kompx.com/en/static/posts/2011/12/111211/file-commander-1-b.gif&#34; alt=&#34;commander&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;いわゆる「コマンダー」系のツールです。&lt;/p&gt;&#xA;&lt;p&gt;これはまったく異なるコンセプトです。ここでは、あなたの記号体系における&lt;em&gt;利用可能なオブジェクト&lt;/em&gt;を表示するユーザーインターフェースになっています :)。&lt;/p&gt;&#xA;&lt;p&gt;目に見える「履歴」はありません。過去の状態を見たり再構築したりする手段も、アクションや動詞を見る手段もありません。&lt;/p&gt;&#xA;&lt;p&gt;動詞のない、むき出しの名詞のシステムです。&lt;/p&gt;&#xA;&lt;p&gt;しかし同時にこれも強力です。ユーザーには「コピー」「移動」「削除」…といった、小さく限定された「動詞」のセットが用意されています。&lt;/p&gt;&#xA;&lt;p&gt;ユーザーは補助となる手がかりなしに、自分の頭の中の世界で過去の状態を記憶し、将来の状態の計画を組み立てなければなりません。&lt;/p&gt;&#xA;&lt;p&gt;興味深いことに、こうしたインターフェースの発展の次の段階でも、まったく同じアイデアが使われています。&lt;/p&gt;&#xA;&lt;p&gt;Windows エクスプローラー：&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://lynxline.com/posts/thinking-about-user-interfaces-part-2/thinking-about-user-interfaces-part-2-embedded-1.jpg&#34; alt=&#34;explorer&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;File Commander、Mac Finder、そして同じようなものが何千も…&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>ユーザーインターフェースについて考える</title>
+				<link>https://lynxline.com/ja/posts/thinking-about-user-interfaces/</link>
+				<pubDate>Sun, 20 Dec 2015 22:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/posts/thinking-about-user-interfaces/</guid>
+				<description>&lt;p&gt;InfernoのGUI実装を調べる時間が少し取れたので、いくつか考えたことをまとめてみます。&lt;/p&gt;&#xA;&lt;p&gt;まずは、グラフィカルユーザーインターフェースの歴史と、それがどのように私たちを現在の状況へと導いたのかについて考えてみましょう。&lt;/p&gt;&#xA;&lt;p&gt;コンピュータはどのようにユーザーとやり取りするのでしょうか？&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Selectric_II.jpg/220px-Selectric_II.jpg&#34; alt=&#34;typewriter&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;ごく初期の実装は、タイプライターの工程をそのまま模倣したものでした。ユーザーがキーボードで入力すると、同時にコンピュータがロール紙に処理結果を印字します。このため、初期のコマンドは「&lt;strong&gt;ls&lt;/strong&gt;」「&lt;strong&gt;ps&lt;/strong&gt;」「&lt;strong&gt;cd&lt;/strong&gt;」などのように非常に短いものになっています。また同じ理由から、現在のすべてのシェルはタイプライターのパラダイムを受け継いでいます。ユーザーは自分が入力した内容のエコーを目にし、入力と入力の間にコンピュータからの「答え」を見ます。このパラダイムの理想的な表現は「チャット的（対話的）」なものです。ユーザーが「質問」を送り、「答え」を受け取る。それだけで、それ以外の何ものでもありません。Unix系システムのコマンドラインの力はすべて、コンピュータとの「チャット」という考え方に基づいています。「質問」の言語を多く知っていればいるほど、コンピュータの中でより複雑なロジックを実行でき、上司の目にもより有能に映るというわけです :)&lt;/p&gt;&#xA;&lt;p&gt;同時に、このパラダイムが非常に限定的であることも明らかです。「質問」でシステム内の何かをカバーできなければ、ユーザーは無力になってしまいます… Photoshopのユーザーインターフェースを見てみれば、同じことをコマンドラインで同じ労力で行うのは不可能だとすぐに分かります…&lt;/p&gt;&#xA;&lt;p&gt;さらに深く掘り下げて、なぜタイプライターというアイデアが使われたのでしょうか？それは純粋に歴史的な理由にすぎません。当時、思考上の対象（メンタルマター）を記憶媒体へと変換できる手段が他にほとんどなかったと言えるでしょう。古来、人間には次のようなプロセスが存在してきました。&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;描くこと（Drawing） – 思考上の対象を、物理的な存在の「イメージ」へと変換すること&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;書くこと（Writing） – 思考上の対象を、精神的な記号体系を用いて物理的な存在の「イメージ」へと変換すること&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;こうして、私たちのコンピュータは私たち自身の記号体系を受け継いでいるのです…&lt;/p&gt;&#xA;&lt;p&gt;ひとつ例を挙げてみましょう…&lt;/p&gt;&#xA;&lt;p&gt;ルートフォルダのファイル一覧を取得したいとします。（ところで、「ファイル」とは何でしょうか？ – 私たちの記号体系におけるひとつの概念ですね :) フォルダについても同様です。）私はキーボードで「&lt;strong&gt;l&lt;/strong&gt;」、「&lt;strong&gt;s&lt;/strong&gt;」、「&lt;strong&gt;enter&lt;/strong&gt;」と入力します（なぜでしょうか？それは「list（リスト）」の「同義語」であり、私たちの記号体系において何かの…一覧を意味するからです :) ）。すると画面上に、名前が並んだ数行のテキストが表示され、私はそれを読んで自分の意識の中の思考上の対象へと翻訳し、そこで操作できるようになります…&lt;/p&gt;&#xA;&lt;p&gt;では、これらのファイルは実際にどこに存在しているのでしょうか？（ハードドライブの上でしょうか？）へへ、実のところ、学校で刷り込まれ、親や社会環境から教えられた私たちの記号体系によって構造化された、私たちの**精神的な領域（あるいは空間）**の中にのみ存在しているのです…&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

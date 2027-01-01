@@ -22,19 +22,19 @@
     
 
     
-    <title>JIT無効</title>
+    <title>JIT がオフになっている</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ja/posts/jit-is-off/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="JIT無効">
+    <meta property="og:title" content="JIT がオフになっている">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="JIT無効">
+    <meta name="twitter:title" content="JIT がオフになっている">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ja/posts/jit-is-off/">
     <meta property="twitter:url" content="https://lynxline.com/ja/posts/jit-is-off/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>JIT無効</h1>
+        <h1>JIT がオフになっている</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015年11月15日
+        <p class="post-date">2015年11月17日
         
         </p>
 
@@ -217,12 +217,21 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ja/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>JITコンパイラを無効にした場合のInferno OSの動作について。JITを無効にすると、起動時間が長くなりますが、デバッグが容易になり、メモリ使用量が減少します。開発時にはJIT無効が推奨されます。</p>
+            <p>速度の問題を調べてみることにしました。Raspberry Pi 上の Inferno OS が遅いのは一目瞭然だったからです。最初はキャッシュが無効になっているのではないかと思っていましたが、それは間違いで、キャッシュは正常に動作していました。</p>
+<p>さらに調べ続けた結果、Inferno-Rpi では実際には JIT がオフになっていることに気づきました。おっと！</p>
+<p>これは rpi の設定ファイルにある “int cflag =0” によって制御されており、おそらく “ipiaq” の設定か何かからコピーされたものです。そのため、Dis がインタプリタモードで動作しているとはまったく疑っていませんでした。</p>
+<p>しかし cflag を “1” に設定すると、そのままクラッシュしてしまいます… ARM 上で Mabt 例外が発生しているため、生成されたコードが何かに適合していないのか、あるいは… という様子です。</p>
+<p>いずれにせよ、さらに調査する必要があります。</p>
+<p>`</p>
+<p>[Fdisk] Broken:  &ldquo;sys: trap: fault pc=0106cf90&rdquo;</p>
+<p>`</p>
 
         </p>
         

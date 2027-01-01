@@ -14,11 +14,11 @@
 		
 			<atom:link href="https://lynxline.com/no/tags/embedding/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Inferno-Rpi: prosjekt flyttet</title>
+				<title>Inferno-Rpi: prosjektet har flyttet</title>
 				<link>https://lynxline.com/no/posts/inferno-rpi-project-moved/</link>
 				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
 				<guid>https://lynxline.com/no/posts/inferno-rpi-project-moved/</guid>
-				<description>&lt;p&gt;Grunnlagt lukking av Google Code har prosjektet flyttet til: &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;</description>
+				<description>&lt;p&gt;På grunn av nedleggelsen av Google Code er prosjektet nå flyttet til: &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;Jeg har også lagt til noen mindre endringer og flettet inn de nyeste endringene fra kodebasen til inferno-os. Så jeg vender litt tilbake til aktiviteten i prosjektet, og tenker å beholde prosjektet basert på en DOS-partisjon, noe som er veldig enkelt til demonstrasjonsformål.&lt;/p&gt;&#xA;&lt;p&gt;Jeg tenker også å holde depotet på GitHub synkronisert: &lt;a href=&#34;https://github.com/yshurik/inferno-rpi&#34;&gt;https://github.com/yshurik/inferno-rpi&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

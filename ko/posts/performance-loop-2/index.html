@@ -22,19 +22,19 @@
     
 
     
-    <title>성능 루프 2</title>
+    <title>성능, 루프 2</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ko/posts/performance-loop-2/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="성능 루프 2">
+    <meta property="og:title" content="성능, 루프 2">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="성능 루프 2">
+    <meta name="twitter:title" content="성능, 루프 2">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ko/posts/performance-loop-2/">
     <meta property="twitter:url" content="https://lynxline.com/ko/posts/performance-loop-2/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>성능 루프 2</h1>
+        <h1>성능, 루프 2</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015년 11월 15일
+        <p class="post-date">2015년 12월 6일
         
         </p>
 
@@ -217,12 +217,19 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ko/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>성능 측정 루프의 2탄. 이전 측정 결과를 바탕으로 JIT 컴파일러 유무에 따른 성능 차이를 자세히 측정했습니다.</p>
+            <p>여전히 성능 문제가 남아 있으며, 몇 가지 실험 끝에 다음 사례로 압축해 냈습니다:</p>
+<p>다음 명령의 실행은</p>
+<p><code>time math/sieve 1000000 &gt;/dev/null</code></p>
+<p>약 170초가 걸립니다</p>
+<p><code>print()</code>를 주석 처리한 수정된 <code>math/sieve</code>의 실행은 약 3초밖에 걸리지 않습니다.</p>
+<p>따라서 파일시스템을 다루는 시스템 콜을 사용하는 데 실제로 문제가 있습니다. (<code>print()/fprint()</code>조차 <code>kwrite()</code> 시스템 콜로 이어지기 때문입니다)</p>
 
         </p>
         

@@ -22,19 +22,19 @@
     
 
     
-    <title>사용자 인터페이스에 대해 생각하기</title>
+    <title>사용자 인터페이스에 대한 생각</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Ideas, Inferno OS, Misc, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ko/posts/thinking-about-user-interfaces/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="사용자 인터페이스에 대해 생각하기">
+    <meta property="og:title" content="사용자 인터페이스에 대한 생각">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="사용자 인터페이스에 대해 생각하기">
+    <meta name="twitter:title" content="사용자 인터페이스에 대한 생각">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ko/posts/thinking-about-user-interfaces/">
     <meta property="twitter:url" content="https://lynxline.com/ko/posts/thinking-about-user-interfaces/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>사용자 인터페이스에 대해 생각하기</h1>
+        <h1>사용자 인터페이스에 대한 생각</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015년 11월 15일
+        <p class="post-date">2015년 12월 20일
         
         </p>
 
@@ -213,16 +213,38 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ko/tags/blog">Blog</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/ideas">Ideas</a></li>
+        
             <li class="post-tag"><a href="https://lynxline.com/ko/tags/inferno-os">Inferno OS</a></li>
         
-            <li class="post-tag"><a href="https://lynxline.com/ko/tags/raspberry-pi">Raspberry Pi</a></li>
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/misc">Misc</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/research">Research</a></li>
         
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>사용자 인터페이스 설계에 대해 생각하기. Inferno OS의 Styx 프로토콜과 파일 시스템 기반 UI 접근 방식에서 배울 점.</p>
+            <p>Inferno의 GUI 구현을 살펴볼 시간이 조금 생겨서, 몇 가지 생각을 정리해 보았습니다.</p>
+<p>먼저 그래픽 사용자 인터페이스의 역사와, 그것이 어떻게 우리를 현재의 상황으로 이끌었는지에 대해 이야기해 볼까요.</p>
+<p>컴퓨터는 사용자와 어떻게 상호작용할까요?</p>
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Selectric_II.jpg/220px-Selectric_II.jpg" alt="typewriter"></p>
+<p>가장 초기의 구현들은 단순히 타자기를 치는 과정을 복제한 것에 불과했습니다. 사용자가 키보드로 입력하면 동시에 컴퓨터가 두루마리 종이에 동작 결과를 찍어내는 식이었죠. 이 때문에 초기 명령어들은 “<strong>ls</strong>”, “<strong>ps</strong>”, “<strong>cd</strong>” 등처럼 매우 짧았습니다. 또한 같은 이유로 현재의 모든 셸은 타자기의 패러다임을 그대로 물려받았습니다. 사용자는 자신이 입력한 내용의 에코를 보고, 입력 사이에 컴퓨터의 “답변”을 봅니다. 이 패러다임의 이상적인 형태는 “대화형(chatty)”입니다. 사용자가 “질문”을 보내고 “답변”을 받는 것. 그게 전부이고, 그 외에는 아무것도 없습니다. 유닉스 시스템 명령줄의 모든 힘은 컴퓨터와의 “채팅”이라는 개념에 기반하고 있습니다. “질문”의 언어를 많이 알수록 컴퓨터 안에서 더 복잡한 로직을 실행할 수 있고, 상사 눈에도 더 유능해 보이게 되죠 :)</p>
+<p>동시에 이 패러다임이 매우 제한적이라는 점도 분명합니다. 만약 “질문”이 시스템의 어떤 부분을 다루지 못한다면 사용자는 속수무책이 됩니다… 포토샵의 사용자 인터페이스를 한번 보세요. 같은 작업을 명령줄에서 똑같은 노력으로 해낼 수 없다는 것이 분명합니다…</p>
+<p>하지만 더 깊이 들어가 보면, 왜 타자기라는 아이디어가 쓰였을까요? 그것은 오직 역사적인 이유 때문입니다. 당시에는 정신적 물질(mental matter)을 저장 매체로 변환할 수 있는 다른 수단이 사실상 없었기 때문이라고 말할 수 있습니다. 고대부터 우리에게는 다음과 같은 과정들이 있었습니다.</p>
+<ol>
+<li>
+<p>그리기(Drawing) – 정신적 물질을 물리적 물질의 “이미지”로 변환하는 것</p>
+</li>
+<li>
+<p>쓰기(Writing) – 정신적 물질을 물리적 물질의 “이미지”로 변환하되, 정신적인 기호 체계를 사용하는 것</p>
+</li>
+</ol>
+<p>그래서 우리의 컴퓨터들은 우리의 기호 체계를 물려받았습니다…</p>
+<p>예를 하나 들어보죠…</p>
+<p>루트 폴더의 파일 목록을 얻고 싶다고 합시다. (그런데 “파일”이란 무엇일까요? – 우리 기호 체계 속의 어떤 개념이죠 :) 폴더도 마찬가지입니다.) 저는 키보드에서 “<strong>l</strong>”, “<strong>s</strong>”, “<strong>enter</strong>”를 입력합니다. (왜냐고요? 우리 기호 체계에서 무언가의… 목록을 뜻하는 “list”의 “동의어”이기 때문이죠 :) ) 그러면 화면에 이름들이 적힌 몇 줄의 텍스트가 나타나고, 저는 그것을 읽어서 제 의식 속의 정신적 물질로 번역한 뒤 그 안에서 다룰 수 있게 됩니다…</p>
+<p>그렇다면 이 파일들은 실제로 어디에 존재하는 걸까요? (하드 드라이브에 있을까요?) 헤헤, 오직 학교에서 각인되고 부모와 사회적 환경으로부터 배운 우리의 기호 체계로 구조화된, 우리의 <strong>정신적 장(또는 공간)</strong> 안에만 존재할 뿐입니다…</p>
 
         </p>
         

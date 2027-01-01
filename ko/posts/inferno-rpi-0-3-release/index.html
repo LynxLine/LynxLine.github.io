@@ -22,19 +22,19 @@
     
 
     
-    <title>Inferno RPI 0.3 릴리스</title>
+    <title>Inferno-rpi-0.3 릴리스</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Projects, Raspberry Pi, Release'>
 
     <meta property="og:url" content="https://lynxline.com/ko/posts/inferno-rpi-0-3-release/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Inferno RPI 0.3 릴리스">
+    <meta property="og:title" content="Inferno-rpi-0.3 릴리스">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inferno RPI 0.3 릴리스">
+    <meta name="twitter:title" content="Inferno-rpi-0.3 릴리스">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ko/posts/inferno-rpi-0-3-release/">
     <meta property="twitter:url" content="https://lynxline.com/ko/posts/inferno-rpi-0-3-release/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Inferno RPI 0.3 릴리스</h1>
+        <h1>Inferno-rpi-0.3 릴리스</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015년 11월 15일
+        <p class="post-date">2015년 11월 19일
         
         </p>
 
@@ -215,22 +215,58 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ko/tags/inferno-os">Inferno OS</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/projects">Projects</a></li>
+        
             <li class="post-tag"><a href="https://lynxline.com/ko/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ko/tags/release">Release</a></li>
         
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Inferno Raspberry Pi 0.3을 릴리스합니다. 주요 변경 사항:</p>
+            <p><strong>Inferno-rpi-0.3</strong>을 릴리스합니다.</p>
+<p>변경 사항:</p>
 <ul>
-<li>네트워크 스택 초기 구현 (smc91x 드라이버)</li>
-<li>USB 호스트 컨트롤러 지원 개선</li>
-<li>SD 카드 드라이버 안정성 향상</li>
-<li>Limbo 컴파일러 버그 수정</li>
-<li>커널 메모리 관리 개선</li>
+<li>
+<p>JIT 활성화</p>
+</li>
+<li>
+<p>Inferno OS의 최신 업데이트 포함</p>
+</li>
+<li>
+<p>메모리 분할 240/16</p>
+</li>
+<li>
+<p>devcons 추가</p>
+</li>
 </ul>
-<p>자세한 내용과 다운로드는 <a href="https://github.com/yshurik/inferno-rpi">GitHub</a>에서 확인하세요.</p>
+<p>다운로드:</p>
+<ul>
+<li>inferno-rpi-0.3.zip — 더 이상 사용할 수 없음</li>
+</ul>
+<p>설치 방법:</p>
+<ol>
+<li>
+<p><a href="https://github.com/yshurik/inferno-rpi/releases">https://github.com/yshurik/inferno-rpi/releases</a>에서 최신 zip 패키지를 다운로드합니다</p>
+</li>
+<li>
+<p>DOS 파티션이 하나만 있는 SD 카드를 준비합니다(그냥 DOS로 포맷하면 됩니다)</p>
+</li>
+<li>
+<p>모든 파일의 압축을 SD 카드에 풉니다(boot.scr, kernel.bin 등 — SD 카드의 루트에 위치해야 합니다)</p>
+</li>
+<li>
+<p>Raspberry Pi를 부팅합니다</p>
+</li>
+<li>
+<p>기본적으로 <code>styxlisten -A tcp!*!564 export /</code>가 시작되므로, 다른 호스트에서 <code>mount -A tcp!10.0.56.101!564 /n/remote/rpi</code> 명령으로 마운트할 수 있습니다(-A는 인증 없음을 의미하며, IP는 예시이므로 DHCP로 할당받은 주소를 확인하세요)</p>
+</li>
+<li>
+<p>GUI(wm/wm)를 시작하지 않으려면 <code>config.txt</code>를 편집해 <code>kernel.bin</code>을 <code>kernel-nogui.bin</code>으로 바꾸세요</p>
+</li>
+</ol>
 
         </p>
         

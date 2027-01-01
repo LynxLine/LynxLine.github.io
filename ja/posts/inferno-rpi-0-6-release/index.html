@@ -22,19 +22,19 @@
     
 
     
-    <title>Inferno RPI 0.6 リリース</title>
+    <title>Inferno-rpi-0.6 リリース</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Projects, Raspberry Pi, Release'>
 
     <meta property="og:url" content="https://lynxline.com/ja/posts/inferno-rpi-0-6-release/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Inferno RPI 0.6 リリース">
+    <meta property="og:title" content="Inferno-rpi-0.6 リリース">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inferno RPI 0.6 リリース">
+    <meta name="twitter:title" content="Inferno-rpi-0.6 リリース">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ja/posts/inferno-rpi-0-6-release/">
     <meta property="twitter:url" content="https://lynxline.com/ja/posts/inferno-rpi-0-6-release/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Inferno RPI 0.6 リリース</h1>
+        <h1>Inferno-rpi-0.6 リリース</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015年11月15日
+        <p class="post-date">2016年2月8日
         
         </p>
 
@@ -215,22 +215,61 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ja/tags/inferno-os">Inferno OS</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/projects">Projects</a></li>
+        
             <li class="post-tag"><a href="https://lynxline.com/ja/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/release">Release</a></li>
         
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Inferno Raspberry Pi 0.6をリリースします。主な変更点：</p>
+            <p><strong>Inferno-rpi-0.6</strong> をリリースします。</p>
+<p>変更点：</p>
 <ul>
-<li>WiFiドライバ（brcmfmac）の初期サポート</li>
-<li>オーディオドライバ（BCM2835）の初期実装</li>
-<li>起動スクリプトシステムの改善</li>
-<li>カーネルパニック時のデバッグ情報出力</li>
-<li>Limboランタイムのパフォーマンス向上</li>
+<li>
+<p>devi2c を追加</p>
+</li>
+<li>
+<p>devspi を追加</p>
+</li>
+<li>
+<p>devgpio（GPIO）を追加</p>
+</li>
+<li>
+<p>細かな変更・調整</p>
+</li>
+<li>
+<p>デフォルトで kernel-nogui.bin で起動。config.txt を変更するか、<code>; wm/wm</code> と入力してください</p>
+</li>
 </ul>
-<p>詳細とダウンロードは<a href="https://github.com/yshurik/inferno-rpi">GitHub</a>で。</p>
+<p>ダウンロード：</p>
+<ul>
+<li><a href="https://github.com/yshurik/inferno-rpi/releases/download/v0.6/inferno-rpi-0.6.zip">https://github.com/yshurik/inferno-rpi/releases/download/v0.6/inferno-rpi-0.6.zip</a></li>
+</ul>
+<p>インストール手順：</p>
+<ol>
+<li>
+<p><a href="https://github.com/yshurik/inferno-rpi/releases">https://github.com/yshurik/inferno-rpi/releases</a> から最新の zip パッケージをダウンロードします</p>
+</li>
+<li>
+<p>先頭の DOS パーティションのサイズが 250 MB 未満の SD カードを用意します（vfat32 のサポートはまだ完全ではありません）</p>
+</li>
+<li>
+<p>すべてのファイルを SD カードに展開します（boot.scr、kernel.bin など — SD のルート直下に配置します）</p>
+</li>
+<li>
+<p>Raspberry Pi を起動します</p>
+</li>
+<li>
+<p>デフォルトで <code>styxlisten -A tcp!*!564 export /</code> が起動するため、他のホストから <code>mount -A tcp!10.0.56.101!564 /n/remote/rpi</code> でマウントできます（-A は認証なしを意味し、IP アドレスは例なので DHCP で割り当てられたアドレスを確認してください）</p>
+</li>
+<li>
+<p>GUI（wm/wm）を起動したい場合は、<code>config.txt</code> を編集して <code>kernel-nogui.bin</code> を <code>kernel.bin</code> に置き換えてください</p>
+</li>
+</ol>
 
         </p>
         

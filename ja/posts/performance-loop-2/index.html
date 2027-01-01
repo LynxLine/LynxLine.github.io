@@ -22,19 +22,19 @@
     
 
     
-    <title>パフォーマンスループ 2</title>
+    <title>パフォーマンス、ループ2</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ja/posts/performance-loop-2/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="パフォーマンスループ 2">
+    <meta property="og:title" content="パフォーマンス、ループ2">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="パフォーマンスループ 2">
+    <meta name="twitter:title" content="パフォーマンス、ループ2">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ja/posts/performance-loop-2/">
     <meta property="twitter:url" content="https://lynxline.com/ja/posts/performance-loop-2/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>パフォーマンスループ 2</h1>
+        <h1>パフォーマンス、ループ2</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015年11月15日
+        <p class="post-date">2015年12月6日
         
         </p>
 
@@ -217,12 +217,19 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ja/tags/raspberry-pi">Raspberry Pi</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ja/tags/research">Research</a></li>
+        
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>パフォーマンス測定ループの第2弾。前回の測定結果を受けて、JITコンパイラの有無による性能差を詳細に測定しました。</p>
+            <p>パフォーマンスにはまだ問題があり、いくつか実験を重ねた結果、次のケースに絞り込むことができました：</p>
+<p>次のコマンドの実行には</p>
+<p><code>time math/sieve 1000000 &gt;/dev/null</code></p>
+<p>約170秒かかります</p>
+<p><code>print()</code> をコメントアウトした変更版の <code>math/sieve</code> の実行には、約3秒しかかかりません。</p>
+<p>つまり、ファイルシステムを操作するシステムコールの使用に実際の問題があります。（<code>print()/fprint()</code> でさえ <code>kwrite()</code> システムコールにつながるためです）</p>
 
         </p>
         

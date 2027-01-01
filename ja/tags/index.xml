@@ -114,8 +114,50 @@
 			<item>
 				<title>Blog</title>
 				<link>https://lynxline.com/ja/tags/blog/</link>
-				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
+				<pubDate>Mon, 08 Feb 2016 21:00:00 +0200</pubDate>
 				<guid>https://lynxline.com/ja/tags/blog/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Projects</title>
+				<link>https://lynxline.com/ja/tags/projects/</link>
+				<pubDate>Mon, 08 Feb 2016 21:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/tags/projects/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Raspberry Pi</title>
+				<link>https://lynxline.com/ja/tags/raspberry-pi/</link>
+				<pubDate>Mon, 08 Feb 2016 21:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/tags/raspberry-pi/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Release</title>
+				<link>https://lynxline.com/ja/tags/release/</link>
+				<pubDate>Mon, 08 Feb 2016 21:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/tags/release/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Misc</title>
+				<link>https://lynxline.com/ja/tags/misc/</link>
+				<pubDate>Thu, 07 Jan 2016 22:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/tags/misc/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Research</title>
+				<link>https://lynxline.com/ja/tags/research/</link>
+				<pubDate>Thu, 07 Jan 2016 22:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/tags/research/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Ideas</title>
+				<link>https://lynxline.com/ja/tags/ideas/</link>
+				<pubDate>Fri, 25 Dec 2015 18:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/tags/ideas/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -126,17 +168,10 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Raspberry Pi</title>
-				<link>https://lynxline.com/ja/tags/raspberry-pi/</link>
-				<pubDate>Sun, 15 Nov 2015 18:00:00 +0200</pubDate>
-				<guid>https://lynxline.com/ja/tags/raspberry-pi/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Research</title>
-				<link>https://lynxline.com/ja/tags/research/</link>
-				<pubDate>Sun, 02 Mar 2014 10:14:13 +0200</pubDate>
-				<guid>https://lynxline.com/ja/tags/research/</guid>
+				<title>Web</title>
+				<link>https://lynxline.com/ja/tags/web/</link>
+				<pubDate>Tue, 10 Dec 2013 00:00:00 +0200</pubDate>
+				<guid>https://lynxline.com/ja/tags/web/</guid>
 				<description></description>
 			</item>
 	</channel>

@@ -22,19 +22,19 @@
     
 
     
-    <title>Inferno Raspberry Pi образ Alpha релиз 1</title>
+    <title>Образ Inferno для Raspberry Pi — альфа-релиз (alpha1)</title>
     <meta name="description" content="">
-    <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
+    <meta name="keywords" content='Blog, Inferno OS, Misc, Projects, Raspberry Pi, Release, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ru/posts/inferno-raspberry-pi-image-alpha-release1/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Inferno Raspberry Pi образ Alpha релиз 1">
+    <meta property="og:title" content="Образ Inferno для Raspberry Pi — альфа-релиз (alpha1)">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inferno Raspberry Pi образ Alpha релиз 1">
+    <meta name="twitter:title" content="Образ Inferno для Raspberry Pi — альфа-релиз (alpha1)">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ru/posts/inferno-raspberry-pi-image-alpha-release1/">
     <meta property="twitter:url" content="https://lynxline.com/ru/posts/inferno-raspberry-pi-image-alpha-release1/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Inferno Raspberry Pi образ Alpha релиз 1</h1>
+        <h1>Образ Inferno для Raspberry Pi — альфа-релиз (alpha1)</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">15.11.2015
+        <p class="post-date">02.03.2014
         
         </p>
 
@@ -215,28 +215,59 @@
         
             <li class="post-tag"><a href="https://lynxline.com/ru/tags/inferno-os">Inferno OS</a></li>
         
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/misc">Misc</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/projects">Projects</a></li>
+        
             <li class="post-tag"><a href="https://lynxline.com/ru/tags/raspberry-pi">Raspberry Pi</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/release">Release</a></li>
+        
+            <li class="post-tag"><a href="https://lynxline.com/ru/tags/research">Research</a></li>
         
         </ul>
     </div>
 
     <div class="post-content">
         <p>
-            <p>Выпускаем первый Alpha-образ Inferno OS для Raspberry Pi. В связи с переходом с Google Code на GitHub, образ доступен <a href="https://github.com/yshurik/inferno-rpi">здесь</a>.</p>
-<p>В этот Alpha-релиз входит:</p>
-<ul>
-<li>Загрузочный образ SD-карты для Raspberry Pi Model B/B+</li>
-<li>Нативный ARM-порт (не хостинговый)</li>
-<li>Базовые драйверы (фреймбуфер, SD-карта, UART, USB)</li>
-<li>Среда разработки Limbo-приложений</li>
-</ul>
-<p>Известные проблемы:</p>
-<ul>
-<li>Сетевой драйвер пока не реализован</li>
-<li>Поддержка USB-клавиатуры/мыши экспериментальная</li>
-<li>Аудио не поддерживается</li>
-</ul>
-<p>Инструкции по установке и полный список известных проблем см. в GitHub-репозитории. Приветствуются отзывы и патчи!</p>
+            <p>Итак, мы дошли до момента, когда уже можем собрать небольшой дистрибутив.</p>
+<p>Что он умеет:</p>
+<ol>
+<li>
+<p>Загружать ядро</p>
+</li>
+<li>
+<p>Монтировать файловую систему (kfs)</p>
+</li>
+<li>
+<p>Инициализировать подсистему USB</p>
+</li>
+<li>
+<p>Загружать драйвер клавиатуры (USB)</p>
+</li>
+<li>
+<p>Загружать драйвер Ethernet (USB)</p>
+</li>
+<li>
+<p>Инициализировать сетевую подсистему, получать IP по DHCP</p>
+</li>
+<li>
+<p>Запускать ndb/cs</p>
+</li>
+<li>
+<p>Запускать оболочку — консоль</p>
+</li>
+</ol>
+<p>Чего он не умеет:</p>
+<ol>
+<li>
+<p>Пока нет драйвера мыши</p>
+</li>
+<li>
+<p>Не может запустить wm/wm (возможно, из-за отсутствия мыши)</p>
+</li>
+</ol>
+<p>Ссылка для скачивания (~18 МБ) — больше недоступна</p>
 
         </p>
         

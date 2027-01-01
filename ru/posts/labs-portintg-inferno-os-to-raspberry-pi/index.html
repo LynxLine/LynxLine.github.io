@@ -22,19 +22,19 @@
     
 
     
-    <title>Labs: Porting Inferno OS to Raspberry Pi</title>
+    <title>Лабораторные: портирование Inferno OS на Raspberry Pi</title>
     <meta name="description" content="">
     <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi, Research'>
 
     <meta property="og:url" content="https://lynxline.com/ru/posts/labs-portintg-inferno-os-to-raspberry-pi/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Labs: Porting Inferno OS to Raspberry Pi">
+    <meta property="og:title" content="Лабораторные: портирование Inferno OS на Raspberry Pi">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Labs: Porting Inferno OS to Raspberry Pi">
+    <meta name="twitter:title" content="Лабораторные: портирование Inferno OS на Raspberry Pi">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ru/posts/labs-portintg-inferno-os-to-raspberry-pi/">
     <meta property="twitter:url" content="https://lynxline.com/ru/posts/labs-portintg-inferno-os-to-raspberry-pi/">
@@ -203,7 +203,7 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>Labs: Porting Inferno OS to Raspberry Pi</h1>
+        <h1>Лабораторные: портирование Inferno OS на Raspberry Pi</h1>
         <small role="doc-subtitle"></small>
         <p class="post-date">02.03.2014
         
@@ -225,6 +225,136 @@
     <div class="post-content">
         <p>
             <p><img src="/posts/labs-portintg-inferno-os-to-raspberry-pi/img-1.png" alt="fig1"></p>
+<p>Это небольшой и увлекательный проект ради удовольствия — «Портирование Inferno OS на Raspberry Pi». Конечно же, чтобы запускать её там нативно, а не в hosted-режиме. Всегда заявлялось, что эту ОС очень просто портировать на новые платформы, так что давайте исследуем это и получим новый концентрированный опыт системного программирования. К тому же эта ОС очень маленькая, простая и её легко модифицировать в исследовательских целях.</p>
+<p>Проект организован в виде серии небольших лабораторных работ с очень подробными шагами о том, что было сделано для достижения результата, чтобы всё можно было легко воспроизвести.</p>
+<p>Чтобы отслеживать кодовую базу лабораторных работ по Inferno OS на Raspberry Pi, мы создали проект в Google Code для хранения репозитория и других задач, связанных с ведением лабораторных:</p>
+<p>Ссылки: <a href="https://github.com/yshurik/inferno-rpi">https://github.com/yshurik/inferno-rpi</a></p>
+<p><em>Сезон 1: Путь к загрузке…</em></p>
+<table>
+	<thead>
+			<tr>
+					<th>N</th>
+					<th>Название</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1.</td>
+					<td><a href="../lab-1-compiler">Lab 1, Компилятор</a></td>
+			</tr>
+			<tr>
+					<td>2.</td>
+					<td><a href="../lab-2-hardware">Lab 2, Оборудование</a></td>
+			</tr>
+			<tr>
+					<td>3.</td>
+					<td><a href="../lab-3-r-pi-booting-process">Lab 3, Процесс загрузки R-Pi</a></td>
+			</tr>
+			<tr>
+					<td>4.</td>
+					<td><a href="../lab-4-loading-kernel">Lab 4, Загрузка ядра</a></td>
+			</tr>
+			<tr>
+					<td>5.</td>
+					<td><a href="../lab-5-hello-world">Lab 5, Hello World</a></td>
+			</tr>
+			<tr>
+					<td>6.</td>
+					<td><a href="../lab-6-compile-something">Lab 6, Компилируем хоть что-то</a></td>
+			</tr>
+			<tr>
+					<td>7.</td>
+					<td><a href="../lab-7-linking-more-initialization">Lab 7, Линковка, планирование дальнейших шагов</a></td>
+			</tr>
+			<tr>
+					<td>8.</td>
+					<td><a href="../lab-8-memory-model">Lab 8, Модель памяти</a></td>
+			</tr>
+			<tr>
+					<td>9.</td>
+					<td><a href="../lab-9-coding-assembler-part">Lab 9, Пишем ассемблерную часть</a></td>
+			</tr>
+			<tr>
+					<td>10.</td>
+					<td><a href="../lab-10-bss-menpools-malloc">Lab 10, Bss, пулы памяти, malloc</a></td>
+			</tr>
+			<tr>
+					<td>11.</td>
+					<td><a href="../lab-11-_div-testing-print">Lab 11, _div, тестирование print</a></td>
+			</tr>
+			<tr>
+					<td>12.</td>
+					<td><a href="../lab-12-interrupts-part-1">Lab 12, Прерывания, часть 1</a></td>
+			</tr>
+			<tr>
+					<td>13.</td>
+					<td><a href="../lab-13-interrupts-part2">Lab 13, Прерывания, часть 2</a></td>
+			</tr>
+			<tr>
+					<td>14.</td>
+					<td><a href="../lab-14-interrupts-part-3">Lab 14, Прерывания, часть 3</a></td>
+			</tr>
+			<tr>
+					<td>15.</td>
+					<td><a href="../lab-15-eve-hello-world-from-limbo">Lab 15, Eve, Hello World из Limbo!</a></td>
+			</tr>
+	</tbody>
+</table>
+<p><em>Сезон 2: Ближе к железу…</em></p>
+<table>
+	<thead>
+			<tr>
+					<th>N</th>
+					<th>Название</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>16.</td>
+					<td><a href="../lab-16">Lab 16, Добавляем часы, таймеры, сближаемся с кодом 9pi</a></td>
+			</tr>
+			<tr>
+					<td>17.</td>
+					<td><a href="../lab-17-mmu-init">Lab 17, Инициализация MMU</a></td>
+			</tr>
+			<tr>
+					<td>18.</td>
+					<td><a href="../lab-18-we-have-a-screen">Lab 18, У нас есть экран!</a></td>
+			</tr>
+			<tr>
+					<td>19.</td>
+					<td><a href="../lab-19-keyboard-through-serial-fixes-to-get-ls">Lab 19, Клавиатура через serial, исправления для запуска ls</a></td>
+			</tr>
+			<tr>
+					<td>20.</td>
+					<td><a href="../lab-20-devusb-usbdwc-and-firq-first-step-to-usb">Lab 20, devusb, usbdwc и firq, первый шаг к USB</a></td>
+			</tr>
+			<tr>
+					<td>21.</td>
+					<td><a href="../lab-21-porting-usbd-fixed-in-allocb-see-usb-in-actions">Lab 21, Портирование usbd, исправления в allocb, USB в действии</a></td>
+			</tr>
+			<tr>
+					<td>22.</td>
+					<td><a href="../lab-22-usb-keyboard">Lab 22, USB-клавиатура</a></td>
+			</tr>
+			<tr>
+					<td>23.</td>
+					<td><a href="../lab-23-hard-disk-or-sd-card">Lab 23, Жёсткий диск или SD-карта</a></td>
+			</tr>
+			<tr>
+					<td>24.</td>
+					<td><a href="../lab-24-network-part-1">Lab 24, Сеть, часть 1</a></td>
+			</tr>
+			<tr>
+					<td>25.</td>
+					<td><a href="../lab-25-network-part-2">Lab 25, Сеть, часть 2</a></td>
+			</tr>
+			<tr>
+					<td>26.</td>
+					<td><a href="../lab-26-floating-point">Lab 26, Плавающая запятая</a></td>
+			</tr>
+	</tbody>
+</table>
 
         </p>
         

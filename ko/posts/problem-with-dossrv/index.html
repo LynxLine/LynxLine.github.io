@@ -22,19 +22,19 @@
     
 
     
-    <title>dossrv 문제</title>
+    <title>dossrv 관련 문제</title>
     <meta name="description" content="">
     <meta name="keywords" content='Blog, Inferno OS, Raspberry Pi'>
 
     <meta property="og:url" content="https://lynxline.com/ko/posts/problem-with-dossrv/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="dossrv 문제">
+    <meta property="og:title" content="dossrv 관련 문제">
     <meta property="og:description" content="">
     <meta property="og:image" content="https://lynxline.com/images/lynxline-logo.png">
     <meta property="og:image:secure_url" content="https://lynxline.com/images/lynxline-logo.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="dossrv 문제">
+    <meta name="twitter:title" content="dossrv 관련 문제">
     <meta name="twitter:description" content="">
     <meta property="twitter:domain" content="https://lynxline.com/ko/posts/problem-with-dossrv/">
     <meta property="twitter:url" content="https://lynxline.com/ko/posts/problem-with-dossrv/">
@@ -203,9 +203,9 @@
 </header><main id="content">
     <div class="post container">
     <div class="post-header-section">
-        <h1>dossrv 문제</h1>
+        <h1>dossrv 관련 문제</h1>
         <small role="doc-subtitle"></small>
-        <p class="post-date">2015년 11월 15일
+        <p class="post-date">2015년 11월 24일
         
         </p>
 
@@ -222,7 +222,10 @@
 
     <div class="post-content">
         <p>
-            <p>dossrv (DOS 파일 시스템 서버)와 관련된 알려진 문제에 대해. 파일명의 대소문자 처리, 긴 파일명 지원, 플래시 메모리에서의 쓰기 성능 등의 문제가 있습니다.</p>
+            <p>새 SD 카드로 다시 시도해 본 결과, 기본 설정인 4GB DOS 포맷(SD 카드 전체) 상태에서는 부팅 시 마운트되지 않는 것을 발견했습니다. kernel-nogui.img로 부팅해 콘솔에 진입한 뒤 살펴보았습니다.</p>
+<p>보아하니 dossrv가 대용량 파티션을 지원하는 데 문제가 있는 것 같습니다.</p>
+<p>따라서 당분간 0.3 릴리스를 부팅하려면 첫 번째 파티션을 100MB 크기의 작은 DOS 파티션으로 만들고 그곳에 배포판 파일들을 복사해 주세요.</p>
+<p>나중에 dossrv의 오류를 살펴봐야 할 것 같습니다.</p>
 
         </p>
         

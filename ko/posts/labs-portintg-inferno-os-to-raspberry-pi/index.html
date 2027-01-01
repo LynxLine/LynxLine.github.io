@@ -119,7 +119,8 @@
             </div>
             
 
-            <div class="nav-link lang-switcher">
+            <div class="nav-link nav-lang-switcher">
+                <div class="lang-switcher">
   
   
   
@@ -149,6 +150,7 @@
     
   </select>
 </div>
+            </div>
 
             <span class="nav-icons-divider"></span>
             <div class="nav-link dark-theme-toggle">
@@ -188,38 +190,6 @@
                     <a href="https://github.com"><span data-feather='github'></span>  </a>
                 </li>
                 
-                <li class="nav-item">
-                    <div class="nav-link lang-switcher">
-  
-  
-  
-    
-  
-  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
-    
-      <option value="/posts/labs-portintg-inferno-os-to-raspberry-pi/" >
-        English
-      </option>
-    
-      <option value="/ja/posts/labs-portintg-inferno-os-to-raspberry-pi/" >
-        日本語
-      </option>
-    
-      <option value="/ko/posts/labs-portintg-inferno-os-to-raspberry-pi/" selected>
-        한국어
-      </option>
-    
-      <option value="/ru/posts/labs-portintg-inferno-os-to-raspberry-pi/" >
-        Русский
-      </option>
-    
-      <option value="/no/posts/labs-portintg-inferno-os-to-raspberry-pi/" >
-        Norsk
-      </option>
-    
-  </select>
-</div>
-                </li>
                 <li class="nav-item dark-theme-toggle">
                     <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
                     <a>

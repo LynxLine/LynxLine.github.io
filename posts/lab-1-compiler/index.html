@@ -165,7 +165,8 @@
             </div>
             
 
-            <div class="nav-link lang-switcher">
+            <div class="nav-link nav-lang-switcher">
+                <div class="lang-switcher">
   
   
   
@@ -195,6 +196,7 @@
     
   </select>
 </div>
+            </div>
 
             <span class="nav-icons-divider"></span>
             <div class="nav-link dark-theme-toggle">
@@ -234,38 +236,6 @@
                     <a href="https://github.com"><span data-feather='github'></span>  </a>
                 </li>
                 
-                <li class="nav-item">
-                    <div class="nav-link lang-switcher">
-  
-  
-  
-    
-  
-  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
-    
-      <option value="/posts/lab-1-compiler/" selected>
-        English
-      </option>
-    
-      <option value="/ja/posts/lab-1-compiler/" >
-        日本語
-      </option>
-    
-      <option value="/ko/posts/lab-1-compiler/" >
-        한국어
-      </option>
-    
-      <option value="/ru/posts/lab-1-compiler/" >
-        Русский
-      </option>
-    
-      <option value="/no/posts/lab-1-compiler/" >
-        Norsk
-      </option>
-    
-  </select>
-</div>
-                </li>
                 <li class="nav-item dark-theme-toggle">
                     <span id="dark-theme-toggle-screen-reader-target" class="sr-only">theme</span>
                     <a>

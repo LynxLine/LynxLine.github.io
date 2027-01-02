@@ -86,14 +86,14 @@
 
         
         <div class="avatar">
-            <a href="https://lynxline.com/">
+            <a href="/ko/">
                 <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
             </a>
         </div>
         
 
         <div class="nav-title">
-            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+            <a class="nav-brand" href="/ko/">LynxLine</a>
         </div>
 
         <div class="nav-links">
@@ -126,25 +126,25 @@
   
     
   
-  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+  <select class="lang-select" onchange="try { var opt = this.options[this.selectedIndex]; if (opt && opt.dataset.lang) localStorage.setItem('lang-choice', opt.dataset.lang); } catch (e) {} window.location.href = this.value;" aria-label="Language">
     
-      <option value="/tags/python/" >
+      <option value="/tags/python/" data-lang="en" >
         English
       </option>
     
-      <option value="/ja/tags/python/" >
+      <option value="/ja/tags/python/" data-lang="ja" >
         日本語
       </option>
     
-      <option value="/ko/tags/python/" selected>
+      <option value="/ko/tags/python/" data-lang="ko" selected>
         한국어
       </option>
     
-      <option value="/ru/tags/python/" >
+      <option value="/ru/tags/python/" data-lang="ru" >
         Русский
       </option>
     
-      <option value="/no/tags/python/" >
+      <option value="/no/tags/python/" data-lang="no" >
         Norsk
       </option>
     

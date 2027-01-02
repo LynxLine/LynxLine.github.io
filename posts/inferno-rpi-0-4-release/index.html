@@ -62,50 +62,31 @@
     
     
     
-    <script>
-        (function () {
-            try {
-                var choice = localStorage.getItem("lang-choice");
-                if (choice === "en") return;
-                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-                if (choice === "ja" || new RegExp("^" + "ja" + "\\b", "i").test(lang)) location.replace("/ja/posts/inferno-rpi-0-4-release/");
-            } catch (e) {}
-        })();
-    </script>
+    
+      
+    
+      
+    
+      
+    
+      
     
     <script>
         (function () {
             try {
+                var translations = {"ja":"/ja/posts/inferno-rpi-0-4-release/","ko":"/ko/posts/inferno-rpi-0-4-release/","no":"/no/posts/inferno-rpi-0-4-release/","ru":"/ru/posts/inferno-rpi-0-4-release/"};
                 var choice = localStorage.getItem("lang-choice");
-                if (choice === "en") return;
-                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-                if (choice === "ko" || new RegExp("^" + "ko" + "\\b", "i").test(lang)) location.replace("/ko/posts/inferno-rpi-0-4-release/");
+                if (choice) {
+                    if (choice !== "en" && translations[choice]) location.replace(translations[choice]);
+                    return;
+                }
+                var raw = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+                var code = raw.split(/[-_]/)[0];
+                if (code === "nb" || code === "nn") code = "no";
+                if (code && code !== "en" && translations[code]) location.replace(translations[code]);
             } catch (e) {}
         })();
     </script>
-    
-    <script>
-        (function () {
-            try {
-                var choice = localStorage.getItem("lang-choice");
-                if (choice === "en") return;
-                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-                if (choice === "ru" || new RegExp("^" + "ru" + "\\b", "i").test(lang)) location.replace("/ru/posts/inferno-rpi-0-4-release/");
-            } catch (e) {}
-        })();
-    </script>
-    
-    <script>
-        (function () {
-            try {
-                var choice = localStorage.getItem("lang-choice");
-                if (choice === "en") return;
-                var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-                if (choice === "no" || new RegExp("^" + "no" + "\\b", "i").test(lang)) location.replace("/no/posts/inferno-rpi-0-4-release/");
-            } catch (e) {}
-        })();
-    </script>
-    
     
 
     
@@ -132,14 +113,14 @@
 
         
         <div class="avatar">
-            <a href="https://lynxline.com/">
+            <a href="/">
                 <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
             </a>
         </div>
         
 
         <div class="nav-title">
-            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+            <a class="nav-brand" href="/">LynxLine</a>
         </div>
 
         <div class="nav-links">
@@ -172,25 +153,25 @@
   
     
   
-  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+  <select class="lang-select" onchange="try { var opt = this.options[this.selectedIndex]; if (opt && opt.dataset.lang) localStorage.setItem('lang-choice', opt.dataset.lang); } catch (e) {} window.location.href = this.value;" aria-label="Language">
     
-      <option value="/posts/inferno-rpi-0-4-release/" selected>
+      <option value="/posts/inferno-rpi-0-4-release/" data-lang="en" selected>
         English
       </option>
     
-      <option value="/ja/posts/inferno-rpi-0-4-release/" >
+      <option value="/ja/posts/inferno-rpi-0-4-release/" data-lang="ja" >
         日本語
       </option>
     
-      <option value="/ko/posts/inferno-rpi-0-4-release/" >
+      <option value="/ko/posts/inferno-rpi-0-4-release/" data-lang="ko" >
         한국어
       </option>
     
-      <option value="/ru/posts/inferno-rpi-0-4-release/" >
+      <option value="/ru/posts/inferno-rpi-0-4-release/" data-lang="ru" >
         Русский
       </option>
     
-      <option value="/no/posts/inferno-rpi-0-4-release/" >
+      <option value="/no/posts/inferno-rpi-0-4-release/" data-lang="no" >
         Norsk
       </option>
     

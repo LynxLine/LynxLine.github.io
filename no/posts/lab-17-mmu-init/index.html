@@ -86,14 +86,14 @@
 
         
         <div class="avatar">
-            <a href="https://lynxline.com/">
+            <a href="/no/">
                 <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
             </a>
         </div>
         
 
         <div class="nav-title">
-            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+            <a class="nav-brand" href="/no/">LynxLine</a>
         </div>
 
         <div class="nav-links">
@@ -126,25 +126,25 @@
   
     
   
-  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+  <select class="lang-select" onchange="try { var opt = this.options[this.selectedIndex]; if (opt && opt.dataset.lang) localStorage.setItem('lang-choice', opt.dataset.lang); } catch (e) {} window.location.href = this.value;" aria-label="Language">
     
-      <option value="/posts/lab-17-mmu-init/" >
+      <option value="/posts/lab-17-mmu-init/" data-lang="en" >
         English
       </option>
     
-      <option value="/ja/posts/lab-17-mmu-init/" >
+      <option value="/ja/posts/lab-17-mmu-init/" data-lang="ja" >
         日本語
       </option>
     
-      <option value="/ko/posts/lab-17-mmu-init/" >
+      <option value="/ko/posts/lab-17-mmu-init/" data-lang="ko" >
         한국어
       </option>
     
-      <option value="/ru/posts/lab-17-mmu-init/" >
+      <option value="/ru/posts/lab-17-mmu-init/" data-lang="ru" >
         Русский
       </option>
     
-      <option value="/no/posts/lab-17-mmu-init/" selected>
+      <option value="/no/posts/lab-17-mmu-init/" data-lang="no" selected>
         Norsk
       </option>
     

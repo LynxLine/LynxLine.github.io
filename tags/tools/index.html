@@ -59,6 +59,31 @@
 
     
     
+    
+    
+      
+    
+      
+    
+      
+    
+    <script>
+        (function () {
+            try {
+                var translations = {"ja":"/ja/tags/tools/","ko":"/ko/tags/tools/","ru":"/ru/tags/tools/"};
+                var choice = localStorage.getItem("lang-choice");
+                if (choice) {
+                    if (choice !== "en" && translations[choice]) location.replace(translations[choice]);
+                    return;
+                }
+                var raw = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+                var code = raw.split(/[-_]/)[0];
+                if (code === "nb" || code === "nn") code = "no";
+                if (code && code !== "en" && translations[code]) location.replace(translations[code]);
+            } catch (e) {}
+        })();
+    </script>
+    
 
     
     <link rel="stylesheet" type="text/css" href="/css/normalize.min.css" media="print">
@@ -84,14 +109,14 @@
 
         
         <div class="avatar">
-            <a href="https://lynxline.com/">
+            <a href="/">
                 <img src='/images/lynxline-logo.png' alt="LynxLine — lynx with neural-network ears and circuit traces" />
             </a>
         </div>
         
 
         <div class="nav-title">
-            <a class="nav-brand" href="https://lynxline.com/">LynxLine</a>
+            <a class="nav-brand" href="/">LynxLine</a>
         </div>
 
         <div class="nav-links">
@@ -124,21 +149,21 @@
   
     
   
-  <select class="lang-select" onchange="try { var val = this.value; var lang = val.startsWith('/en/') || val === '/' || val.startsWith('/posts/') ? 'en' : val.match(/^\/([a-z]{2})\//) ? val.match(/^\/([a-z]{2})\//)[1] : 'en'; localStorage.setItem('lang-choice', lang); window.location.href=val; } catch (e) { window.location.href=this.value; }" aria-label="Language">
+  <select class="lang-select" onchange="try { var opt = this.options[this.selectedIndex]; if (opt && opt.dataset.lang) localStorage.setItem('lang-choice', opt.dataset.lang); } catch (e) {} window.location.href = this.value;" aria-label="Language">
     
-      <option value="/tags/tools/" selected>
+      <option value="/tags/tools/" data-lang="en" selected>
         English
       </option>
     
-      <option value="/ja/tags/tools/" >
+      <option value="/ja/tags/tools/" data-lang="ja" >
         日本語
       </option>
     
-      <option value="/ko/tags/tools/" >
+      <option value="/ko/tags/tools/" data-lang="ko" >
         한국어
       </option>
     
-      <option value="/ru/tags/tools/" >
+      <option value="/ru/tags/tools/" data-lang="ru" >
         Русский
       </option>
     
